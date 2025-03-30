@@ -17,7 +17,7 @@ abstract public class Content {
     private String contentCover;
     private ArrayList <Comment> comments = new ArrayList <>();
     private static int contentCounter;
-    private Content(){
+    public Content(){
         final String contentCode="10";
         contentCounter++;
         String stringContentId=contentCode+contentCounter;
