@@ -1,17 +1,73 @@
 package model;
 
+import java.util.ArrayList;
+
 public class Channel {
-    private final int channelId;
+    private final Long channelId;
     private String channelName;
     private String channelCaption;
     private String channelCover;
-    private String ownerUserName;
+    private User owner;
+    private ArrayList<Playlist> channelPlaylists=new ArrayList<>();
+    private ArrayList<User>followers=new ArrayList<>();
 
     private static int channelCounter;
     public Channel(){
         final String channelCode="20";
         channelCounter++;
         String stringChannelId=channelCode+channelCounter;
-        this.channelId=Integer.parseInt(stringChannelId);
+        this.channelId=(long )Integer.parseInt(stringChannelId);
+    }
+
+    public Long getChannelId() {
+        return channelId;
+    }
+
+    public String getChannelName() {
+        return channelName;
+    }
+
+    public void setChannelName(String channelName) {
+        this.channelName = channelName;
+    }
+
+    public String getChannelCaption() {
+        return channelCaption;
+    }
+
+    public void setChannelCaption(String channelCaption) {
+        this.channelCaption = channelCaption;
+    }
+
+    public String getChannelCover() {
+        return channelCover;
+    }
+
+    public void setChannelCover(String channelCover) {
+        this.channelCover = channelCover;
+    }
+
+    public User getOwner() {
+        return owner;
+    }
+
+    public void setOwner(User owner) {
+        this.owner = owner;
+    }
+
+    public ArrayList<Playlist> getChannelPlaylists() {
+        return channelPlaylists;
+    }
+
+    public void setChannelPlaylists(ArrayList<Playlist> channelPlaylists) {
+        this.channelPlaylists = channelPlaylists;
+    }
+
+    public ArrayList<User> getFollowers() {
+        return followers;
+    }
+
+    public void setFollowers(ArrayList<User> followers) {
+        this.followers = followers;
     }
 }
