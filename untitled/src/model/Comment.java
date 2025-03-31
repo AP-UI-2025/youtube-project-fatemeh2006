@@ -3,19 +3,20 @@ package model;
 import java.util.Date;
 
 public class Comment {
-   private String commenterUserName;
+   private User commenter;
    private String text;
    private Date commentDate;
+
    public Comment(){
 
    }
 
-   public String getCommenterUserName() {
-      return commenterUserName;
+   public User getCommenterUserName() {
+      return commenter;
    }
 
-   public void setCommenterUserName(String commenterUserName) {
-      this.commenterUserName = commenterUserName;
+   public void setCommenterUserName(User commenter) {
+      this.commenter = commenter;
    }
 
    public String getText() {
