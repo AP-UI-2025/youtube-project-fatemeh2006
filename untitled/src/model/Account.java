@@ -9,7 +9,14 @@ abstract public class Account {
     private String phoneNumber;
     private String profileCover;
 
-    public Account(){
+    public Account(String userName,String password,String firstName,String lastName,String email,String phoneNumber,String profileCover){
+        this.userName=userName;
+        this.password=password;
+        this.firstName=firstName;
+        this.lastName=lastName;
+        this.email=email;
+        this.phoneNumber=phoneNumber;
+        this.profileCover=profileCover;
 
     }
 
@@ -55,6 +62,14 @@ abstract public class Account {
 
     public String getPhoneNumber() {
         return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getProfileCover() {
+        return profileCover;
     }
 
     public void setProfileCover(String profileCover) {

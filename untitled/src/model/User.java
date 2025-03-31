@@ -11,8 +11,8 @@ abstract public class User extends Account {
     private ArrayList<Category> favoriteCategory=new ArrayList<>();
 
     private static int userCounter;
-    public User(){
-        super();
+    public User(String userName,String password,String firstName,String lastName,String email,String phoneNumber,String profileCover){
+        super(userName, password, firstName, lastName, email, phoneNumber, profileCover);
         final String userCode="30";
         userCounter++;
         String stringUserId=userCode+ userCounter;
