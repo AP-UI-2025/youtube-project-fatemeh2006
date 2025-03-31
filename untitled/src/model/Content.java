@@ -1,14 +1,16 @@
 package model;
 
+import java.time.Duration;
 import java.util.Date;
 import java.util.ArrayList;
+import java.time.Duration;
 
 abstract public class Content {
-    private final int contentId;
+    private final Long contentId;
     private String contentName;
     private boolean isExclusive;
     private String contentCaption;
-    private Double broadcastTime;
+    private Duration duration;
     private int viewCount;
     private int likeCount;
     private Date publishDate;
@@ -21,9 +23,9 @@ abstract public class Content {
         final String contentCode="10";
         contentCounter++;
         String stringContentId=contentCode+contentCounter;
-        this.contentId=Integer.parseInt(stringContentId);
+        this.contentId= (long) Integer.parseInt(stringContentId);
     }
-    public int getContentId() {
+    public long getContentId() {
         return contentId;
     }
 
@@ -51,12 +53,12 @@ abstract public class Content {
          this.contentCaption = contentCaption;
      }
 
-     public Double getBroadcastTime() {
-         return broadcastTime;
+     public Duration getDuration() {
+         return duration;
      }
 
-     public void setBroadcastTime(Double broadcastTime) {
-         this.broadcastTime = broadcastTime;
+     public void setDuration(Duration duration) {
+         this.duration = duration;
      }
 
      public int getViewCount() {
