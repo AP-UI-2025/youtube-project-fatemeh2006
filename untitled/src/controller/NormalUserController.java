@@ -48,4 +48,9 @@ public class NormalUserController extends UserController{
         return true;
     }
 
+    boolean getPremium(String premiumSubscription) {
+        return false;
+    }
+
+
 }

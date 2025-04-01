@@ -1,6 +1,8 @@
 package controller;
 
+import java.time.Duration;
 import java.util.regex.*;
+import java.util.Date;
 import model.*;
 
 abstract public class UserController {
@@ -132,5 +134,12 @@ abstract public class UserController {
     public StringBuilder showSuggestedContents(String userName){
         return null;
     }
+    public void commentContent(String userName,Long contentId,String comment){
+
+    }
+    abstract boolean getPremium(String premiumSubscription);
+
+
+
 
 }
