@@ -5,25 +5,31 @@ import model.*;
 
 public class UserController {
     private static int registeredUsers;
-    public static boolean canRegister(String newUserName){
+    public boolean canRegister(String newUserName){
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
              if(Database.getInstance().getAllUsers().get(i).getUserName().equals(newUserName))
                  return false;
         }
         return true;
     }
-    public static boolean acceptableEmail(String email){
+    public boolean acceptableEmail(String email){
         Pattern emailPattern=Pattern.compile("@gmail.com");
         Matcher emailMatcher=emailPattern.matcher(email);
         return emailMatcher.find();
+        //الگو میتواند بهتر باشد
 
     }
-    public static Long registration(String userName,String password,String firstName,String lastName,String email,String phoneNumber,String profileCover){
+    public boolean acceptablePhoneNumber(String phoneNumber){
+        Pattern phoneNumberPattern=Pattern.compile("^(\\+98|0)9\\d{9}$");
+        Matcher matcher=phoneNumberPattern.matcher(phoneNumber);
+        return matcher.matches();
+    }
+    public Long registration(String userName,String password,String firstName,String lastName,String email,String phoneNumber,String profileCover){
         Database.getInstance().getAllUsers().add(new NormalUser(userName,password,firstName,lastName,email,phoneNumber,profileCover));
         registeredUsers++;
         return Database.getInstance().getAllUsers().get(registeredUsers-1).getUserId();
     }
-    public static void chooseCategory(Long userid,Category firstCategory){
+    public  void chooseCategory(Long userid,Category firstCategory){
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
             if(Database.getInstance().getAllUsers().get(i).getUserId().equals(userid)){
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(firstCategory);
@@ -32,7 +38,7 @@ public class UserController {
 
         }
     }
-    public static void chooseCategory(Long userid,Category firstCategory,Category secondCategory){
+    public  void chooseCategory(Long userid,Category firstCategory,Category secondCategory){
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
             if(Database.getInstance().getAllUsers().get(i).getUserId().equals(userid)){
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(firstCategory);
@@ -42,7 +48,7 @@ public class UserController {
 
         }
     }
-    public static void chooseCategory(Long userid,Category firstCategory,Category secondCategory,Category thirdCategory){
+    public void chooseCategory(Long userid,Category firstCategory,Category secondCategory,Category thirdCategory){
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
             if(Database.getInstance().getAllUsers().get(i).getUserId().equals(userid)){
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(firstCategory);
@@ -53,7 +59,7 @@ public class UserController {
 
         }
     }
-    public static void chooseCategory(Long userid,Category firstCategory,Category secondCategory,Category thirdCategory,Category forthCategory){
+    public void chooseCategory(Long userid,Category firstCategory,Category secondCategory,Category thirdCategory,Category forthCategory){
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
             if(Database.getInstance().getAllUsers().get(i).getUserId().equals(userid)){
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(firstCategory);
