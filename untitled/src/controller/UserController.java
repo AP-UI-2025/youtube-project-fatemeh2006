@@ -5,6 +5,17 @@ import model.*;
 
 public class UserController {
     private static int registeredUsers;
+    private static UserController instance;
+
+    private UserController(){
+
+    }
+    public static UserController getInstance(){
+        if(instance==null)
+            instance=new UserController();
+        return instance;
+    }
+
     public boolean canRegister(String newUserName){
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
              if(Database.getInstance().getAllUsers().get(i).getUserName().equals(newUserName))
@@ -71,6 +82,7 @@ public class UserController {
             
         }
     }
+    
     
 
 }
