@@ -89,6 +89,15 @@ public class UserController {
         }
         return false;
     }
+    public StringBuilder showAccountInfo(String userName){
+        StringBuilder accountInfo = new StringBuilder();
+        for(User x:Database.getInstance().getAllUsers()){
+            if(x.getUserName().equals(userName)){
+                accountInfo.append("User Name: ").append(x.getUserName()).append(" User password: ").append(x.getPassword());
+            }
+        }
+        return accountInfo;
+    }
     
 
 }
