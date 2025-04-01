@@ -138,6 +138,10 @@ abstract public class UserController {
 
     }
     abstract boolean getPremium(String premiumSubscription);
+    public void increaseCredit(double money,String userName){
+
+    }
+    abstract StringBuilder showContent(Long contentId,String userName);
 
 
 

@@ -48,9 +48,13 @@ public class NormalUserController extends UserController{
         return true;
     }
 
-    boolean getPremium(String premiumSubscription) {
+    public boolean getPremium(String premiumSubscription) {
         return false;
     }
+    public StringBuilder showContent(Long contentId,String userName){
+        return null;
+    }
+
 
 
 }
