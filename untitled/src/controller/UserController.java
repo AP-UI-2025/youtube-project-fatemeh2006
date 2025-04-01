@@ -106,7 +106,10 @@ abstract public class UserController {
             }
             }
     }
-    abstract public void createPlaylist(String userName,String playlistName);
+    abstract public boolean createPlaylist(String choose,String userName,String playlistName);
+    abstract public boolean addContentToPlaylist(Long playlistId,Long contentId);
+
+
 
 
 }

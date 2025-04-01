@@ -5,7 +5,6 @@ import model.Playlist;
 import model.User;
 
 public class NormalUserController extends UserController{
-    private static int createdPlaylists;
     private static NormalUserController instance;
 
     private NormalUserController(){
@@ -17,12 +16,36 @@ public class NormalUserController extends UserController{
         return instance;
     }
 
-    public void createPlaylist(String userName,String playlistName){
-        for(User x: Database.getInstance().getAllUsers()){
-            if(x.getUserName().equals(userName) && createdPlaylists<3){
-                x.getUserPlaylists().add(new Playlist(playlistName));
+    public boolean createPlaylist(String choose,String userName,String playlistName){
+        if(choose.equals("C")){
+            for(User x: Database.getInstance().getAllUsers()){
+                 if(x.getUserName().equals(userName) && x.getCreatedPlaylist()==3 ){
+                     return false;
+                 }
+                  else if(x.getUserName().equals(userName) && x.getCreatedPlaylist()<3 ){
+                        x.getUserPlaylists().add(new Playlist(playlistName));
+                        int createdPlaylists=x.getCreatedPlaylist()+1;
+                         x.setCreatedPlaylist(createdPlaylists);
+                         return true;
+                }
             }
         }
-        createdPlaylists++;
+        else{
+            for(User x: Database.getInstance().getAllUsers()) {
+                if(x.getUserName().equals(userName) && x.getCreatedPlaylist()==3 ){
+                    return false;
+                }
+               else if (x.getUserName().equals(userName) && x.getCreatedPlaylist() < 3)
+                  x.getUserChannel().getChannelPlaylists().add(new Playlist(playlistName));
+                int createdPlaylists= x.getCreatedPlaylist()+1;
+                x.setCreatedPlaylist(createdPlaylists);
+                return true;
+            }
+        }
+        return false;
     }
+    public boolean addContentToPlaylist(Long playlistId,Long contentId){
+        return true;
+    }
+
 }

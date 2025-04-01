@@ -9,6 +9,7 @@ abstract public class User extends Account {
     private Channel userChannel;
     private ArrayList<Channel> subscription =new ArrayList<>();
     private ArrayList<Category> favoriteCategory=new ArrayList<>();
+    private static int createdPlaylist;
 
     private static int userCounter;
     public User(String userName,String password,String firstName,String lastName,String email,String phoneNumber,String profileCover){
@@ -61,5 +62,11 @@ abstract public class User extends Account {
 
     public void setFavoriteCategory(ArrayList<Category> favoriteCategory) {
         this.favoriteCategory = favoriteCategory;
+    }
+    public int getCreatedPlaylist() {
+        return createdPlaylist;
+    }
+    public void setCreatedPlaylist(int createdPlaylist){
+        this.createdPlaylist =createdPlaylist;
     }
 }
