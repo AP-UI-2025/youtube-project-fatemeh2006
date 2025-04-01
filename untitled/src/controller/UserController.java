@@ -129,5 +129,8 @@ abstract public class UserController {
     public StringBuilder showPlaylists(String UserName){
         return null;
     }
+    public StringBuilder showSuggestedContents(String userName){
+        return null;
+    }
 
 }
