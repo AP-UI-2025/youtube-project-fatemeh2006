@@ -6,8 +6,15 @@ public class Report {
     private Long reportedUserId;
     private String reportCaption;
 
-    public Report(){
-
+    public Report(User reporter,Long reportedContentId,String reportCaption){
+        this.reporter=reporter;
+        this.reportedContentId=reportedContentId;
+        this.reportCaption=reportCaption;
+    }
+    public Report(User reporter,String reportCaption,Long reportedUserId){
+        this.reporter=reporter;
+        this.reportCaption=reportCaption;
+        this.reportedUserId=reportedUserId;
     }
 
     public User getReporter() {

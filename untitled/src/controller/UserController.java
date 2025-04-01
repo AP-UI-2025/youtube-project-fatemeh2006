@@ -107,7 +107,27 @@ abstract public class UserController {
             }
     }
     abstract public boolean createPlaylist(String choose,String userName,String playlistName);
-    abstract public boolean addContentToPlaylist(Long playlistId,Long contentId);
+    abstract public boolean addContentToPlaylist(String userName,Long playlistId,Long contentId);
+    public StringBuilder playContent(Long contentId){
+        return null;
+    }
+    public void likeContent(Long contentId){
+
+    }
+    public StringBuilder searchContents(String contentName){
+        return null;
+    }
+    public StringBuilder sortContents(String sortBy){
+        return null;
+    }
+    public StringBuilder filterContent(String filterBy){
+        return null;
+    }
+    public StringBuilder filterBy(String choose,String filterBy){
+        return null;
+    }
+
+
 
 
 
