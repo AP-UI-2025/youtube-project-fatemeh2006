@@ -3,18 +3,8 @@ package controller;
 import java.util.regex.*;
 import model.*;
 
-public class UserController {
+abstract public class UserController {
     private static int registeredUsers;
-    private static UserController instance;
-
-    private UserController(){
-
-    }
-    public static UserController getInstance(){
-        if(instance==null)
-            instance=new UserController();
-        return instance;
-    }
 
     public boolean canRegister(String newUserName){
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
@@ -38,6 +28,8 @@ public class UserController {
     public Long registration(String userName,String password,String firstName,String lastName,String email,String phoneNumber,String profileCover){
         Database.getInstance().getAllUsers().add(new NormalUser(userName,password,firstName,lastName,email,phoneNumber,profileCover));
         registeredUsers++;
+        Database.getInstance().getAllUsers().get(registeredUsers-1).getUserPlaylists().add(new Playlist("Liked"));
+        Database.getInstance().getAllUsers().get(registeredUsers-1).getUserPlaylists().add(new Playlist("Watch Later"));
         return Database.getInstance().getAllUsers().get(registeredUsers-1).getUserId();
     }
     public  void chooseCategory(Long userid,Category firstCategory){
@@ -106,13 +98,15 @@ public class UserController {
                 }
             }
         }
-        else
+        else{
             for(User x:Database.getInstance().getAllUsers()){
                 if(x.getPassword().equals(NorP)){
                     x.setPassword(newNorP);
                 }
             }
+            }
     }
-    
+    abstract public void createPlaylist(String userName,String playlistName);
+
 
 }

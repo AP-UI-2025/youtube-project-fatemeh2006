@@ -8,7 +8,8 @@ public class Playlist {
     private ArrayList<Content> playlistContents=new ArrayList<>();
     private static int playlistCounter;
 
-    public Playlist(){
+    public Playlist(String playlistName){
+        this.playlistName=playlistName;
         final String playlistCode="40";
         playlistCounter++;
         String stringPlaylistId=playlistCode+playlistCounter;
