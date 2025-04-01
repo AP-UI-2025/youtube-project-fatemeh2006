@@ -98,6 +98,21 @@ public class UserController {
         }
         return accountInfo;
     }
+    public void editAccountInfo(String NorP,String newNorP){
+        if(NorP.equals("N")){
+            for(User x:Database.getInstance().getAllUsers()){
+                if(x.getUserName().equals(NorP)){
+                    x.setUserName(newNorP);
+                }
+            }
+        }
+        else
+            for(User x:Database.getInstance().getAllUsers()){
+                if(x.getPassword().equals(NorP)){
+                    x.setPassword(newNorP);
+                }
+            }
+    }
     
 
 }
