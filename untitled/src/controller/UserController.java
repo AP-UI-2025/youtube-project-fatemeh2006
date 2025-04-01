@@ -126,10 +126,8 @@ abstract public class UserController {
     public StringBuilder filterBy(String choose,String filterBy){
         return null;
     }
-
-
-
-
-
+    public StringBuilder showPlaylists(String UserName){
+        return null;
+    }
 
 }
