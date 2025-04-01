@@ -82,7 +82,13 @@ public class UserController {
             
         }
     }
-    
+    public boolean login(String userName,String password){
+        for(User x:Database.getInstance().getAllUsers()){
+            if(x.getUserName().equals(userName) && x.getPassword().equals(password))
+                return true;
+        }
+        return false;
+    }
     
 
 }
