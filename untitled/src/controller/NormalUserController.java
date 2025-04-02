@@ -45,6 +45,7 @@ public class NormalUserController extends UserController{
         return false;
     }
     public boolean addContentToPlaylist(String userName,Long playlistId,Long contentId){
+
         return true;
     }
 

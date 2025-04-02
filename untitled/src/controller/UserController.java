@@ -142,8 +142,4 @@ abstract public class UserController {
 
     }
     abstract StringBuilder showContent(Long contentId,String userName);
-
-
-
-
 }
