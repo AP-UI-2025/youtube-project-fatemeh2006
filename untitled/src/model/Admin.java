@@ -3,7 +3,7 @@ package model;
 public class Admin extends Account{
     private static Admin instance;
     private Admin(){
-        super( "admin", "admin123","fatima","aflaki", "aflak.f.f@gmail.com","0913", "profileCover");
+        super("Admin56","saieH1356","Fatemeh","Aflaki","aflaki.f.f@gmail.com","09131111111","aaa");
 
     }
     public static Admin getInstance(){

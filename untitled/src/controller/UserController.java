@@ -8,33 +8,33 @@ import model.*;
 abstract public class UserController {
     private static int registeredUsers;
 
-    public boolean canRegister(String newUserName){
+    public static boolean canRegister(String newUserName){
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
              if(Database.getInstance().getAllUsers().get(i).getUserName().equals(newUserName))
                  return false;
         }
         return true;
     }
-    public boolean acceptableEmail(String email){
+    public static boolean acceptableEmail(String email){
         Pattern emailPattern=Pattern.compile("@gmail.com");
         Matcher emailMatcher=emailPattern.matcher(email);
         return emailMatcher.find();
         //الگو میتواند بهتر باشد
 
     }
-    public boolean acceptablePhoneNumber(String phoneNumber){
+    public static boolean acceptablePhoneNumber(String phoneNumber){
         Pattern phoneNumberPattern=Pattern.compile("^(\\+98|0)9\\d{9}$");
         Matcher matcher=phoneNumberPattern.matcher(phoneNumber);
         return matcher.matches();
     }
-    public Long registration(String userName,String password,String firstName,String lastName,String email,String phoneNumber,String profileCover){
+    public static Long registration(String userName,String password,String firstName,String lastName,String email,String phoneNumber,String profileCover){
         Database.getInstance().getAllUsers().add(new NormalUser(userName,password,firstName,lastName,email,phoneNumber,profileCover));
         registeredUsers++;
         Database.getInstance().getAllUsers().get(registeredUsers-1).getUserPlaylists().add(new Playlist("Liked"));
         Database.getInstance().getAllUsers().get(registeredUsers-1).getUserPlaylists().add(new Playlist("Watch Later"));
         return Database.getInstance().getAllUsers().get(registeredUsers-1).getUserId();
     }
-    public  void chooseCategory(Long userid,Category firstCategory){
+    public static void chooseCategory(Long userid,Category firstCategory){
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
             if(Database.getInstance().getAllUsers().get(i).getUserId().equals(userid)){
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(firstCategory);
@@ -43,7 +43,7 @@ abstract public class UserController {
 
         }
     }
-    public  void chooseCategory(Long userid,Category firstCategory,Category secondCategory){
+    public static void chooseCategory(Long userid,Category firstCategory,Category secondCategory){
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
             if(Database.getInstance().getAllUsers().get(i).getUserId().equals(userid)){
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(firstCategory);
@@ -53,7 +53,7 @@ abstract public class UserController {
 
         }
     }
-    public void chooseCategory(Long userid,Category firstCategory,Category secondCategory,Category thirdCategory){
+    public static void chooseCategory(Long userid,Category firstCategory,Category secondCategory,Category thirdCategory){
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
             if(Database.getInstance().getAllUsers().get(i).getUserId().equals(userid)){
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(firstCategory);
@@ -64,7 +64,7 @@ abstract public class UserController {
 
         }
     }
-    public void chooseCategory(Long userid,Category firstCategory,Category secondCategory,Category thirdCategory,Category forthCategory){
+    public static void chooseCategory(Long userid,Category firstCategory,Category secondCategory,Category thirdCategory,Category forthCategory){
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
             if(Database.getInstance().getAllUsers().get(i).getUserId().equals(userid)){
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(firstCategory);
@@ -76,7 +76,7 @@ abstract public class UserController {
             
         }
     }
-    public boolean login(String userName,String password){
+    public static boolean login(String userName,String password){
         for(User x:Database.getInstance().getAllUsers()){
             if(x.getUserName().equals(userName) && x.getPassword().equals(password))
                 return true;
@@ -110,9 +110,8 @@ abstract public class UserController {
     }
     abstract public boolean createPlaylist(String choose,String userName,String playlistName);
     abstract public boolean addContentToPlaylist(String userName,Long playlistId,Long contentId);
-    public StringBuilder playContent(Long contentId){
-        return null;
-    }
+    abstract public StringBuilder playContent(Long contentId);
+    abstract boolean getPremium(String premiumSubscription);
     public void likeContent(Long contentId){
 
     }
@@ -137,9 +136,8 @@ abstract public class UserController {
     public void commentContent(String userName,Long contentId,String comment){
 
     }
-    abstract boolean getPremium(String premiumSubscription);
+
     public void increaseCredit(double money,String userName){
 
     }
-    abstract StringBuilder showContent(Long contentId,String userName);
 }

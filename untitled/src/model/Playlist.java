@@ -7,6 +7,7 @@ public class Playlist {
     private String playlistName;
     private ArrayList<Content> playlistContents=new ArrayList<>();
     private static int playlistCounter;
+    private int addedContents;
 
     public Playlist(String playlistName){
         this.playlistName=playlistName;
@@ -34,5 +35,13 @@ public class Playlist {
 
     public void setPlaylistContents(ArrayList<Content> playlistContents) {
         this.playlistContents = playlistContents;
+    }
+
+    public int getAddedContents() {
+        return addedContents;
+    }
+
+    public void setAddedContents(int addedContents) {
+        this.addedContents = addedContents;
     }
 }

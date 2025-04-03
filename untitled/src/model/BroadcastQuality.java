@@ -2,7 +2,7 @@ package model;
 
 public enum BroadcastQuality {
     lOW(360),MID(720),HIGH(1080);
-    private int quality;
+    private final int quality;
 
     BroadcastQuality(int quality){
         this.quality=quality;
