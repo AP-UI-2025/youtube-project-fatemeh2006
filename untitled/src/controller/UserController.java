@@ -83,26 +83,56 @@ abstract public class UserController {
         }
         return false;
     }
-    public StringBuilder showAccountInfo(String userName){
+    public static StringBuilder showAccountInfo(String userName){
         StringBuilder accountInfo = new StringBuilder();
         for(User x:Database.getInstance().getAllUsers()){
             if(x.getUserName().equals(userName)){
-                accountInfo.append("User Name: ").append(x.getUserName()).append(" User password: ").append(x.getPassword());
+                int i=1;
+                int j=1;
+                accountInfo.append("User Name: ").append(x.getUserName()).append("-User password: ").append(x.getPassword()).append("-Full Name: ").append(x.getFirstName()).append(x.getLastName()).append("\nPhone Number: ").append(x.getPhoneNumber()).append("-User profile Cover: ").append(x.getProfileCover());
+                if(x.getCredit()!=null)
+                {
+                    accountInfo.append("\nUser Credit: ").append(x.getCredit());
+                }
+                else if(x.getCredit()==null){
+                    accountInfo.append("\nUser Credit: ").append(0);
+                }
+                        accountInfo.append("-User Id: ").append(x.getUserId()).append("\nUser Playlists: ");
+                for(Playlist y:x.getUserPlaylists()){
+                    accountInfo.append("\n").append(i).append("_").append("Playlist Id: ").append(y.getPlaylistId()).append(" -Playlist Name: ").append(y.getPlaylistName());
+                    i++;
+                }
+                if(x.getUserChannel() != null)
+                {
+                    accountInfo.append("\nUser Channel Id: ").append(x.getUserChannel().getChannelId()).append(" -User Channel Name: ").append(x.getUserChannel().getChannelName());
+                }
+                if(x.getSubscription()!=null)
+                {
+                    accountInfo.append("\nSubscription: ");
+                    for (Channel y:x.getSubscription()){
+                        accountInfo.append("\n").append(j).append("-").append("Channel Id:").append(y.getChannelId()).append(" -Channel Name: ").append(y.getChannelName());
+                        j++;
+                    }
+                }
+                accountInfo.append("\nUser Favorite Categories: ");
+                for (Category y:x.getFavoriteCategory()){
+                    accountInfo.append("\n").append(y.name()).append(" ");
+                }
             }
         }
         return accountInfo;
     }
-    public void editAccountInfo(String NorP,String newNorP){
+    public static void editAccountInfo(String userName,String NorP,String newNorP){
         if(NorP.equals("N")){
             for(User x:Database.getInstance().getAllUsers()){
-                if(x.getUserName().equals(NorP)){
+                if(x.getUserName().equals(userName)){
                     x.setUserName(newNorP);
                 }
             }
         }
         else{
             for(User x:Database.getInstance().getAllUsers()){
-                if(x.getPassword().equals(NorP)){
+                if(x.getUserName().equals(userName)){
                     x.setPassword(newNorP);
                 }
             }

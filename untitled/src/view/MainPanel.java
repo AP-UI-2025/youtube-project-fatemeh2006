@@ -27,7 +27,24 @@ public class MainPanel {
             }
             else if(words[0].equals("Login"))
                 UserPanel.login(words[1],words[2]);
+                while (true){
+                    UserPanel.userMenu();
+                    String menuCommand=input.nextLine();
+                    String [] menu=menuCommand.split(" - ");
+                    if(menuCommand.equals("AccountInfo"))
+                        System.out.println(UserController.showAccountInfo(words[1]));
+                    else if(menu[0].equals("EditUserInfo")){
+                        UserController.editAccountInfo(words[1],menu[1],menu[2]);
+                        System.out.println("Editing was successful!");
+                    }
+                    else if(menu[0].equals("Logout"))
+                        break;
+
+                }
+
+
         }
+
 
 
     }

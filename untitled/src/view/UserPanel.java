@@ -65,6 +65,12 @@ public class UserPanel {
         else
             System.out.println("You could login!");
     }
+    public static void userMenu(){
+        System.out.println("This is the command list:\n"+"To see account info: "+"AccountInfo"
+                +"\nTo edit account info (choose [N] to edit name and choose [P] to edit password): "+"EditUserInfo - N|P - [new name OR password]"
+                +"\nTo log out: "+"Logout");
+
+    }
 
 
 }
