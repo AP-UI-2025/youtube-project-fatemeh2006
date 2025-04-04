@@ -1,5 +1,6 @@
 package view;
 
+import controller.NormalUserController;
 import controller.UserController;
 
 import java.util.Scanner;

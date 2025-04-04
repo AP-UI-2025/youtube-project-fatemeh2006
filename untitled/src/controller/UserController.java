@@ -122,7 +122,7 @@ abstract public class UserController {
         }
         return accountInfo;
     }
-    public static void editAccountInfo(String userName,String NorP,String newNorP){
+    public static void editAccountInfo(String userName, String NorP, String newNorP){
         if(NorP.equals("N")){
             for(User x:Database.getInstance().getAllUsers()){
                 if(x.getUserName().equals(userName)){
@@ -143,10 +143,25 @@ abstract public class UserController {
     abstract public StringBuilder playContent(Long contentId);
     abstract boolean getPremium(String premiumSubscription);
     public void likeContent(Long contentId){
-
+        for (Content x:Database.getInstance().getAllContents() ){
+            if(x.getContentId()==contentId)
+                x.setLikeCount(x.getLikeCount()+1);
+        }
     }
-    public StringBuilder searchContents(String contentName){
-        return null;
+    public StringBuilder searchContents(String contentNameOrChannelName){
+        int j=1;
+        StringBuilder search=new StringBuilder();
+        for(Content x:Database.getInstance().getAllContents()){
+            if(x.getContentName().equals(contentNameOrChannelName)){
+                search.append(playContent(x.getContentId()));
+            }
+        }
+        for(User y:Database.getInstance().getAllUsers()){
+            if(y.getUserChannel().getChannelName().equals(contentNameOrChannelName)){
+                    search.append("\nChannel Id: ").append(y.getUserChannel().getChannelId()).append(" -Channel Name: ").append(y.getUserChannel().getChannelName());
+            }
+        }
+        return search;
     }
     public StringBuilder sortContents(String sortBy){
         return null;
@@ -163,8 +178,16 @@ abstract public class UserController {
     public StringBuilder showSuggestedContents(String userName){
         return null;
     }
-    public void commentContent(String userName,Long contentId,String comment){
-
+    public void commentContent(String userName,Long contentId,String commentText,Date commentDate){
+        for (User x: Database.getInstance().getAllUsers()){
+            if(x.getUserName().equals(userName)){
+                for (Content y: Database.getInstance().getAllContents()){
+                    if(y.getContentId()==contentId){
+                        y.getComments().add(new Comment(x,commentText,commentDate));
+                    }
+                }
+            }
+        }
     }
 
     public void increaseCredit(double money,String userName){

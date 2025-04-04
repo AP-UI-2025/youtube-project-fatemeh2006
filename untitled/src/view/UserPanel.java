@@ -4,7 +4,7 @@ import controller.UserController;
 import model.Category;
 
 import java.util.Scanner;
-public class UserPanel {
+abstract public class UserPanel {
     static Scanner input=new Scanner(System.in);
 
 

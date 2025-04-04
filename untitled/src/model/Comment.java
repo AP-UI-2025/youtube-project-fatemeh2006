@@ -7,8 +7,10 @@ public class Comment {
    private String text;
    private Date commentDate;
 
-   public Comment(){
-
+   public Comment(User commenter,String text,Date commentDate){
+      this.commenter=commenter;
+      this.text=text;
+      this.commentDate=commentDate;
    }
 
    public User getCommenterUserName() {

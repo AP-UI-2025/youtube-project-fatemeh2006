@@ -1,9 +1,8 @@
 package controller;
 
-import model.Content;
-import model.Database;
-import model.Playlist;
-import model.User;
+import model.*;
+
+import java.text.SimpleDateFormat;
 
 public class NormalUserController extends UserController{
     private static NormalUserController instance;
@@ -33,13 +32,8 @@ public class NormalUserController extends UserController{
         }
         else{
             for(User x: Database.getInstance().getAllUsers()) {
-                if(x.getUserName().equals(userName) && x.getCreatedPlaylist()==3 ){
-                    return false;
-                }
-               else if (x.getUserName().equals(userName) && x.getCreatedPlaylist() < 3)
+               if (x.getUserName().equals(userName) )
                   x.getUserChannel().getChannelPlaylists().add(new Playlist(playlistName));
-                int createdPlaylists= x.getCreatedPlaylist()+1;
-                x.setCreatedPlaylist(createdPlaylists);
                 return true;
             }
         }
@@ -88,7 +82,36 @@ public class NormalUserController extends UserController{
             if(x.getContentId()==contentId && x.getIsExclusive())
                 return new StringBuilder("Sorry! you are not allowed to see this content!");
             else if(x.getContentId()==contentId){
-                return new StringBuilder(" ");
+                int i=1;
+                SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                x.setViewCount(x.getViewCount()+1);
+                StringBuilder contentInfo = new StringBuilder();
+                contentInfo.append("Name: ").append(x.getContentName()).append("Caption:\n").append(x.getContentCaption()).append("\nDuration: ")
+                        .append( String.format("%02d:%02d:%02d", x.getDuration().toHours(), x.getDuration().toMinutes()%60, x.getDuration().toSeconds()%60))
+                        .append("\nView count: ").append(x.getViewCount()).append("-Like count: ").append(x.getLikeCount())
+                        .append("\nCategory: ").append(x.getContentCategory().name())
+                        .append("\nlink: ").append(x.getContentLink()).append("\nCover: ").append(x.getContentCover())
+                        .append("\nPublish date: ").append(formatter.format(x.getPublishDate()));
+                if(x.getComments()!=null){
+                    for(Comment y:x.getComments()){
+                        contentInfo.append("\n").append(i).append("_").append("commenter: ").append(y.getCommenterUserName()).append("\ncomment text: ").append(y.getText()).append("\nComment Date: ").append(formatter.format(y.getCommentDate()));
+                        i++;
+                    }
+                }
+                if(x instanceof Video){
+                    contentInfo.append("\nVideo subtitle: ").append(((Video) x).getVideoSubtitle());
+                    if(x instanceof ShortVideo)
+                        contentInfo.append("\nSource name: ").append(((ShortVideo) x).getSourceName());
+                    else if(x instanceof NormalVideo)
+                        contentInfo.append("\nFormat: ").append(((NormalVideo) x).getBroadcastFormat().name()).append(" -Quality: ").append(((NormalVideo) x).getBroadcastQuality());
+                    else if(x instanceof LiveStream)
+                        contentInfo.append("\nOnline Viewers: ").append(((LiveStream) x).getOnlineViewer()).append("\nRelease Date : ").append(formatter.format(((LiveStream) x).getReleaseDate()));
+                }
+                else if(x instanceof Podcast){
+                    contentInfo.append("\nPodcast owner username: ").append(((Podcast) x).getPodcastOwnerUserName().getUserName());
+                }
+
+                return contentInfo;
             }
         }
         return null;

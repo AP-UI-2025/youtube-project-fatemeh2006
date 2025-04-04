@@ -1,9 +1,6 @@
 package controller;
 
-import model.BroadcastFormat;
-import model.BroadcastQuality;
-import model.Category;
-import model.User;
+import model.*;
 
 import java.time.Duration;
 import java.util.Date;
@@ -20,8 +17,17 @@ public class ChannelController {
         return instance;
     }
 
-        public void subscribeChannel(String userName,Long channelId){
+    public void subscribeChannel(String userName,Long channelId){
+        for(User x: Database.getInstance().getAllUsers()){
+            if(x.getUserName().equals(userName)){
+                for(User y:Database.getInstance().getAllUsers()){
+                    if(y.getUserChannel().getChannelId().equals(channelId)){
+                        x.getSubscription().add(y.getUserChannel());
+                    }
+                }
 
+            }
+        }
     }
     public StringBuilder showSubscription(String userName){
         return null;

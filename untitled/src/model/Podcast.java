@@ -1,17 +1,17 @@
 package model;
 
 public class Podcast extends Content{
-    private String podcastOwnerUserName;
+    private User podcastOwner;
 
     public Podcast(){
         super();
     }
 
-    public String getPodcastOwnerUserName() {
-        return podcastOwnerUserName;
+    public User getPodcastOwnerUserName() {
+        return podcastOwner;
     }
 
-    public void setPodcastOwnerUserName(String podcastOwnerUserName) {
-        this.podcastOwnerUserName = podcastOwnerUserName;
+    public void setPodcastOwnerUserName(User podcastOwner) {
+        this.podcastOwner = podcastOwner;
     }
 }
