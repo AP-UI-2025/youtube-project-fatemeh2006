@@ -1,17 +1,21 @@
 package model;
 
-public class Podcast extends Content{
-    private User podcastOwner;
+import java.time.Duration;
+import java.util.Date;
 
-    public Podcast(){
-        super();
+public class Podcast extends Content{
+    private String  podcastOwner;
+
+    public Podcast(String contentName, boolean isExclusive, String contentCaption, Duration duration, Date publishDate, Category contentCategory, String contentLink, String contentCover,String podcastOwner){
+        super(contentName,isExclusive,contentCaption,duration,publishDate,contentCategory,contentLink,contentCover);
+        this.podcastOwner=podcastOwner;
     }
 
-    public User getPodcastOwnerUserName() {
+    public String getPodcastOwnerUserName() {
         return podcastOwner;
     }
 
-    public void setPodcastOwnerUserName(User podcastOwner) {
+    public void setPodcastOwnerUserName(String podcastOwner) {
         this.podcastOwner = podcastOwner;
     }
 }

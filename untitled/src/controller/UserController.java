@@ -76,6 +76,17 @@ abstract public class UserController {
             
         }
     }
+    public static String normalOrPremium(String userName){
+        for (User user:Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals(userName)){
+                if(user instanceof NormalUser)
+                    return "normal";
+                else if(user instanceof PermiumUser)
+                    return "premium";
+            }
+        }
+        return "not found";
+    }
     public static boolean login(String userName,String password){
         for(User x:Database.getInstance().getAllUsers()){
             if(x.getUserName().equals(userName) && x.getPassword().equals(password))
@@ -140,25 +151,40 @@ abstract public class UserController {
     }
     abstract public boolean createPlaylist(String choose,String userName,String playlistName);
     abstract public boolean addContentToPlaylist(String userName,Long playlistId,Long contentId);
-    abstract public StringBuilder playContent(Long contentId);
+    abstract public  StringBuilder playContent(String userName,Long contentId);
     abstract boolean getPremium(String userName,String premiumSubscription);
-    public void likeContent(Long contentId){
-        for (Content x:Database.getInstance().getAllContents() ){
-            if(x.getContentId()==contentId)
-                x.setLikeCount(x.getLikeCount()+1);
-        }
-    }
-    public StringBuilder searchContents(String contentNameOrChannelName){
-        int j=1;
-        StringBuilder search=new StringBuilder();
-        for(Content x:Database.getInstance().getAllContents()){
-            if(x.getContentName().equals(contentNameOrChannelName)){
-                search.append(playContent(x.getContentId()));
+    public static void likeContent(String userName,Long contentId){
+        for (Content content:Database.getInstance().getAllContents() ){
+            if(content.getContentId()==contentId) {
+                content.setLikeCount(content.getLikeCount()+1);
+                for (User user:Database.getInstance().getAllUsers()){
+                    if(user.getUserName().equals(userName))
+                        user.getFavoriteCategory().add(content.getContentCategory());
+                }
             }
         }
-        for(User y:Database.getInstance().getAllUsers()){
-            if(y.getUserChannel().getChannelName().equals(contentNameOrChannelName)){
-                    search.append("\nChannel Id: ").append(y.getUserChannel().getChannelId()).append(" -Channel Name: ").append(y.getUserChannel().getChannelName());
+    }
+    public static StringBuilder searchContents(String userName,String contentNameOrChannelName){
+        int j=1;
+        StringBuilder search=new StringBuilder();
+        for(Content content:Database.getInstance().getAllContents()){
+            if(content.getContentName().equals(contentNameOrChannelName)){
+                for (User user:Database.getInstance().getAllUsers()){
+                    if(user.getUserName().equals(userName)){
+                        if(user instanceof NormalUser){
+                           search.append(NormalUserController.getInstance().playContent(userName,content.getContentId()));
+
+                        }
+                        else if(user instanceof  PermiumUser){
+                            search.append(PremiumUserController.getInstance().playContent(userName,content.getContentId()));
+                        }
+                    }
+                }
+            }
+        }
+        for(User user:Database.getInstance().getAllUsers()){
+            if(user.getUserChannel().getChannelName().equals(contentNameOrChannelName)){
+                    search.append("\nChannel Id: ").append(user.getUserChannel().getChannelId()).append(" -Channel Name: ").append(user.getUserChannel().getChannelName());
             }
         }
         return search;
@@ -172,13 +198,51 @@ abstract public class UserController {
     public StringBuilder filterBy(String choose,String filterBy){
         return null;
     }
-    public StringBuilder showPlaylists(String UserName){
-        return null;
+    public static StringBuilder showPlaylists(String UserName){
+        StringBuilder playlists=new StringBuilder();
+        for (User user:Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals("userNsme")){
+                for(Playlist playlist:user.getUserPlaylists()){
+                    playlists.append("\nplaylist name: ").append(playlist.getPlaylistName()).append(" - playlist id: ").append(playlist.getPlaylistId());
+                }
+            }
+        }
+        return playlists;
     }
-    public StringBuilder showSuggestedContents(String userName){
-        return null;
+    public static StringBuilder showChosenPlaylist(String userName,Long playlistId){
+        StringBuilder chosenPlaylist=new StringBuilder("Playlist contents: ");
+        for (User user:Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals(userName)){
+                for (Playlist playlist:user.getUserPlaylists()){
+                    if(playlist.getPlaylistId().equals(playlistId)){
+                        for (Content content:playlist.getPlaylistContents()){
+                              chosenPlaylist.append("\nContent name: ").append(content.getContentName()).append(" - Content id: ").append(content.getContentId());
+                        }
+                    }
+                }
+            }
+        }
+        return chosenPlaylist;
     }
-    public void commentContent(String userName,Long contentId,String commentText,Date commentDate){
+    public static StringBuilder showSuggestedContents(String userName){
+        StringBuilder suggestedContent=new StringBuilder("Suggested Contents:");
+        int i=1;
+        for (User user:Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals(userName)){
+                for (Category category:user.getFavoriteCategory()){
+                    for (Content content:Database.getInstance().getAllContents()){
+                        if(content.getContentCategory().equals(category)){
+                            suggestedContent.append("\n").append(i).append("Content id: ").append(content.getContentId()).append(" - Content Name: ").append(content.getContentName());
+                            i++;
+                        }
+                    }
+                }
+            }
+        }
+
+        return suggestedContent;
+    }
+    public static void commentContent(String userName,Long contentId,String commentText,Date commentDate){
         for (User x: Database.getInstance().getAllUsers()){
             if(x.getUserName().equals(userName)){
                 for (Content y: Database.getInstance().getAllContents()){
@@ -190,7 +254,7 @@ abstract public class UserController {
         }
     }
 
-    public void increaseCredit(double money,String userName){
+    public static void increaseCredit(double money,String userName){
         for (User user:Database.getInstance().getAllUsers()){
             if(user.getUserName().equals(userName)){
                 user.setCredit(user.getCredit()+money);

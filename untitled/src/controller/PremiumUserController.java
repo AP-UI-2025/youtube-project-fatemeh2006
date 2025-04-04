@@ -6,6 +6,16 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 
 public class PremiumUserController extends UserController{
+    private static PremiumUserController instance;
+
+    private PremiumUserController(){
+
+    }
+    public static PremiumUserController getInstance(){
+        if(instance==null)
+            instance=new PremiumUserController();
+        return instance;
+    }
 
     public boolean createPlaylist(String choose, String userName, String playlistName) {
         if (choose.equals("C")) {
@@ -50,36 +60,40 @@ public class PremiumUserController extends UserController{
         }
         return false;
     }
-    public StringBuilder playContent(Long contentId) {
-        for(Content x:Database.getInstance().getAllContents()){
-            if(x.getContentId()==contentId){
+    public StringBuilder playContent(String userName,Long contentId) {
+        for(Content content:Database.getInstance().getAllContents()){
+            if(content.getContentId()==contentId){
+                for (User user:Database.getInstance().getAllUsers()){
+                    if(user.getUserName().equals(userName))
+                        user.getFavoriteCategory().add(content.getContentCategory());
+                }
                 int i=1;
                 SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-                x.setViewCount(x.getViewCount()+1);
+                content.setViewCount(content.getViewCount()+1);
                 StringBuilder contentInfo = new StringBuilder();
-                contentInfo.append("Name: ").append(x.getContentName()).append("Caption:\n").append(x.getContentCaption()).append("\nDuration: ")
-                        .append( String.format("%02d:%02d:%02d", x.getDuration().toHours(), x.getDuration().toMinutes()%60, x.getDuration().toSeconds()%60))
-                        .append("\nView count: ").append(x.getViewCount()).append("-Like count: ").append(x.getLikeCount())
-                        .append("\nCategory: ").append(x.getContentCategory().name())
-                        .append("\nlink: ").append(x.getContentLink()).append("\nCover: ").append(x.getContentCover())
-                        .append("\nPublish date: ").append(formatter.format(x.getPublishDate()));
-                if(x.getComments()!=null){
-                    for(Comment y:x.getComments()){
+                contentInfo.append("Name: ").append(content.getContentName()).append("Caption:\n").append(content.getContentCaption()).append("\nDuration: ")
+                        .append( String.format("%02d:%02d:%02d", content.getDuration().toHours(), content.getDuration().toMinutes()%60, content.getDuration().toSeconds()%60))
+                        .append("\nView count: ").append(content.getViewCount()).append("-Like count: ").append(content.getLikeCount())
+                        .append("\nCategory: ").append(content.getContentCategory().name())
+                        .append("\nlink: ").append(content.getContentLink()).append("\nCover: ").append(content.getContentCover())
+                        .append("\nPublish date: ").append(formatter.format(content.getPublishDate()));
+                if(content.getComments()!=null){
+                    for(Comment y:content.getComments()){
                         contentInfo.append("\n").append(i).append("_").append("commenter: ").append(y.getCommenterUserName()).append("\ncomment text: ").append(y.getText()).append("\nComment Date: ").append(formatter.format(y.getCommentDate()));
                         i++;
                     }
                 }
-                if(x instanceof Video){
-                    contentInfo.append("\nVideo subtitle: ").append(((Video) x).getVideoSubtitle());
-                    if(x instanceof ShortVideo)
-                        contentInfo.append("\nSource name: ").append(((ShortVideo) x).getSourceName());
-                    else if(x instanceof NormalVideo)
-                        contentInfo.append("\nFormat: ").append(((NormalVideo) x).getBroadcastFormat().name()).append(" -Quality: ").append(((NormalVideo) x).getBroadcastQuality());
-                    else if(x instanceof LiveStream)
-                        contentInfo.append("\nOnline Viewers: ").append(((LiveStream) x).getOnlineViewer()).append("\nRelease Date : ").append(formatter.format(((LiveStream) x).getReleaseDate()));
+                if(content instanceof Video){
+                    contentInfo.append("\nVideo subtitle: ").append(((Video) content).getVideoSubtitle());
+                    if(content instanceof ShortVideo)
+                        contentInfo.append("\nSource name: ").append(((ShortVideo) content).getSourceName());
+                    else if(content instanceof NormalVideo)
+                        contentInfo.append("\nFormat: ").append(((NormalVideo) content).getBroadcastFormat().name()).append(" -Quality: ").append(((NormalVideo) content).getBroadcastQuality());
+                    else if(content instanceof LiveStream)
+                        contentInfo.append("\nOnline Viewers: ").append(((LiveStream) content).getOnlineViewer()).append("\nRelease Date : ").append(formatter.format(((LiveStream) content).getReleaseDate()));
                 }
-                else if(x instanceof Podcast){
-                    contentInfo.append("\nPodcast owner username: ").append(((Podcast) x).getPodcastOwnerUserName().getUserName());
+                else if(content instanceof Podcast){
+                    contentInfo.append("\nPodcast owner username: ").append(((Podcast) content).getPodcastOwnerUserName());
                 }
 
                 return contentInfo;
@@ -88,7 +102,7 @@ public class PremiumUserController extends UserController{
 
         return null;
     }
-    boolean getPremium(String userName,String premiumSubscription) {
+    public boolean getPremium(String userName,String premiumSubscription) {
         for (User user:Database.getInstance().getAllUsers()){
             if(user.getUserName().equals(userName) && user instanceof PermiumUser){
                 if(user.getCredit()>=SubscriptionPremium.valueOf(premiumSubscription).getCost()){

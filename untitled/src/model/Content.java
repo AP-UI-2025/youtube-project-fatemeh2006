@@ -19,7 +19,15 @@ abstract public class Content {
     private String contentCover;
     private ArrayList <Comment> comments = new ArrayList <>();
     private static int contentCounter;
-    public Content(){
+    public Content(String contentName,boolean isExclusive,String contentCaption,Duration duration,Date publishDate,Category contentCategory,String contentLink,String contentCover){
+        this.contentName=contentName;
+        this.isExclusive=isExclusive;
+        this.contentCaption=contentCaption;
+        this.duration=duration;
+        this.publishDate=publishDate;
+        this.contentCategory=contentCategory;
+        this.contentLink=contentLink;
+        this.contentCover=contentCover;
         final String contentCode="10";
         contentCounter++;
         String stringContentId=contentCode+contentCounter;

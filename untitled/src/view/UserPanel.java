@@ -66,10 +66,50 @@ abstract public class UserPanel {
             System.out.println("You could login!");
     }
     public static void userMenu(){
-        System.out.println("This is the command list:\n"+"To see account info: "+"AccountInfo"
-                +"\nTo edit account info (choose [N] to edit name and choose [P] to edit password): "+"EditUserInfo - N|P - [new name OR password]"
-                +"\nTo log out: "+"Logout");
-
+        System.out.println("This is options:"
+                +"\nTo see suggested content , enter : GetSuggestions"
+                +"\nTo search content      , enter : Search - [channel name OR content title]"
+                +"\nTo view channels       ,enter : ShowChannels"
+                +"\nTo access library       ,enter : Library"
+                +"\nTo see account info     ,enter : AccountInfo "
+                +"\nTo manage Channel       , enter : ChannelManagement"
+                +"\nTo logout               ,enter : Logout");
+    }
+    public static void searchMenu(){
+        System.out.println("To add a Content to playlist , enter: AddToPlaylist - [playlist ID] - [content ID]"
+        +"\nTo play content   , enter: Play - [content ID]");
+    }
+    public static void playContentMenu(){
+        System.out.println("To like a content  ,enter: Like - [content ID]"
+        +"\nTo comment   ,enter: AddComment - [content ID] - [comment]"
+        +"\nTo report     ,enter: Report - [content ID] - [explanation]");
+    }
+    public static void channelMenu(){
+        System.out.println("To see a channel  ,enter: ShowChannel - [Channel ID]"
+                +"\nTo subscribe a channel    , enter: Subscribe - [channel ID]");
+    }
+    public static void library(){
+        System.out.println("To see existing playlists  ,enter: ShowPlaylists"
+        +"\nTo create playlist   ,enter: CreatePlaylist - U|C - [playlist name](choose C to create in Channel and choose U to create in your panel!)"
+        +"\nTo see subscription: ,enter: ShowSubscriptions");
+    }
+    public static void chooseAPlaylist(){
+        System.out.println("To choose a special playlist  ,enter: Playlist -[Playlist ID]");
+    }
+    public static void AccountInfo(){
+        System.out.println("To increase account credit  ,enter: IncreaseCredit - [value]"
+                +"\nTo edit account info   ,enter: EditUserInfo - N|P - [new name OR password]"
+        +"\nTo get or renew premium subscription   ,enter: GetPremium - [package type]");
+    }
+    public static void ChannelManagement(){
+        System.out.println("To create your channel  ,enter: CreateChannel - [channel name] - [description] - [cover]"
+        +"\nTo see channel info  ,enter: ViewChannel"
+        +"\nTo edit channel ingo  ,enter: Edit - N|D - [new name OR description](probably you know but N :name D:description )"
+        +"\nTo add content to channel   ,enter: "
+        +"\nTo add playlist to channel  ,enter: CreatePlaylist - C - [playlist name] "
+                +"\nTo add content to playlist  ,enter: AddToPlaylist - [playlist ID] - [content ID]"
+        +"\nTo see channel subscribers ,enter: ShowChannelSubscribers"
+        +"To see channel contents  ,enter: ShowChannelContent");
     }
 
 

@@ -10,6 +10,7 @@ public class Channel {
     private User owner;
     private ArrayList<Playlist> channelPlaylists=new ArrayList<>();
     private ArrayList<User>followers=new ArrayList<>();
+    private ArrayList<Content>channelContents=new ArrayList<>();
 
     private static int channelCounter;
     public Channel(String channelName,String channelCaption,String channelCover,User owner){
@@ -73,5 +74,13 @@ public class Channel {
 
     public void setFollowers(ArrayList<User> followers) {
         this.followers = followers;
+    }
+
+    public ArrayList<Content> getChannelContents() {
+        return channelContents;
+    }
+
+    public void setChannelContents(ArrayList<Content> channelContents) {
+        this.channelContents = channelContents;
     }
 }
