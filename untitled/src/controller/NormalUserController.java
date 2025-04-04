@@ -3,6 +3,7 @@ package controller;
 import model.*;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 
 public class NormalUserController extends UserController{
     private static NormalUserController instance;
@@ -117,7 +118,31 @@ public class NormalUserController extends UserController{
         return null;
     }
 
-    public boolean getPremium(String premiumSubscription) {
+    public boolean getPremium(String userName,String premiumSubscription) {
+            for (User normalUser:Database.getInstance().getAllUsers()){
+                if(normalUser.getUserName().equals(userName)){
+                    if(normalUser.getCredit()>=SubscriptionPremium.valueOf(premiumSubscription).getCost()){
+                       normalUser.setCredit(normalUser.getCredit()-SubscriptionPremium.valueOf(premiumSubscription).getCost());
+                       Database.getInstance().getAllUsers().add(new PermiumUser(userName,normalUser.getPassword(),normalUser.getFirstName(),normalUser.getLastName(),normalUser.getEmail(),normalUser.getPhoneNumber(),normalUser.getProfileCover()));
+                       for(User premiumUser:Database.getInstance().getAllUsers()){
+                           if(premiumUser instanceof PermiumUser && premiumUser.getUserName().equals(userName)){
+                               premiumUser.setCredit(normalUser.getCredit());
+                               premiumUser.setUserPlaylists(normalUser.getUserPlaylists());
+                               premiumUser.setUserChannel(normalUser.getUserChannel());
+                               premiumUser.setSubscription(normalUser.getSubscription());
+                               premiumUser.setFavoriteCategory(normalUser.getFavoriteCategory());
+                               LocalDate currentDate = LocalDate.now();
+                               LocalDate dateAfterDurationDays = currentDate.plusDays(SubscriptionPremium.valueOf(premiumSubscription).getDuration());
+                               ((PermiumUser) premiumUser).setEndSubscriptionDate(dateAfterDurationDays);
+                               Database.getInstance().getAllUsers().remove(normalUser);
+                               return true;
+                           }
+                       }
+                    }
+                    else if(normalUser.getCredit()<SubscriptionPremium.valueOf(premiumSubscription).getCost())
+                        return false;
+                }
+            }
         return false;
     }
 

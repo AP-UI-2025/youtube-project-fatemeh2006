@@ -141,7 +141,7 @@ abstract public class UserController {
     abstract public boolean createPlaylist(String choose,String userName,String playlistName);
     abstract public boolean addContentToPlaylist(String userName,Long playlistId,Long contentId);
     abstract public StringBuilder playContent(Long contentId);
-    abstract boolean getPremium(String premiumSubscription);
+    abstract boolean getPremium(String userName,String premiumSubscription);
     public void likeContent(Long contentId){
         for (Content x:Database.getInstance().getAllContents() ){
             if(x.getContentId()==contentId)
@@ -191,6 +191,10 @@ abstract public class UserController {
     }
 
     public void increaseCredit(double money,String userName){
-
+        for (User user:Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals(userName)){
+                user.setCredit(user.getCredit()+money);
+            }
+        }
     }
 }

@@ -35,8 +35,12 @@ public class ChannelController {
     public StringBuilder showChannels(){
         return null;
     }
-    public void createChannel(String channelName,String channelCaption,String channelCover){
-
+    public void createChannel(String userName,String channelName,String channelCaption,String channelCover){
+        for (User user:Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals(userName)){
+                user.setUserChannel(new Channel(channelName,channelCaption,channelCover,user));
+            }
+        }
     }
     public void viewChannel(Long channelId,String userName){
 

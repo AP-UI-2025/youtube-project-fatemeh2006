@@ -12,7 +12,11 @@ public class Channel {
     private ArrayList<User>followers=new ArrayList<>();
 
     private static int channelCounter;
-    public Channel(){
+    public Channel(String channelName,String channelCaption,String channelCover,User owner){
+        this.channelName=channelName;
+        this.channelCaption=channelCaption;
+        this.channelCover=channelCover;
+        this.owner=owner;
         final String channelCode="20";
         channelCounter++;
         String stringChannelId=channelCode+channelCounter;

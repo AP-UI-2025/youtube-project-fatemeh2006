@@ -3,6 +3,7 @@ package controller;
 import model.*;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 
 public class PremiumUserController extends UserController{
 
@@ -87,7 +88,21 @@ public class PremiumUserController extends UserController{
 
         return null;
     }
-    boolean getPremium(String premiumSubscription) {
+    boolean getPremium(String userName,String premiumSubscription) {
+        for (User user:Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals(userName) && user instanceof PermiumUser){
+                if(user.getCredit()>=SubscriptionPremium.valueOf(premiumSubscription).getCost()){
+                    LocalDate currentDate = LocalDate.now();
+                    LocalDate dateAfterDurationDays = currentDate.plusDays(SubscriptionPremium.valueOf(premiumSubscription).getDuration());
+                    ((PermiumUser) user).setEndSubscriptionDate(dateAfterDurationDays);
+                    user.setCredit(user.getCredit()-SubscriptionPremium.valueOf(premiumSubscription).getCost());
+                    return true;
+                }
+                else if(user.getCredit()<SubscriptionPremium.valueOf(premiumSubscription).getCost())
+                    return false;
+
+            }
+        }
         return false;
     }
 
