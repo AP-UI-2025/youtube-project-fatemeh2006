@@ -1,5 +1,6 @@
 package model;
 
 public enum BroadcastFormat {
-    MP4,MKV,MOV,WMV
+    MKV, MOV, MP4, WMV
+
 }

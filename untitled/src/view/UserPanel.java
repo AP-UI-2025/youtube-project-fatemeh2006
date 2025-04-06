@@ -73,6 +73,8 @@ import java.util.Scanner;
                 +"\nTo access library       ,enter : Library"
                 +"\nTo see account info     ,enter : AccountInfo "
                 +"\nTo manage Channel       , enter : ChannelManagement"
+                +"\nTo sort contents:       ,enter :Sort - L|V "
+                +"\nTo filter contents:     ,enter: Filter - V|P or Filter - C|D - [filter by]"
                 +"\nTo logout               ,enter : Logout");
     }
     public static void searchMenu(){

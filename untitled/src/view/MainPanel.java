@@ -131,7 +131,7 @@ public class MainPanel {
                         UserController.increaseCredit(Long.parseLong(accountInfoWords[1]), words[1]);
                         System.out.println("Your account is charged now!");
                     } else if (accountInfoWords[0].equals("EditUserInfo")) {
-                        UserController.editAccountInfo(words[1], channelManagementWors[1], channelManagementWors[2]);
+                        UserController.editAccountInfo(words[1], accountInfoWords[1], accountInfoWords[2]);
                         System.out.println("Editing was successful!");
                     } else if (accountInfoWords[0].equals("GetPremium")) {
                         String userType = UserController.normalOrPremium(words[1]);
@@ -195,12 +195,16 @@ public class MainPanel {
                                 System.out.println("Publishing was successful!");
                             }
                         }
-                    } else if (channelManagementWors[0].equals("CreatePlaylist")) {
+                    } else if (channelManagementWords[0].equals("CreatePlaylist")) {
                         String userType = UserController.normalOrPremium(words[1]);
                         if (userType.equals("normal"))
-                            NormalUserController.getInstance().createPlaylist(channelManagementWors[1], words[1], channelManagementWors[2]);
+                        {
+                            NormalUserController.getInstance().createPlaylist(channelManagementWords[1], words[1], channelManagementWords[2]);
+                        }
                         else if (userType.equals("premium"))
+                        {
                             PremiumUserController.getInstance().createPlaylist(channelManagementWors[1], words[1], channelManagementWors[2]);
+                        }
                         System.out.println("Creating playlist was successful!");
                     } else if (channelManagementWords[0].equals("AddToPlaylist")) {
                         String userType = UserController.normalOrPremium(words[1]);
@@ -213,7 +217,17 @@ public class MainPanel {
                         System.out.println(ChannelController.getInstance().showChannelSubscribers(words[1]));
                     else if (channelManagementWords[0].equals("ShowChannelContent"))
                         System.out.println(ChannelController.getInstance().showChannelContent(words[1]));
-                } else if (channelManagementWors[0].equals("Logout"))
+                }
+                else if(channelManagementWors[0].equals("Sort"))
+                    System.out.println(UserController.sortContents(channelManagementWors[1]));
+                else if(channelManagementWors[0].equals("Filter")){
+                    if(channelManagementWors.length==2)
+                        System.out.println(UserController.filterContent(channelManagementWors[1]));
+                    else
+                        System.out.println(UserController.filterBy(" ",channelManagementWors[2]));
+                }
+                //احتمال میدم اینا غلط باشه
+                else if (channelManagementWors[0].equals("Logout"))
                     start();
 
             }

@@ -1,6 +1,8 @@
 package controller;
 
+import java.text.SimpleDateFormat;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.regex.*;
 import java.util.Date;
 import model.*;
@@ -16,9 +18,8 @@ abstract public class UserController {
         return true;
     }
     public static boolean acceptableEmail(String email){
-        Pattern emailPattern=Pattern.compile("@gmail.com");
-        Matcher emailMatcher=emailPattern.matcher(email);
-        return emailMatcher.find();
+        Pattern emailPattern=Pattern.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,6}$");
+        return emailPattern.matcher(email).matches();
         //الگو میتواند بهتر باشد
 
     }
@@ -166,7 +167,7 @@ abstract public class UserController {
     }
     public static StringBuilder searchContents(String userName,String contentNameOrChannelName){
         int j=1;
-        StringBuilder search=new StringBuilder();
+        StringBuilder search=new StringBuilder(" : ");
         for(Content content:Database.getInstance().getAllContents()){
             if(content.getContentName().equals(contentNameOrChannelName)){
                 for (User user:Database.getInstance().getAllUsers()){
@@ -183,20 +184,122 @@ abstract public class UserController {
             }
         }
         for(User user:Database.getInstance().getAllUsers()){
-            if(user.getUserChannel().getChannelName().equals(contentNameOrChannelName)){
+            if( user.getUserChannel()!=null && user.getUserChannel().getChannelName().equals(contentNameOrChannelName)){
                     search.append("\nChannel Id: ").append(user.getUserChannel().getChannelId()).append(" -Channel Name: ").append(user.getUserChannel().getChannelName());
             }
         }
         return search;
     }
-    public StringBuilder sortContents(String sortBy){
-        return null;
+    public  static StringBuilder sortContents(String sortBy){
+        if(sortBy.equals("L")){
+            for (int i = 0; i < Database.getInstance().getAllContents().size()-1; i++) {
+                for (int j = 0; j <Database.getInstance().getAllContents().size()-1-i ; j++) {
+                    if(Database.getInstance().getAllContents().get(j).getLikeCount()>Database.getInstance().getAllContents().get(j+1).getLikeCount()){
+                        Content temp=Database.getInstance().getAllContents().get(j);
+                        Database.getInstance().getAllContents().add(j,Database.getInstance().getAllContents().get(j+1));
+                        Database.getInstance().getAllContents().add(j+1,temp);
+                    }
+                }
+            }
+        }
+        else if(sortBy.equals("V")){
+            for (int i = 0; i < Database.getInstance().getAllContents().size()-1; i++) {
+                for (int j = 0; j <Database.getInstance().getAllContents().size()-1-i ; j++) {
+                    if(Database.getInstance().getAllContents().get(j).getViewCount()>Database.getInstance().getAllContents().get(j+1).getViewCount()){
+                        Content temp=Database.getInstance().getAllContents().get(j);
+                        Database.getInstance().getAllContents().add(j,Database.getInstance().getAllContents().get(j+1));
+                        Database.getInstance().getAllContents().add(j+1,temp);
+                    }
+                }
+            }
+        }
+        return AdminController.getInstance().showAllContents();
     }
-    public StringBuilder filterContent(String filterBy){
-        return null;
+    public static StringBuilder filterContent(String filterBy){
+        ArrayList<Content>filteredContents=new ArrayList<>();
+        if(filterBy.equals("V")){
+            for (Content content:Database.getInstance().getAllContents()){
+                if(content instanceof Video)
+                    filteredContents.add(content);
+            }
+        }
+        else if(filterBy.equals("P")){
+            for (Content content:Database.getInstance().getAllContents()){
+                if(content instanceof Podcast)
+                    filteredContents.add(content);
+            }
+        }
+        StringBuilder allContents=new StringBuilder();
+        for(Content content:filteredContents){
+            int i=1;
+            SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+            StringBuilder contentInfo = new StringBuilder();
+            contentInfo.append("\nID: ").append(content.getContentId()).append("\nName: ").append(content.getContentName()).append("Caption:\n").append(content.getContentCaption()).append("\nDuration: ")
+                    .append( String.format("%02d:%02d:%02d", content.getDuration().toHours(), content.getDuration().toMinutes()%60, content.getDuration().toSeconds()%60))
+                    .append("\nView count: ").append(content.getViewCount()).append("-Like count: ").append(content.getLikeCount())
+                    .append("\nCategory: ").append(content.getContentCategory().name())
+                    .append("\nlink: ").append(content.getContentLink()).append("\nCover: ").append(content.getContentCover())
+                    .append("\nPublish date: ").append(formatter.format(content.getPublishDate()));
+            if(content.getComments()!=null){
+                for(Comment comment:content.getComments()){
+                    contentInfo.append("\n").append(i).append("_").append("commenter: ").append(comment.getCommenterUserName()).append("\ncomment text: ").append(comment.getText()).append("\nComment Date: ").append(formatter.format(comment.getCommentDate()));
+                    i++;
+                }
+            }
+            if(content instanceof Video){
+                contentInfo.append("\nVideo subtitle: ").append(((Video) content).getVideoSubtitle());
+                if(content instanceof ShortVideo)
+                    contentInfo.append("\nSource name: ").append(((ShortVideo) content).getSourceName());
+                else if(content instanceof NormalVideo)
+                    contentInfo.append("\nFormat: ").append(((NormalVideo) content).getBroadcastFormat().name()).append(" -Quality: ").append(((NormalVideo) content).getBroadcastQuality());
+                else if(content instanceof LiveStream)
+                    contentInfo.append("\nOnline Viewers: ").append(((LiveStream) content).getOnlineViewer()).append("\nRelease Date : ").append(formatter.format(((LiveStream) content).getReleaseDate()));
+            }
+            else if(content instanceof Podcast){
+                contentInfo.append("\nPodcast owner username: ").append(((Podcast) content).getPodcastOwnerUserName());
+            }
+            allContents.append(contentInfo);
+        }
+        return allContents;
     }
-    public StringBuilder filterBy(String choose,String filterBy){
-        return null;
+    public static StringBuilder filterBy(String choose,String filterBy){
+        ArrayList<Content>filteredContents=new ArrayList<>();
+        for (Content content:Database.getInstance().getAllContents()){
+            if(content.getContentCategory().equals(Category.valueOf(filterBy)))
+                filteredContents.add(content);
+        }
+        StringBuilder allContents=new StringBuilder();
+        for(Content content:filteredContents){
+            int i=1;
+            SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+            StringBuilder contentInfo = new StringBuilder();
+            contentInfo.append("\nID: ").append(content.getContentId()).append("\nName: ").append(content.getContentName()).append("Caption:\n").append(content.getContentCaption()).append("\nDuration: ")
+                    .append( String.format("%02d:%02d:%02d", content.getDuration().toHours(), content.getDuration().toMinutes()%60, content.getDuration().toSeconds()%60))
+                    .append("\nView count: ").append(content.getViewCount()).append("-Like count: ").append(content.getLikeCount())
+                    .append("\nCategory: ").append(content.getContentCategory().name())
+                    .append("\nlink: ").append(content.getContentLink()).append("\nCover: ").append(content.getContentCover())
+                    .append("\nPublish date: ").append(formatter.format(content.getPublishDate()));
+            if(content.getComments()!=null){
+                for(Comment comment:content.getComments()){
+                    contentInfo.append("\n").append(i).append("_").append("commenter: ").append(comment.getCommenterUserName()).append("\ncomment text: ").append(comment.getText()).append("\nComment Date: ").append(formatter.format(comment.getCommentDate()));
+                    i++;
+                }
+            }
+            if(content instanceof Video){
+                contentInfo.append("\nVideo subtitle: ").append(((Video) content).getVideoSubtitle());
+                if(content instanceof ShortVideo)
+                    contentInfo.append("\nSource name: ").append(((ShortVideo) content).getSourceName());
+                else if(content instanceof NormalVideo)
+                    contentInfo.append("\nFormat: ").append(((NormalVideo) content).getBroadcastFormat().name()).append(" -Quality: ").append(((NormalVideo) content).getBroadcastQuality());
+                else if(content instanceof LiveStream)
+                    contentInfo.append("\nOnline Viewers: ").append(((LiveStream) content).getOnlineViewer()).append("\nRelease Date : ").append(formatter.format(((LiveStream) content).getReleaseDate()));
+            }
+            else if(content instanceof Podcast){
+                contentInfo.append("\nPodcast owner username: ").append(((Podcast) content).getPodcastOwnerUserName());
+            }
+            allContents.append(contentInfo);
+        }
+        return allContents;
     }
     public static StringBuilder showPlaylists(String UserName){
         StringBuilder playlists=new StringBuilder();
@@ -257,7 +360,12 @@ abstract public class UserController {
     public static void increaseCredit(double money,String userName){
         for (User user:Database.getInstance().getAllUsers()){
             if(user.getUserName().equals(userName)){
-                user.setCredit(user.getCredit()+money);
+                if(user.getCredit()!=null)
+                {
+                    user.setCredit(user.getCredit()+money);
+                }
+                else
+                    user.setCredit(money);
             }
         }
     }

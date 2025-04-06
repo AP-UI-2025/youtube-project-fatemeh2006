@@ -42,30 +42,30 @@ public class NormalUserController extends UserController{
     }
     public boolean addContentToPlaylist(String userName,Long playlistId,Long contentId){
 
-        for(User x:Database.getInstance().getAllUsers()) {
-            if(x.getUserName().equals(userName)) {
-                for (Playlist y: x.getUserPlaylists()) {
-                    if(y.getPlaylistId().equals(playlistId)) {
-                        if (y.getAddedContents() == 10)
+        for(User user:Database.getInstance().getAllUsers()) {
+            if(user.getUserName().equals(userName)) {
+                for (Playlist playlist: user.getUserPlaylists()) {
+                    if(playlist.getPlaylistId().equals(playlistId)) {
+                        if (playlist.getAddedContents() == 10)
                             return false;
                         else {
-                            for (Content z : Database.getInstance().getAllContents()) {
-                                if (z.getContentId() == contentId && y.getAddedContents() < 10) {
-                                    y.getPlaylistContents().add(z);
+                            for (Content content : Database.getInstance().getAllContents()) {
+                                if (content.getContentId() == contentId && playlist.getAddedContents() < 10) {
+                                    playlist.getPlaylistContents().add(content);
                                     return true;
                                 }
                             }
                         }
                     }
                     else{
-                        for(Playlist a:x.getUserChannel().getChannelPlaylists()){
-                            if(a.getPlaylistId().equals(playlistId)){
-                                if(a.getAddedContents()==10)
+                        for(Playlist channelPlaylist:user.getUserChannel().getChannelPlaylists()){
+                            if(channelPlaylist.getPlaylistId().equals(playlistId)){
+                                if(channelPlaylist.getAddedContents()==10)
                                     return false;
                                 else{
-                                    for (Content z : Database.getInstance().getAllContents()) {
-                                        if (z.getContentId() == contentId && a.getAddedContents() < 10){
-                                            a.getPlaylistContents().add(z);
+                                    for (Content channelContent : Database.getInstance().getAllContents()) {
+                                        if (channelContent.getContentId() == contentId && channelPlaylist.getAddedContents() < 10){
+                                            channelPlaylist.getPlaylistContents().add(channelContent);
                                             return true;
                                         }
                                     }
