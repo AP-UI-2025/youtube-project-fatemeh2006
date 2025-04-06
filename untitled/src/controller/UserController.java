@@ -89,7 +89,7 @@ abstract public class UserController {
     }
     public static boolean login(String userName,String password){
         for(User x:Database.getInstance().getAllUsers()){
-            if(x.getUserName().equals(userName) && x.getPassword().equals(password))
+            if(x.getUserName().equals(userName) && x.getPassword().equals(password) && !x.getIsBaned())
                 return true;
         }
         return false;
@@ -201,7 +201,7 @@ abstract public class UserController {
     public static StringBuilder showPlaylists(String UserName){
         StringBuilder playlists=new StringBuilder();
         for (User user:Database.getInstance().getAllUsers()){
-            if(user.getUserName().equals("userNsme")){
+            if(user.getUserName().equals(UserName)){
                 for(Playlist playlist:user.getUserPlaylists()){
                     playlists.append("\nplaylist name: ").append(playlist.getPlaylistName()).append(" - playlist id: ").append(playlist.getPlaylistId());
                 }
@@ -232,7 +232,7 @@ abstract public class UserController {
                 for (Category category:user.getFavoriteCategory()){
                     for (Content content:Database.getInstance().getAllContents()){
                         if(content.getContentCategory().equals(category)){
-                            suggestedContent.append("\n").append(i).append("Content id: ").append(content.getContentId()).append(" - Content Name: ").append(content.getContentName());
+                            suggestedContent.append("\n").append(i).append("_Content id: ").append(content.getContentId()).append(" - Content Name: ").append(content.getContentName());
                             i++;
                         }
                     }

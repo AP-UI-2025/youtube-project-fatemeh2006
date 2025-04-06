@@ -4,7 +4,7 @@ import controller.UserController;
 import model.Category;
 
 import java.util.Scanner;
-abstract public class UserPanel {
+ public class UserPanel {
     static Scanner input=new Scanner(System.in);
 
 
@@ -106,10 +106,14 @@ abstract public class UserPanel {
         +"\nTo see channel info  ,enter: ViewChannel"
         +"\nTo edit channel ingo  ,enter: Edit - N|D - [new name OR description](probably you know but N :name D:description )"
         +"\nTo add content to channel   ,enter: "
+                +"\n Publish - P - [Y|N] - [title] - [description] - [duration(seconds)] - [category](UPERCASE) - [content link] - [cover] - [podcaster](podcast)"
+                +"\nPublish - NV - [Y|N] - [title] - [description] - [duration(seconds)] - [category](UPERCASE) - [content link] - [cover] - [subtitle] - [quality](UPERCASE,LOW,MID,HIGH) - [format](normal video)"
+                +"\nPublish - SV - [Y|N] - [title] - [description] - [duration(seconds)] - [category](UPERCASE) - [content link] - [cover] - [subtitle] - [audio title](short video)"
+                +"\nPublish - LS - [Y|N] - [title] - [description] - [duration(seconds)] - [category](UPERCASE) - [content link] - [cover] - [subtitle] - [scheduled date(yyyy-MM-dd)](live stream)"
         +"\nTo add playlist to channel  ,enter: CreatePlaylist - C - [playlist name] "
                 +"\nTo add content to playlist  ,enter: AddToPlaylist - [playlist ID] - [content ID]"
         +"\nTo see channel subscribers ,enter: ShowChannelSubscribers"
-        +"To see channel contents  ,enter: ShowChannelContent");
+        +"\nTo see channel contents  ,enter: ShowChannelContent");
     }
 
 

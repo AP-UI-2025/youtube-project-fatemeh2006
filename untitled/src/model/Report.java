@@ -5,18 +5,19 @@ public class Report {
     private Long reportedContentId;
     private Long reportedUserId;
     private String reportCaption;
+    private final Long reportId;
+    private static int reportCounter;
+
 
     public Report(User reporter,Long reportedContentId,String reportCaption){
         this.reporter=reporter;
         this.reportedContentId=reportedContentId;
         this.reportCaption=reportCaption;
+        final String reportCode="70";
+        reportCounter++;
+        String stringReportId=reportCode+reportCounter;
+        this.reportId= (long) Integer.parseInt(stringReportId);
     }
-    public Report(User reporter,String reportCaption,Long reportedUserId){
-        this.reporter=reporter;
-        this.reportCaption=reportCaption;
-        this.reportedUserId=reportedUserId;
-    }
-
     public User getReporter() {
         return reporter;
     }
@@ -47,5 +48,10 @@ public class Report {
 
     public void setReportCaption(String reportCaption) {
         this.reportCaption = reportCaption;
+    }
+    ;
+
+    public Long getReportId() {
+        return reportId;
     }
 }

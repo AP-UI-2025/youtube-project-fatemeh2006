@@ -16,13 +16,13 @@ public class ChannelController {
             instance = new ChannelController();
         return instance;
     }
-
     public void subscribeChannel(String userName,Long channelId){
         for(User user: Database.getInstance().getAllUsers()){
             if(user.getUserName().equals(userName)){
                 for(User channelOwner:Database.getInstance().getAllUsers()){
                     if(channelOwner.getUserChannel().getChannelId().equals(channelId)){
                         user.getSubscription().add(channelOwner.getUserChannel());
+                        channelOwner.getUserChannel().getFollowers().add(user);
                         for (Playlist playlist:channelOwner.getUserChannel().getChannelPlaylists()){
                             for(Content content:playlist.getPlaylistContents()){
                                 user.getFavoriteCategory().add(content.getContentCategory());
@@ -75,39 +75,90 @@ public class ChannelController {
             }
         }
     }
-    public void viewChannel(Long channelId,String userName){
+    public StringBuilder viewChannel(String userName){
+        StringBuilder channel=new StringBuilder();
+        for (User user:Database.getInstance().getAllUsers()){
+            if (user.getUserName().equals(userName)){
+                channel.append(showChosenChannel(user.getUserChannel().getChannelId()));
+            }
+        }
+        return channel;
     }
-    public void addPodcast(Long playlistId,String userName, boolean isExclusive, String contentName, String contentCaption, Duration duration, Category category, String contentLink, String contentCover, String owner,Date publishDate){
+    public void addPodcast(String userName, boolean isExclusive, String contentName, String contentCaption, Duration duration, Category category, String contentLink, String contentCover, String owner){
         for (User user:Database.getInstance().getAllUsers()){
             if(user.getUserName().equals(userName)){
-                for (Playlist playlist:user.getUserChannel().getChannelPlaylists()){
-                    if(playlist.getPlaylistId().equals(playlistId)){
-                        Content newContent=new Podcast(contentName,isExclusive,contentCaption,duration,publishDate,category,contentLink,contentCover,owner);
-                        playlist.getPlaylistContents().add(newContent);
-                        playlist.setAddedContents(playlist.getAddedContents()+1);
+                        Content newContent=new Podcast(contentName,isExclusive,contentCaption,duration,new Date(),category,contentLink,contentCover,owner);
+                        user.getUserChannel().getChannelContents().add(newContent);
                         Database.getInstance().getAllContents().add(newContent);
-                    }
+            }
+        }
+    }
+    public void addNormalVideo(String userName, boolean isExclusive, String contentName, String contentCaption, Duration duration, Category category, String contentLink, String contentCover, String subtitle, BroadcastFormat format, BroadcastQuality quality){
+        for(User user:Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals(userName)){
+                Content newContent=new NormalVideo(contentName,isExclusive,contentCaption,duration,new Date(),category,contentLink,contentCover,subtitle,quality,format);
+                user.getUserChannel().getChannelContents().add(newContent);
+                Database.getInstance().getAllContents().add(newContent);
+            }
+        }
+
+    }
+    public boolean addShortVideo(String userName,boolean isExclusive,String contentName, String contentCaption, Duration duration,Category category,String contentLink,String contentCover,String subtitle,String audioTitle){
+        if(duration.getSeconds()>30)
+            return false;
+        for(User user:Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals(userName)){
+                Content newContent= new ShortVideo(contentName, isExclusive, contentCaption,duration, new Date(),category,contentLink,contentCover,subtitle,audioTitle);
+                user.getUserChannel().getChannelContents().add(newContent);
+                Database.getInstance().getAllContents().add(newContent);
+                return true;
+            }
+        }
+        return false;
+    }
+    public void addLiveStream(String userName, boolean isExclusive, String contentName, String contentCaption, Duration duration, Category category, String contentLink, String contentCover, String subtitle, Date scheduledDate){
+        for(User user:Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals(userName)){
+                Content newContent= new LiveStream(contentName, isExclusive, contentCaption,duration, new Date(),category,contentLink,contentCover,subtitle,scheduledDate);
+                user.getUserChannel().getChannelContents().add(newContent);
+                Database.getInstance().getAllContents().add(newContent);
+            }
+        }
+
+    }
+    public StringBuilder showChannelContent(String userName){
+        StringBuilder contents=new StringBuilder();
+        for (User user:Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals(userName)){
+                for (Content content:user.getUserChannel().getChannelContents())
+                {
+                    contents.append("\nContent name: ").append(content.getContentName()).append(" - Content Id: ").append(content.getContentId());
+                }
+            }
+        }
+        return contents;
+    }
+    public StringBuilder showChannelSubscribers(String userName) {
+        StringBuilder followers=new StringBuilder("Followers: ");
+        for (User user : Database.getInstance().getAllUsers()) {
+            if (user.getUserName().equals(userName)) {
+                for (User follower : user.getUserChannel().getFollowers()){
+                    followers.append("\n follower name: ").append(follower.getUserName());
                 }
 
             }
         }
+        return followers;
     }
-    public void addNormalVideo(String userName, String isExclusive, String contentName, String contentCaption, Duration duration, Category category, String contentLink, String contentCover, String subtitle, BroadcastFormat format, BroadcastQuality quality){
-
-    }
-    public void addShortVideo(String userName,String isExclusive,String contentName, String contentCaption, Duration duration,Category category,String contentLink,String contentCover,String subtitle,String audioTitle){
-
-    }
-    public void addLiveStream(String userName, String isExclusive, String contentName, String contentCaption, Duration duration, Category category, String contentLink, String contentCover, String subtitle, Date scheduledDate){
-
-    }
-    public StringBuilder showChannelContent(Long channelId,String userName){
-        return null;
-    }
-    public StringBuilder showChannelSubscribers(Long channelId,String userName){
-        return null;
-    }
-    public void editChannelInfo(String NorD,String newNorD){
+    public void editChannelInfo(String userName,String NorD,String newNorD){
+        for (User user:Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals(userName)){
+                if(NorD.equals("N"))
+                    user.getUserChannel().setChannelName(newNorD);
+                else if(NorD.equals("D"))
+                  user.getUserChannel().setChannelCaption(newNorD);
+            }
+        }
 
     }
 
