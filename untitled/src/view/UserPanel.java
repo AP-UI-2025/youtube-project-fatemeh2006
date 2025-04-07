@@ -58,12 +58,13 @@ import java.util.Scanner;
         }
 
     }
-    public static void login(String username,String password){
+    public static boolean login(String username,String password){
         boolean canLogin=UserController.login(username,password);
         if(!canLogin)
-            System.out.println("Sorry! username or password is wrong!");
+            System.out.println("Sorry! username or password is wrong! or you are baned");
         else
             System.out.println("You could login!");
+        return canLogin;
     }
     public static void userMenu(){
         System.out.println("This is options:"
@@ -84,7 +85,7 @@ import java.util.Scanner;
     public static void playContentMenu(){
         System.out.println("To like a content  ,enter: Like - [content ID]"
         +"\nTo comment   ,enter: AddComment - [content ID] - [comment]"
-        +"\nTo report     ,enter: Report - [content ID] - [explanation]");
+        +"\nTo report     ,enter: Report - [content ID] - [explanation] - [content owner ID]");
     }
     public static void channelMenu(){
         System.out.println("To see a channel  ,enter: ShowChannel - [Channel ID]"

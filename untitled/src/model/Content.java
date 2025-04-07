@@ -123,4 +123,5 @@ abstract public class Content {
      public void setComments(ArrayList<Comment> comments) {
          this.comments = comments;
      }
- }
+
+}

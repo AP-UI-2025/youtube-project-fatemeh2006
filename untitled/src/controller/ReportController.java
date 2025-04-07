@@ -16,16 +16,15 @@ public class ReportController {
             instance = new ReportController();
         return instance;
     }
-    public void reportContent(String userName,Long contentId,String explanation){
-        for (User x:Database.getInstance().getAllUsers()){
-            if(x.getUserName().equals(userName))
+    public void reportContent(String userName,Long contentId,String explanation,Long reportedUserId){
+        for (User user:Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals(userName))
             {
-                Report newReport=new Report(x,contentId,explanation);
+                Report newReport=new Report(user,contentId,explanation);
                 Database.getInstance().getAllReports().add(newReport);
-                for (Content content:Database.getInstance().getAllContents()){
-                    if(content.getContentId()==contentId)
-                        newReport.setReportedUserId(x.getUserId());
-
+                for (User user1:Database.getInstance().getAllUsers()){
+                    if(user1.getUserId().equals(reportedUserId))
+                        newReport.setReportedUserId(user1.getUserId());
                 }
             }
         }
