@@ -18,23 +18,23 @@ public class NormalUserController extends UserController{
     }
 
     public boolean createPlaylist(String choose,String userName,String playlistName){
-        if(choose.equals("C")){
-            for(User x: Database.getInstance().getAllUsers()){
-                 if(x.getUserName().equals(userName) && x.getCreatedPlaylist()==3 ){
+        if(choose.equals("U")){
+            for(User user: Database.getInstance().getAllUsers()){
+                 if(user.getUserName().equals(userName) && user.getCreatedPlaylist()==3 ){
                      return false;
                  }
-                  else if(x.getUserName().equals(userName) && x.getCreatedPlaylist()<3 ){
-                        x.getUserPlaylists().add(new Playlist(playlistName));
-                        int createdPlaylists=x.getCreatedPlaylist()+1;
-                         x.setCreatedPlaylist(createdPlaylists);
+                  else if(user.getUserName().equals(userName) && user.getCreatedPlaylist()<3 ){
+                        user.getUserPlaylists().add(new Playlist(playlistName));
+                        int createdPlaylists=user.getCreatedPlaylist()+1;
+                         user.setCreatedPlaylist(createdPlaylists);
                          return true;
                 }
             }
         }
         else{
-            for(User x: Database.getInstance().getAllUsers()) {
-               if (x.getUserName().equals(userName) )
-                  x.getUserChannel().getChannelPlaylists().add(new Playlist(playlistName));
+            for(User user: Database.getInstance().getAllUsers()) {
+               if (user.getUserName().equals(userName) && user.getUserChannel()!=null )
+                  user.getUserChannel().getChannelPlaylists().add(new Playlist(playlistName));
                 return true;
             }
         }

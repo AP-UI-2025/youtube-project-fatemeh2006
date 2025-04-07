@@ -18,37 +18,37 @@ public class PremiumUserController extends UserController{
     }
 
     public boolean createPlaylist(String choose, String userName, String playlistName) {
-        if (choose.equals("C")) {
-            for (User x : Database.getInstance().getAllUsers()) {
-                if (x.getUserName().equals(userName))
-                    x.getUserPlaylists().add(new Playlist(playlistName));
+        if (choose.equals("U")) {
+            for (User user : Database.getInstance().getAllUsers()) {
+                if (user.getUserName().equals(userName))
+                    user.getUserPlaylists().add(new Playlist(playlistName));
             }
         } else {
-            for (User x : Database.getInstance().getAllUsers()) {
-                if (x.getUserName().equals(userName))
-                    x.getUserChannel().getChannelPlaylists().add(new Playlist(playlistName));
+            for (User user : Database.getInstance().getAllUsers()) {
+                if (user.getUserName().equals(userName)&& user.getUserChannel()!=null)
+                    user.getUserChannel().getChannelPlaylists().add(new Playlist(playlistName));
             }
         }
         return true;
     }
     public boolean addContentToPlaylist(String userName, Long playlistId, Long contentId) {
-        for(User x: Database.getInstance().getAllUsers()){
-            if(x.getUserName().equals(userName)){
-                for(Playlist y:x.getUserPlaylists()){
-                    if(y.getPlaylistId().equals(playlistId)){
-                        for(Content z:Database.getInstance().getAllContents()){
-                            if(z.getContentId()==contentId){
-                                y.getPlaylistContents().add(z);
+        for(User user: Database.getInstance().getAllUsers()){
+            if(user.getUserName().equals(userName)){
+                for(Playlist playlist1:user.getUserPlaylists()){
+                    if(playlist1.getPlaylistId().equals(playlistId)){
+                        for(Content content:Database.getInstance().getAllContents()){
+                            if(content.getContentId()==contentId){
+                                playlist1.getPlaylistContents().add(content);
                                 return true;
                             }
                         }
                     }
                     else{
-                        for(Playlist a: x.getUserChannel().getChannelPlaylists()){
-                            if(a.getPlaylistId().equals(playlistId)){
-                                for(Content z:Database.getInstance().getAllContents()){
-                                    if(z.getContentId()==contentId){
-                                        y.getPlaylistContents().add(z);
+                        for(Playlist playlist: user.getUserChannel().getChannelPlaylists()){
+                            if(playlist.getPlaylistId().equals(playlistId)){
+                                for(Content content:Database.getInstance().getAllContents()){
+                                    if(content.getContentId()==contentId){
+                                        playlist1.getPlaylistContents().add(content);
                                         return true;
                                     }
                                 }

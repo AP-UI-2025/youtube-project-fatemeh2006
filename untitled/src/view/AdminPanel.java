@@ -60,7 +60,7 @@ public class AdminPanel {
                 }
                 else if(newCommandWords[0].equals("UnbanUser"))
                 {
-                    AdminController.getInstance().blockUser(Long.parseLong(newCommandWords[1]));
+                    AdminController.getInstance().unblockUser(Long.parseLong(newCommandWords[1]));
                     System.out.println("It is done!");
                 }
             }

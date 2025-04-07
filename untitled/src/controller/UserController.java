@@ -3,6 +3,7 @@ package controller;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.*;
 import java.util.Date;
 import model.*;
@@ -101,7 +102,7 @@ abstract public class UserController {
             if(user.getUserName().equals(userName)){
                 int i=1;
                 int j=1;
-                accountInfo.append("User Name: ").append(user.getUserName()).append("-User password: ").append(user.getPassword()).append("-Full Name: ").append(user.getFirstName()).append(user.getLastName()).append("\nPhone Number: ").append(user.getPhoneNumber()).append("-User profile Cover: ").append(user.getProfileCover());
+                accountInfo.append("\nUser Name: ").append(user.getUserName()).append("-User password: ").append(user.getPassword()).append("-Full Name: ").append(user.getFirstName()).append(user.getLastName()).append("\nPhone Number: ").append(user.getPhoneNumber()).append("-User profile Cover: ").append(user.getProfileCover());
                 if(user.getCredit()!=null)
                 {
                     accountInfo.append("\nUser Credit: ").append(user.getCredit());
@@ -190,30 +191,33 @@ abstract public class UserController {
         }
         return search;
     }
-    public  static StringBuilder sortContents(String sortBy){
-        if(sortBy.equals("L")){
-            for (int i = 0; i < Database.getInstance().getAllContents().size()-1; i++) {
-                for (int j = 0; j <Database.getInstance().getAllContents().size()-1-i ; j++) {
-                    if(Database.getInstance().getAllContents().get(j).getLikeCount()>Database.getInstance().getAllContents().get(j+1).getLikeCount()){
-                        Content temp=Database.getInstance().getAllContents().get(j);
-                        Database.getInstance().getAllContents().add(j,Database.getInstance().getAllContents().get(j+1));
-                        Database.getInstance().getAllContents().add(j+1,temp);
+    public  static StringBuilder sortContents(String sortBy) {
+        ArrayList<Content> contents = Database.getInstance().getAllContents();
+        int size = contents.size();
+
+        if (sortBy.equals("L")) {
+            for (int i = 0; i < size - 1; i++) {
+                for (int j = 0; j < size - 1 - i; j++) {
+                    if (contents.get(j).getLikeCount() > contents.get(j + 1).getLikeCount()) {
+                        Content temp = contents.get(j);
+                        contents.set(j, contents.get(j + 1));
+                        contents.set(j + 1, temp);
+                    }
+                }
+            }
+        } else if (sortBy.equals("V")) {
+            for (int i = 0; i < size - 1; i++) {
+                for (int j = 0; j < size - 1 - i; j++) {
+                    if (contents.get(j).getViewCount() > contents.get(j + 1).getViewCount()) {
+                        Content temp = contents.get(j);
+                        contents.set(j, contents.get(j + 1));
+                        contents.set(j + 1, temp);
                     }
                 }
             }
         }
-        else if(sortBy.equals("V")){
-            for (int i = 0; i < Database.getInstance().getAllContents().size()-1; i++) {
-                for (int j = 0; j <Database.getInstance().getAllContents().size()-1-i ; j++) {
-                    if(Database.getInstance().getAllContents().get(j).getViewCount()>Database.getInstance().getAllContents().get(j+1).getViewCount()){
-                        Content temp=Database.getInstance().getAllContents().get(j);
-                        Database.getInstance().getAllContents().add(j,Database.getInstance().getAllContents().get(j+1));
-                        Database.getInstance().getAllContents().add(j+1,temp);
-                    }
-                }
-            }
-        }
-        return AdminController.getInstance().showAllContents();
+            Database.getInstance().setAllContents(contents);
+            return AdminController.getInstance().showAllContents();
     }
     public static StringBuilder filterContent(String filterBy){
         ArrayList<Content>filteredContents=new ArrayList<>();
