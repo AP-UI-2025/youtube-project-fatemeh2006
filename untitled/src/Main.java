@@ -9,11 +9,7 @@ public class Main {
     public static void main(String[] args) {
         Admin.getInstance();
         System.out.println("Hello! Welcome to This Project!");
-        try {
-            MainPanel.start();
-        } catch (ParseException e) {
-            throw new RuntimeException(e);
-        }
+        MainPanel.start();
 
     }
 }

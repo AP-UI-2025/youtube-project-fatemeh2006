@@ -12,7 +12,7 @@ import java.util.Scanner;
 
 public class MainPanel {
     static Scanner input=new Scanner(System.in);
-    public  static void start() throws ParseException {
+    public  static void start() {
         System.out.println("Admin or User or End?");
         String type=input.nextLine();
         if(type.equals("Admin")) {
@@ -229,7 +229,6 @@ public class MainPanel {
                             else
                                 System.out.println(UserController.filterBy(" ",channelManagementWors[2]));
                         }
-                        //احتمال میدم اینا غلط باشه
                         else if (channelManagementWors[0].equals("Logout"))
                             start();
 
@@ -245,7 +244,10 @@ public class MainPanel {
 
         }
         else if(type.equals("End"))
+        {
             System.out.println("Good Bye!");
+        }
+
         }
 
 
