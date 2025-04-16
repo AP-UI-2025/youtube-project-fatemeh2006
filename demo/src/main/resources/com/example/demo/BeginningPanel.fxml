@@ -29,7 +29,11 @@
                         <Font name="Ink Free" size="14.0" />
                      </font>
                   </Label>
-                  <Label fx:id="errorMessage" prefHeight="75.0" prefWidth="412.0" />
+                  <Label fx:id="errorMessage" prefHeight="32.0" prefWidth="232.0">
+                     <font>
+                        <Font name="Ink Free" size="14.0" />
+                     </font>
+                  </Label>
                   <TextField fx:id="username" prefHeight="42.0" prefWidth="483.0" promptText="enter username">
                      <VBox.margin>
                         <Insets left="50.0" right="50.0" />
@@ -40,7 +44,7 @@
                         <Insets left="50.0" right="50.0" />
                      </VBox.margin>
                   </TextField>
-                  <Button fx:id="submit" mnemonicParsing="false" prefHeight="31.0" prefWidth="60.0" style="-fx-background-color: gray;" text="submit">
+                  <Button fx:id="submit" mnemonicParsing="false" onAction="#login" prefHeight="31.0" prefWidth="60.0" style="-fx-background-color: gray;" text="submit">
                      <font>
                         <Font name="Ink Free" size="14.0" />
                      </font>
