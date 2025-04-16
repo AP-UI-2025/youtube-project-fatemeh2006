@@ -29,7 +29,7 @@
                         <Font name="Ink Free" size="14.0" />
                      </font>
                   </Label>
-                  <Label fx:id="errorMessage" prefHeight="32.0" prefWidth="232.0">
+                  <Label fx:id="errorMessage" prefHeight="35.0" prefWidth="263.0">
                      <font>
                         <Font name="Ink Free" size="14.0" />
                      </font>
@@ -56,7 +56,7 @@
                               <Font name="Ink Free" size="14.0" />
                            </font>
                         </Label>
-                        <Button fx:id="signupButton" mnemonicParsing="false" prefHeight="24.0" prefWidth="62.0" style="-fx-background-color: gray;" text="signup">
+                        <Button fx:id="signupButton" mnemonicParsing="false" onAction="#signup" prefHeight="24.0" prefWidth="62.0" style="-fx-background-color: gray;" text="signup">
                            <font>
                               <Font name="Ink Free" size="14.0" />
                            </font>

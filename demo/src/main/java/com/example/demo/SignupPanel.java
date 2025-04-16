@@ -1,5 +1,6 @@
 package com.example.demo;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -11,7 +12,7 @@ public class SignupPanel {
     private TextField email;
 
     @FXML
-    private Label erorLable;
+    private Label errorLabel;
 
     @FXML
     private TextField firstName;
@@ -33,6 +34,12 @@ public class SignupPanel {
 
     @FXML
     private TextField username;
+
+
+    @FXML
+    void backToLoginPage(ActionEvent event) {
+        HelloApplication.getMainStage().setScene(HelloApplication.getMainScene());
+    }
 
 
 }
