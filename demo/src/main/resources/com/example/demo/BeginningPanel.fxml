@@ -29,7 +29,7 @@
                         <Font name="Ink Free" size="14.0" />
                      </font>
                   </Label>
-                  <Label fx:id="errorMessage" prefHeight="35.0" prefWidth="263.0">
+                  <Label fx:id="errorMessage" prefHeight="35.0" prefWidth="263.0" textFill="#e40000">
                      <font>
                         <Font name="Ink Free" size="14.0" />
                      </font>
