@@ -1,5 +1,6 @@
 package model;
 
 public enum Category {
-    NEW,GAME,MUSIC,LIVE,SOCIETY,HISTORY
+    NEWS,GAME,MUSIC,LIVE,SOCIETY,HISTORY,PODCAST,TECHNOLOGY,TRAVEL
+    //نیو را به نیوز تغیر دادم مواظب مشکلات باش
 }
