@@ -34,7 +34,7 @@ public class MainPanel {
                         "[favourite categories separated with (-)]");
                 String categoriesCommand = input.nextLine();
                 String[] favoriteCategories = categoriesCommand.split(" - ");
-                UserPanel.chooseCategory(userId, favoriteCategories);
+                UserPanel.chooseCategory(String.valueOf(userId), favoriteCategories);
                 System.out.println("Favorite categories are chosen!");
                 start();
             }

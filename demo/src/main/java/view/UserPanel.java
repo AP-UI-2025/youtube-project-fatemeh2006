@@ -40,7 +40,7 @@ import java.util.Scanner;
         }
         return 0L;
     }
-    public static void chooseCategory(Long userId,String[] category){
+    public static void chooseCategory(String userId,String[] category){
         if(category.length==1)
             UserController.chooseCategory(userId, Category.valueOf(category[0]));
         else if(category.length==2)
