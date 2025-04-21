@@ -1,0 +1,173 @@
+package com.example.demo;
+
+import controller.UserController;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TreeItem;
+import javafx.scene.control.TreeView;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.GridPane;
+import model.Channel;
+import model.Content;
+
+import java.io.File;
+import java.net.URL;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.ResourceBundle;
+
+public class Home implements Initializable {
+
+    @FXML
+    private TextField SearchBar;
+
+    @FXML
+    private GridPane contentGridPane;
+
+    @FXML
+    private GridPane channelGridPane;
+
+    @FXML
+    private ImageView searchImageView;
+
+    @FXML
+    private ImageView homeImageView;
+
+    @FXML
+    private ImageView libraryImageView;
+
+    @FXML
+    private ImageView subscriptionImageView;
+
+    @FXML
+    private ImageView channelImageView;
+
+
+
+
+    private Username neededUsernameInHome=new Username();
+
+    public void setNeededUsername(Username neededUsername) {
+        this.neededUsernameInHome = neededUsername;
+    }
+
+    Image searchImage=new Image(Paths.get("src/main/resources/Images/img.png").toAbsolutePath().toString());
+    Image homeImage=new Image(Paths.get("src/main/resources/Images/home-flat-icon-isolated-on-white-background-free-vector.jpg").toAbsolutePath().toString());
+    Image libraryImage=new Image(Paths.get("src/main/resources/Images/images (1).png").toAbsolutePath().toString());
+    Image subscriptionImage=new Image(Paths.get("src/main/resources/Images/images (2).png").toAbsolutePath().toString());
+    Image channelImage =new Image(Paths.get("src/main/resources/Images/images.png").toAbsolutePath().toString());
+
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        searchImageView.setImage(searchImage);
+        homeImageView.setImage(homeImage);
+        libraryImageView.setImage(libraryImage);
+        subscriptionImageView.setImage(subscriptionImage);
+        channelImageView.setImage(channelImage);
+
+
+
+        ArrayList<Content>suggestedContents=UserController.showSuggestedContents(neededUsernameInHome.getUsername());
+
+        int i=0;
+        for (int row = 0; row < 2; row++) {
+            if(i == suggestedContents.size())
+                break;
+            else{for (int col = 0; col < 6; col++) {
+                    if(i<suggestedContents.size())
+                    {
+                        Image coverImage=new Image(new File(suggestedContents.get(i).getContentCover()).toURI().toString());
+                        ImageView coverImageView=new ImageView(coverImage);
+                        coverImageView.setPreserveRatio(true);
+                        coverImageView.setFitWidth(200);
+                        coverImageView.setFitHeight(80);
+                        contentGridPane.add(coverImageView,col,row);
+                        i++;
+
+                        coverImageView.setOnMouseClicked(mouseEvent -> {
+                            //نوشتن این اتفاقات بماند برای بعد
+                        });
+
+                    }
+                    else
+                        break;
+                }
+            }
+
+        }
+
+    }
+
+    @FXML
+    void searchContentsOrChannels(MouseEvent event) {
+        ArrayList<Content>searchedContents=UserController.searchContents(neededUsernameInHome.getUsername(),SearchBar.getText());
+
+        ArrayList<Channel>searchedChannels=UserController.searchChannels(neededUsernameInHome.getUsername(),SearchBar.getText());
+
+        int i=0;
+        for (int row = 0; row < 2; row++) {
+            if(i == searchedContents.size())
+                break;
+            else{
+                for (int col = 0; col < 5; col++) {
+
+                    if(i<searchedContents.size()){
+                        Image coverImage=new Image(new File(searchedContents.get(i).getContentCover()).toURI().toString());
+                        ImageView coverImageView=new ImageView(coverImage);
+                        coverImageView.setPreserveRatio(true);
+                        coverImageView.setFitWidth(200);
+                        coverImageView.setFitHeight(80);
+                        contentGridPane.add(coverImageView,col,row);
+                        i++;
+
+                        coverImageView.setOnMouseClicked(mouseEvent -> {
+                            //نوشتن این اتفاقات بماند برای بعد
+                        });
+                    }
+                    else
+                        break;
+                }
+
+            }
+
+
+        }
+
+        int j=0;
+        for (int row = 0; row < 2; row++) {
+            if(i == searchedChannels.size())
+                break;
+            else{
+                for (int col = 0; col < 5; col++) {
+
+                    if(i<searchedChannels.size()){
+                        Image coverImage=new Image(new File(searchedChannels.get(j).getChannelCover()).toURI().toString());
+                        ImageView coverImageView=new ImageView(coverImage);
+                        coverImageView.setPreserveRatio(true);
+                        coverImageView.setFitWidth(200);
+                        coverImageView.setFitHeight(80);
+                        channelGridPane.add(coverImageView,col,row);
+                        j++;
+
+                        coverImageView.setOnMouseClicked(mouseEvent -> {
+                            //نوشتن این اتفاقات بماند برای بعد
+                        });
+                    }
+                    else
+                        break;
+                }
+
+            }
+
+
+        }
+
+
+
+    }
+}

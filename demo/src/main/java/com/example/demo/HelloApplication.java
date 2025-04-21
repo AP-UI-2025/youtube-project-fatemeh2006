@@ -20,9 +20,6 @@ public class HelloApplication extends Application {
         return mainScene;
     }
 
-//    public static void setMainScene(Scene mainScene) {
-//        HelloApplication.mainScene = mainScene;
-//    }
 
     @Override
     public void start(Stage stage) throws IOException {

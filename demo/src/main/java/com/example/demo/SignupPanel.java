@@ -1,6 +1,5 @@
 package com.example.demo;
 
-import controller.AdminController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,9 +9,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Text;
 import model.Database;
 import model.NormalUser;
 import model.Playlist;
@@ -108,10 +104,16 @@ public class SignupPanel {
         Username neededUsername=new Username();
         neededUsername.setUsername(username.getText());
         //تشکیل یک نمونه برای نگهداری یوزرنیم
+
+
         CategoryPanel categoryPanel= fxmlLoader.getController();
         //گرفتن کنترلر پنل کتگوری
-        categoryPanel.setNeededUsername(neededUsername);
+
+
+        categoryPanel.setNeededUsernameInCategoryPanel(neededUsername);
         //ونهایتا ست کردن یوزرنیم در ان
+
+
         Scene categoryScene=new Scene(root,700,700);
         HelloApplication.getMainStage().setScene(categoryScene);
 

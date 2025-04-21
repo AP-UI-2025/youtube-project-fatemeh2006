@@ -2,11 +2,12 @@ package com.example.demo;
 
 import controller.UserController;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
@@ -16,6 +17,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import model.Category;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
@@ -27,10 +29,10 @@ public class CategoryPanel implements Initializable {
     @FXML
     private Button submit;
 
-    private Username neededUsername;
+    private Username neededUsernameInCategoryPanel=new Username();
 
-    public void setNeededUsername(Username neededUsername) {
-        this.neededUsername = neededUsername;
+    public void setNeededUsernameInCategoryPanel(Username neededUsernameInCategoryPanel) {
+        this.neededUsernameInCategoryPanel = neededUsernameInCategoryPanel;
     }
     //ساخت یک شی از کلاس یوزرنیم و گرفتن ان از پنل قیلی که اسم یوزر در ان ثبت شده است
     //ادامه مراحل کامنت های قیلی و دریافت یوزرنیم
@@ -93,16 +95,40 @@ public class CategoryPanel implements Initializable {
             }
 
         }
+
         submit.setOnMouseClicked(e->{
             if(allCategories.size()==1)
-                UserController.chooseCategory(neededUsername.getUsername(),allCategories.get(0));
+                UserController.chooseCategory(neededUsernameInCategoryPanel.getUsername(),allCategories.get(0));
             else if(allCategories.size()==2)
-                UserController.chooseCategory(neededUsername.getUsername(),allCategories.get(0),allCategories.get(1));
+                UserController.chooseCategory(neededUsernameInCategoryPanel.getUsername(),allCategories.get(0),allCategories.get(1));
             else if(allCategories.size()==3)
-                UserController.chooseCategory(neededUsername.getUsername(),allCategories.get(0),allCategories.get(1),allCategories.get(2));
+                UserController.chooseCategory(neededUsernameInCategoryPanel.getUsername(),allCategories.get(0),allCategories.get(1),allCategories.get(2));
             else if(allCategories.size()==4)
-                UserController.chooseCategory(neededUsername.getUsername(),allCategories.get(0),allCategories.get(1),allCategories.get(2),allCategories.get(3));
+                UserController.chooseCategory(neededUsernameInCategoryPanel.getUsername(),allCategories.get(0),allCategories.get(1),allCategories.get(2),allCategories.get(3));
 
+            Parent root=new Pane();
+            FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));
+
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e1) {
+                throw new RuntimeException(e1);
+            }
+
+            Username neededUsername=new Username();
+            neededUsername.setUsername(neededUsernameInCategoryPanel.getUsername());
+            //تشکیل یک نمونه برای نگهداری یوزرنیم
+
+
+            Home home= fxmlLoader.getController();
+            //گرفتن کنترلر هوم
+
+
+            home.setNeededUsername(neededUsernameInCategoryPanel);
+            //ونهایتا ست کردن یوزرنیم در ان
+
+            Scene homeScene=new Scene(root,700,700);
+            HelloApplication.getMainStage().setScene(homeScene);
 
         });
     }
