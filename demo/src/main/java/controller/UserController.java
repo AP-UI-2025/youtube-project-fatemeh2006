@@ -338,16 +338,21 @@ import model.*;
         }
         return allContents;
     }
-    public static StringBuilder showPlaylists(String UserName){
-        StringBuilder playlists=new StringBuilder();
+    public static ArrayList<Playlist> showPlaylists(String UserName){
+        //StringBuilder playlists=new StringBuilder();
+
+        ArrayList<Playlist>allPlaylist=new ArrayList<>();
+
         for (User user:Database.getInstance().getAllUsers()){
             if(user.getUserName().equals(UserName)){
                 for(Playlist playlist:user.getUserPlaylists()){
-                    playlists.append("\nplaylist name: ").append(playlist.getPlaylistName()).append(" - playlist id: ").append(playlist.getPlaylistId());
+                   // playlists.append("\nplaylist name: ").append(playlist.getPlaylistName()).append(" - playlist id: ").append(playlist.getPlaylistId());
+                    allPlaylist.add(playlist);
                 }
+
             }
         }
-        return playlists;
+        return allPlaylist;
     }
     public static StringBuilder showChosenPlaylist(String userName,Long playlistId){
         StringBuilder chosenPlaylist=new StringBuilder("Playlist contents: ");

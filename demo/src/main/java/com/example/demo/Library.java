@@ -4,20 +4,25 @@ import controller.UserController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
-import javafx.scene.text.Font;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-import model.Category;
-import model.NormalUser;
+import model.Playlist;
 import model.User;
 
+import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Library implements Initializable {
@@ -31,9 +36,39 @@ public class Library implements Initializable {
     @FXML
     private GridPane playlistGridPane;
 
+    @FXML
+    private ImageView channelImageView;
+
+    @FXML
+    private ImageView homeImageView;
+
+    @FXML
+    private ImageView libraryImageView;
+
+    @FXML
+    private ImageView subscriptionImageView;
+
+    @FXML
+    private Button getPremiumButton;
+
+
+    @FXML
+    private Button logoutButton;
+
+    Image addPlaylistImage =new Image(Paths.get("src/main/resources/Images/images (3).png").toAbsolutePath().toString());
+    Image homeImage=new Image(Paths.get("src/main/resources/Images/home-flat-icon-isolated-on-white-background-free-vector.jpg").toAbsolutePath().toString());
+    Image libraryImage=new Image(Paths.get("src/main/resources/Images/images (1).png").toAbsolutePath().toString());
+    Image subscriptionImage=new Image(Paths.get("src/main/resources/Images/images (2).png").toAbsolutePath().toString());
+    Image channelImage =new Image(Paths.get("src/main/resources/Images/images.png").toAbsolutePath().toString());
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        homeImageView.setImage(homeImage);
+        libraryImageView.setImage(libraryImage);
+        subscriptionImageView.setImage(subscriptionImage);
+        channelImageView.setImage(channelImage);
+
     User enteredUser=UserController.showAccountInfo(Username.getInstance().getUsername());
 
         Image profileImage = null;
@@ -44,11 +79,76 @@ public class Library implements Initializable {
         userInformation.setText((enteredUser != null ? enteredUser.getFirstName() : null) +" "+ (enteredUser != null ? enteredUser.getLastName() : null));
         //وارد صفحه اطلاعات کامل شود تاببند که چند تومان دارد و اینا؟
 
-        for (int col = 0; col < 8; col++) {
-            //playlistGridPane.add()
-        }
+        ArrayList<Playlist> allUserPlaylist=UserController.showPlaylists(Username.getInstance().getUsername());
+
+        int col=0;
+
+            for (Playlist playlist : allUserPlaylist) {
+                StackPane stackPane = new StackPane();
+                Label label = new Label();
+                label.setText(playlist.getPlaylistName());
+                stackPane.setAlignment(Pos.BOTTOM_RIGHT);
+                stackPane.getChildren().add(label);
+                playlistGridPane.add(label, col, 0);
+                col++;
 
 
+                label.setOnMouseClicked(mouseEvent -> {
+
+                });
+            }
+                    VBox vBox=new VBox();
+
+                    ImageView addPlaylistImageView=new ImageView();
+                    addPlaylistImageView.setImage(addPlaylistImage);
+                    addPlaylistImageView.setFitHeight(50.0);
+                    addPlaylistImageView.setFitWidth(50.0);
+
+                    Label label=new Label("Add Playlist");
+
+                    vBox.getChildren().addAll(addPlaylistImageView,label);
+                    vBox.setAlignment(Pos.CENTER);
+                    playlistGridPane.add(vBox,col,0);
+
+                   addPlaylistImageView.setOnMouseClicked(mouseEvent -> {
+//افزودن پلی لیست
+                   });
+
+                   getPremiumButton.setOnMouseClicked(mouseEvent -> {
+                       //صفحه گت پرمیوم
+                   });
+
+                   logoutButton.setOnMouseClicked(mouseEvent -> {
+
+                       Parent root;
+                       FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("BeginningPanel.fxml"));
+
+                       try {
+                           root=fxmlLoader.load();
+                       } catch (IOException e1) {
+                           throw new RuntimeException(e1);
+                       }
+
+                       Username.getInstance().setUsername(null);
+                       Scene beginningScene=new Scene(root,700,700);
+                       HelloApplication.getMainStage().setScene(beginningScene);
+
+                   });
+
+
+                   homeImageView.setOnMouseClicked(mouseEvent -> {
+                       Parent root;
+                       FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));
+
+                       try {
+                           root=fxmlLoader.load();
+                       } catch (IOException e1) {
+                           throw new RuntimeException(e1);
+                       }
+
+                       Scene homeScene=new Scene(root,700,700);
+                       HelloApplication.getMainStage().setScene(homeScene);
+                   });
 
 
 
