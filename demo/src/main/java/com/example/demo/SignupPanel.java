@@ -86,6 +86,7 @@ public class SignupPanel {
 
         Database.getInstance().getAllUsers().add(new NormalUser(username.getText(),password.getText(),firstName.getText(),lastName.getText(),email.getText(),phoneNumber.getText(),profile.getText()));
         registeredUsers++;
+        Database.getInstance().getAllUsers().get(registeredUsers-1).setCredit(2.0);
         Database.getInstance().getAllUsers().get(registeredUsers-1).getUserPlaylists().add(new Playlist("Liked"));
         Database.getInstance().getAllUsers().get(registeredUsers-1).getUserPlaylists().add(new Playlist("Watch Later"));
         signupLabel.setText("YOU ARE REGISTERED NOW!");

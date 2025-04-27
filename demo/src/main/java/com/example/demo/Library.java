@@ -15,6 +15,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import model.Playlist;
 import model.User;
@@ -87,6 +88,7 @@ public class Library implements Initializable {
                 StackPane stackPane = new StackPane();
                 Label label = new Label();
                 label.setText(playlist.getPlaylistName());
+                label.setTextFill(Color.GRAY);
                 stackPane.setAlignment(Pos.BOTTOM_RIGHT);
                 stackPane.getChildren().add(label);
                 playlistGridPane.add(label, col, 0);
@@ -105,6 +107,7 @@ public class Library implements Initializable {
                     addPlaylistImageView.setFitWidth(50.0);
 
                     Label label=new Label("Add Playlist");
+                    label.setTextFill(Color.GRAY);
 
                     vBox.getChildren().addAll(addPlaylistImageView,label);
                     vBox.setAlignment(Pos.CENTER);
@@ -115,7 +118,20 @@ public class Library implements Initializable {
                    });
 
                    getPremiumButton.setOnMouseClicked(mouseEvent -> {
-                       //صفحه گت پرمیوم
+
+                       Parent root;
+                       FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("GetPremium.fxml"));
+
+                       try {
+                           root=fxmlLoader.load();
+                       } catch (IOException e1) {
+                           throw new RuntimeException(e1);
+                       }
+
+
+                       Scene getPremiumScene=new Scene(root,700,700);
+                       HelloApplication.getMainStage().setScene(getPremiumScene);
+
                    });
 
                    logoutButton.setOnMouseClicked(mouseEvent -> {
