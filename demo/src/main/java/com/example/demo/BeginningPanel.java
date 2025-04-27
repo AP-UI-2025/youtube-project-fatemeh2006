@@ -46,7 +46,7 @@ public class BeginningPanel {
     }
     @FXML
     public void signup(ActionEvent actionEvent) {
-        Parent root=new Pane();
+        Parent root;
         FXMLLoader fxmlLoader = new FXMLLoader(SignupPanel.class.getResource("SignupPanel.fxml"));
         try {
             root=fxmlLoader.load();

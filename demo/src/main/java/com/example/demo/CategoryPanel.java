@@ -29,14 +29,6 @@ public class CategoryPanel implements Initializable {
     @FXML
     private Button submit;
 
-    private Username neededUsernameInCategoryPanel=new Username();
-
-    public void setNeededUsernameInCategoryPanel(Username neededUsernameInCategoryPanel) {
-        this.neededUsernameInCategoryPanel = neededUsernameInCategoryPanel;
-    }
-    //ساخت یک شی از کلاس یوزرنیم و گرفتن ان از پنل قیلی که اسم یوزر در ان ثبت شده است
-    //ادامه مراحل کامنت های قیلی و دریافت یوزرنیم
-
     private  int categoryCounter=0;
 
     @Override
@@ -98,15 +90,15 @@ public class CategoryPanel implements Initializable {
 
         submit.setOnMouseClicked(e->{
             if(allCategories.size()==1)
-                UserController.chooseCategory(neededUsernameInCategoryPanel.getUsername(),allCategories.get(0));
+                UserController.chooseCategory(Username.getInstance().getUsername(), allCategories.get(0));
             else if(allCategories.size()==2)
-                UserController.chooseCategory(neededUsernameInCategoryPanel.getUsername(),allCategories.get(0),allCategories.get(1));
+                UserController.chooseCategory(Username.getInstance().getUsername(),allCategories.get(0),allCategories.get(1));
             else if(allCategories.size()==3)
-                UserController.chooseCategory(neededUsernameInCategoryPanel.getUsername(),allCategories.get(0),allCategories.get(1),allCategories.get(2));
+                UserController.chooseCategory(Username.getInstance().getUsername(),allCategories.get(0),allCategories.get(1),allCategories.get(2));
             else if(allCategories.size()==4)
-                UserController.chooseCategory(neededUsernameInCategoryPanel.getUsername(),allCategories.get(0),allCategories.get(1),allCategories.get(2),allCategories.get(3));
+                UserController.chooseCategory(Username.getInstance().getUsername(),allCategories.get(0),allCategories.get(1),allCategories.get(2),allCategories.get(3));
 
-            Parent root=new Pane();
+            Parent root;
             FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));
 
             try {
@@ -114,18 +106,6 @@ public class CategoryPanel implements Initializable {
             } catch (IOException e1) {
                 throw new RuntimeException(e1);
             }
-
-            Username neededUsername=new Username();
-            neededUsername.setUsername(neededUsernameInCategoryPanel.getUsername());
-            //تشکیل یک نمونه برای نگهداری یوزرنیم
-
-
-            Home home= fxmlLoader.getController();
-            //گرفتن کنترلر هوم
-
-
-            home.setNeededUsername(neededUsernameInCategoryPanel);
-            //ونهایتا ست کردن یوزرنیم در ان
 
             Scene homeScene=new Scene(root,700,700);
             HelloApplication.getMainStage().setScene(homeScene);

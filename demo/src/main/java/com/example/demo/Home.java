@@ -2,7 +2,10 @@ package com.example.demo;
 
 import controller.UserController;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TreeItem;
@@ -11,10 +14,12 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import model.Channel;
 import model.Content;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -47,14 +52,6 @@ public class Home implements Initializable {
     private ImageView channelImageView;
 
 
-
-
-    private Username neededUsernameInHome=new Username();
-
-    public void setNeededUsername(Username neededUsername) {
-        this.neededUsernameInHome = neededUsername;
-    }
-
     Image searchImage=new Image(Paths.get("src/main/resources/Images/img.png").toAbsolutePath().toString());
     Image homeImage=new Image(Paths.get("src/main/resources/Images/home-flat-icon-isolated-on-white-background-free-vector.jpg").toAbsolutePath().toString());
     Image libraryImage=new Image(Paths.get("src/main/resources/Images/images (1).png").toAbsolutePath().toString());
@@ -64,6 +61,9 @@ public class Home implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+
+
         searchImageView.setImage(searchImage);
         homeImageView.setImage(homeImage);
         libraryImageView.setImage(libraryImage);
@@ -71,66 +71,80 @@ public class Home implements Initializable {
         channelImageView.setImage(channelImage);
 
 
+        ArrayList<Content> suggestedContents = UserController.showSuggestedContents(Username.getInstance().getUsername());
 
-        ArrayList<Content>suggestedContents=UserController.showSuggestedContents(neededUsernameInHome.getUsername());
-
-        int i=0;
+        int i = 0;
         for (int row = 0; row < 2; row++) {
-            if(i == suggestedContents.size())
+            if (i == suggestedContents.size())
                 break;
-            else{for (int col = 0; col < 6; col++) {
-                    if(i<suggestedContents.size())
-                    {
-                        Image coverImage=new Image(new File(suggestedContents.get(i).getContentCover()).toURI().toString());
-                        ImageView coverImageView=new ImageView(coverImage);
+            else {
+                for (int col = 0; col < 6; col++) {
+                    if (i < suggestedContents.size()) {
+                        Image coverImage = new Image(new File(suggestedContents.get(i).getContentCover()).toURI().toString());
+                        ImageView coverImageView = new ImageView(coverImage);
                         coverImageView.setPreserveRatio(true);
                         coverImageView.setFitWidth(200);
                         coverImageView.setFitHeight(80);
-                        contentGridPane.add(coverImageView,col,row);
+                        contentGridPane.add(coverImageView, col, row);
                         i++;
 
                         coverImageView.setOnMouseClicked(mouseEvent -> {
                             //نوشتن این اتفاقات بماند برای بعد
                         });
 
-                    }
-                    else
+                    } else
                         break;
                 }
             }
 
         }
+
+        libraryImageView.setOnMouseClicked(mouseEvent -> {
+
+
+            Parent root;
+            FXMLLoader fxmlLoader=new FXMLLoader(Library.class.getResource("library.fxml"));
+
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+
+            Scene libraryScene=new Scene(root,700,700);
+            HelloApplication.getMainStage().setScene(libraryScene);
+
+        });
 
     }
 
+
+
     @FXML
     void searchContentsOrChannels(MouseEvent event) {
-        ArrayList<Content>searchedContents=UserController.searchContents(neededUsernameInHome.getUsername(),SearchBar.getText());
+        ArrayList<Content> searchedContents = UserController.searchContents(Username.getInstance().getUsername(), SearchBar.getText());
 
-        ArrayList<Channel>searchedChannels=UserController.searchChannels(neededUsernameInHome.getUsername(),SearchBar.getText());
+        ArrayList<Channel> searchedChannels = UserController.searchChannels(Username.getInstance().getUsername(), SearchBar.getText());
 
-        int i=0;
+        int i = 0;
         for (int row = 0; row < 2; row++) {
-            if(i == searchedContents.size())
-                break;
-            else{
+            if (i == searchedContents.size()) break;
+            else {
                 for (int col = 0; col < 5; col++) {
 
-                    if(i<searchedContents.size()){
-                        Image coverImage=new Image(new File(searchedContents.get(i).getContentCover()).toURI().toString());
-                        ImageView coverImageView=new ImageView(coverImage);
+                    if (i < searchedContents.size()) {
+                        Image coverImage = new Image(new File(searchedContents.get(i).getContentCover()).toURI().toString());
+                        ImageView coverImageView = new ImageView(coverImage);
                         coverImageView.setPreserveRatio(true);
                         coverImageView.setFitWidth(200);
                         coverImageView.setFitHeight(80);
-                        contentGridPane.add(coverImageView,col,row);
+                        contentGridPane.add(coverImageView, col, row);
                         i++;
 
                         coverImageView.setOnMouseClicked(mouseEvent -> {
                             //نوشتن این اتفاقات بماند برای بعد
                         });
-                    }
-                    else
-                        break;
+                    } else break;
                 }
 
             }
@@ -138,35 +152,31 @@ public class Home implements Initializable {
 
         }
 
-        int j=0;
+        int j = 0;
         for (int row = 0; row < 2; row++) {
-            if(i == searchedChannels.size())
-                break;
-            else{
+            if (i == searchedChannels.size()) break;
+            else {
                 for (int col = 0; col < 5; col++) {
 
-                    if(i<searchedChannels.size()){
-                        Image coverImage=new Image(new File(searchedChannels.get(j).getChannelCover()).toURI().toString());
-                        ImageView coverImageView=new ImageView(coverImage);
+                    if (i < searchedChannels.size()) {
+                        Image coverImage = new Image(new File(searchedChannels.get(j).getChannelCover()).toURI().toString());
+                        ImageView coverImageView = new ImageView(coverImage);
                         coverImageView.setPreserveRatio(true);
                         coverImageView.setFitWidth(200);
                         coverImageView.setFitHeight(80);
-                        channelGridPane.add(coverImageView,col,row);
+                        channelGridPane.add(coverImageView, col, row);
                         j++;
 
                         coverImageView.setOnMouseClicked(mouseEvent -> {
                             //نوشتن این اتفاقات بماند برای بعد
                         });
-                    }
-                    else
-                        break;
+                    } else break;
                 }
 
             }
 
 
         }
-
 
 
     }

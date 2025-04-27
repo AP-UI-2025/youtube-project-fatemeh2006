@@ -28,7 +28,7 @@ public class HelloApplication extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(BeginningPanel.class.getResource("BeginningPanel.fxml"));
         mainScene = new Scene(fxmlLoader.load(), 700, 700);
         mainStage=new Stage();
-        mainStage.setTitle("Hello!");
+        mainStage.setTitle("Hello YouTube!");
         mainStage.setScene(mainScene);
         mainStage.show();
     }

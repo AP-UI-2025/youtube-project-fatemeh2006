@@ -53,7 +53,6 @@ public class SignupPanel {
     private static int registeredUsers;
 
 
-
     @FXML
     void backToLoginPage(ActionEvent event) {
         HelloApplication.getMainStage().setScene(HelloApplication.getMainScene());
@@ -101,18 +100,8 @@ public class SignupPanel {
             throw new RuntimeException(e);
         }
 
-        Username neededUsername=new Username();
-        neededUsername.setUsername(username.getText());
-        //تشکیل یک نمونه برای نگهداری یوزرنیم
 
-
-        CategoryPanel categoryPanel= fxmlLoader.getController();
-        //گرفتن کنترلر پنل کتگوری
-
-
-        categoryPanel.setNeededUsernameInCategoryPanel(neededUsername);
-        //ونهایتا ست کردن یوزرنیم در ان
-
+        Username.getInstance().setUsername(username.getText());
 
         Scene categoryScene=new Scene(root,700,700);
         HelloApplication.getMainStage().setScene(categoryScene);
