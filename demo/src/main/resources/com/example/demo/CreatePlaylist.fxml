@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.CreatePlaylist">
+   <children>
+      <VBox alignment="CENTER" layoutX="290.0" layoutY="226.0" prefHeight="200.0" prefWidth="100.0" spacing="20.0" style="-fx-background-color: gray;" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+         <children>
+            <Label prefHeight="30.0" prefWidth="185.0" style="-fx-background-color: gray;" text="please enter the playlist name">
+               <font>
+                  <Font name="Ink Free" size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="playlistName">
+               <VBox.margin>
+                  <Insets left="200.0" right="200.0" />
+               </VBox.margin>
+            </TextField>
+            <Button fx:id="submitButton" mnemonicParsing="false" prefHeight="30.0" prefWidth="79.0" style="-fx-background-color: gray;" text="submit">
+               <font>
+                  <Font name="Ink Free" size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

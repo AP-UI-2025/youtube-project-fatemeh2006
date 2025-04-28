@@ -8,6 +8,7 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -58,6 +59,13 @@ public class UserChannel implements Initializable {
     private ImageView channelImageView;
 
 
+    @FXML
+    private Label followerCount;
+
+    @FXML
+    private Button publishButton;
+
+
     Image addPlaylistImage =new Image(Paths.get("src/main/resources/Images/images (3).png").toAbsolutePath().toString());
     Image homeImage=new Image(Paths.get("src/main/resources/Images/home-flat-icon-isolated-on-white-background-free-vector.jpg").toAbsolutePath().toString());
     Image libraryImage=new Image(Paths.get("src/main/resources/Images/images (1).png").toAbsolutePath().toString());
@@ -91,6 +99,10 @@ public class UserChannel implements Initializable {
 
         if (enteredUser!=null){
             channelCaption.setText("Channel caption: "+enteredUser.getUserChannel().getChannelCaption());
+        }
+
+        if(enteredUser!=null){
+            followerCount.setText("You have "+enteredUser.getUserChannel().getFollowers().size()+" followers!");
         }
 
         ArrayList<Playlist> channelPlaylist= ChannelController.getInstance().showChannelPlaylist(Username.getInstance().getUsername());
@@ -130,7 +142,31 @@ public class UserChannel implements Initializable {
         playlistGridPane.add(vBox,col,0);
 
         addPlaylistImageView.setOnMouseClicked(mouseEvent -> {
-//افزودن پلی لیست
+
+            Parent root;
+
+            Username.getInstance().setChoosePlaylistPlace("C");
+
+            FXMLLoader fxmlLoader=new FXMLLoader(CreatePlaylist.class.getResource("CreatePlaylist.fxml"));
+
+
+
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e1) {
+                throw new RuntimeException(e1);
+            }
+
+
+            Scene createPlaylistScene=new Scene(root,700,700);
+            HelloApplication.getMainStage().setScene(createPlaylistScene);
+
+
+
+        });
+
+        publishButton.setOnMouseClicked(mouseEvent -> {
+
         });
 
         homeImageView.setOnMouseClicked(mouseEvent -> {

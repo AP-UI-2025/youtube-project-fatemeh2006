@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="700.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.PublishContent">
+   <children>
+      <HBox alignment="CENTER" layoutX="274.0" layoutY="286.0" prefHeight="100.0" prefWidth="200.0" spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+         <children>
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="200.0" spacing="10.0">
+               <HBox.margin>
+                  <Insets bottom="100.0" left="10.0" top="100.0" />
+               </HBox.margin>
+               <children>
+                  <Label prefHeight="28.0" prefWidth="64.0" style="-fx-background-color: yellow;" text="Podcast">
+                     <font>
+                        <Font name="Ink Free" size="18.0" />
+                     </font>
+                  </Label>
+                  <RadioButton fx:id="isExclusive" mnemonicParsing="false" text="Exclusive">
+                     <font>
+                        <Font name="Ink Free" size="16.0" />
+                     </font>
+                  </RadioButton>
+                  <ChoiceBox prefWidth="150.0" />
+                  <TextField fx:id="contentName" promptText="please enter the name" />
+                  <TextField fx:id="contentCaption" promptText="please enter caption" />
+                  <TextField fx:id="contentDuration" promptText="please enter duration" />
+                  <TextField fx:id="contentLink" promptText="please enter the link" />
+                  <TextField fx:id="contentCover" promptText="please enter the cover" />
+                  <TextField fx:id="owner" promptText="please enter the owner" />
+                  <Button fx:id="podcastButton" mnemonicParsing="false" style="-fx-background-color: black;" text="submit">
+                     <font>
+                        <Font name="Ink Free" size="14.0" />
+                     </font>
+                  </Button>
+               </children>
+            </VBox>
+            <VBox prefHeight="200.0" prefWidth="200.0">
+               <HBox.margin>
+                  <Insets bottom="100.0" top="100.0" />
+               </HBox.margin>
+            </VBox>
+            <VBox prefHeight="200.0" prefWidth="200.0">
+               <HBox.margin>
+                  <Insets bottom="100.0" top="100.0" />
+               </HBox.margin>
+            </VBox>
+            <VBox prefHeight="200.0" prefWidth="200.0">
+               <HBox.margin>
+                  <Insets bottom="100.0" top="100.0" />
+               </HBox.margin>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

@@ -93,7 +93,7 @@ public class SignupPanel {
         errorLabel.setText("");
 
 
-        Parent root=new Pane();
+        Parent root;
         FXMLLoader fxmlLoader=new FXMLLoader(CategoryPanel.class.getResource("categoryPanel.fxml"));
         try {
             root=fxmlLoader.load();

@@ -101,6 +101,7 @@ public class ChannelController {
         }
         return channel;
     }
+
     public void addPodcast(String userName, boolean isExclusive, String contentName, String contentCaption, Duration duration, Category category, String contentLink, String contentCover, String owner){
         for (User user:Database.getInstance().getAllUsers()){
             if(user.getUserChannel()!=null && user.getUserName().equals(userName)){
@@ -110,6 +111,7 @@ public class ChannelController {
             }
         }
     }
+
     public void addNormalVideo(String userName, boolean isExclusive, String contentName, String contentCaption, Duration duration, Category category, String contentLink, String contentCover, String subtitle, BroadcastFormat format, BroadcastQuality quality){
         for(User user:Database.getInstance().getAllUsers()){
             if(user.getUserChannel()!=null &&user.getUserName().equals(userName)){
@@ -120,6 +122,7 @@ public class ChannelController {
         }
 
     }
+
     public boolean addShortVideo(String userName,boolean isExclusive,String contentName, String contentCaption, Duration duration,Category category,String contentLink,String contentCover,String subtitle,String audioTitle){
         if(duration.getSeconds()>30)
             return false;
@@ -133,6 +136,7 @@ public class ChannelController {
         }
         return false;
     }
+
     public void addLiveStream(String userName, boolean isExclusive, String contentName, String contentCaption, Duration duration, Category category, String contentLink, String contentCover, String subtitle, Date scheduledDate){
         for(User user:Database.getInstance().getAllUsers()){
             if(user.getUserChannel()!=null &&user.getUserName().equals(userName)){
@@ -143,6 +147,7 @@ public class ChannelController {
         }
 
     }
+
     public StringBuilder showChannelContent(String userName){
         StringBuilder contents=new StringBuilder(" ");
         for (User user:Database.getInstance().getAllUsers()){

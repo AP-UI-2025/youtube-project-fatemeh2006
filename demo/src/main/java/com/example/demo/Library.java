@@ -114,7 +114,26 @@ public class Library implements Initializable {
                     playlistGridPane.add(vBox,col,0);
 
                    addPlaylistImageView.setOnMouseClicked(mouseEvent -> {
-//افزودن پلی لیست
+
+                       Parent root;
+
+                       Username.getInstance().setChoosePlaylistPlace("U");
+
+                       FXMLLoader fxmlLoader=new FXMLLoader(CreatePlaylist.class.getResource("CreatePlaylist.fxml"));
+
+
+
+                       try {
+                           root=fxmlLoader.load();
+                       } catch (IOException e1) {
+                           throw new RuntimeException(e1);
+                       }
+
+
+                       Scene createPlaylistScene=new Scene(root,700,700);
+                       HelloApplication.getMainStage().setScene(createPlaylistScene);
+
+
                    });
 
                    getPremiumButton.setOnMouseClicked(mouseEvent -> {

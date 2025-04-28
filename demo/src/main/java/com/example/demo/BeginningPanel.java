@@ -36,6 +36,23 @@ public class BeginningPanel {
             if(user.getUserName().equals(username.getText()) && user.getPassword().equals(password.getText()) && !user.getIsBaned())
             {
                 errorMessage.setText("YOU CAN LOGIN!");
+
+                Username.getInstance().setUsername(username.getText());
+                Username.getInstance().setChannelMade(true);
+                //این استراتژی غلطه ولی خب
+
+                Parent root;
+                FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));
+
+                try {
+                    root=fxmlLoader.load();
+                } catch (IOException e1) {
+                    throw new RuntimeException(e1);
+                }
+
+                Scene homeScene=new Scene(root,700,700);
+                HelloApplication.getMainStage().setScene(homeScene);
+
                    return;
             }
         }

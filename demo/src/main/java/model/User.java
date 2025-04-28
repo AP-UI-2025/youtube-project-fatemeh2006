@@ -11,6 +11,7 @@ abstract  public class User extends Account {
     private ArrayList<Category> favoriteCategory=new ArrayList<>();
     private static int createdPlaylist;
     public boolean isBaned=false;
+    private boolean isChannelMade;
 
     private static int userCounter;
     public User(String userName,String password,String firstName,String lastName,String email,String phoneNumber,String profileCover){
@@ -77,5 +78,13 @@ abstract  public class User extends Account {
 
     public void setIsBaned(boolean isBand) {
         isBaned = isBand;
+    }
+
+    public boolean getIsChannelMade() {
+        return isChannelMade;
+    }
+
+    public void setIsChannelMade(boolean channelMade) {
+        isChannelMade = channelMade;
     }
 }

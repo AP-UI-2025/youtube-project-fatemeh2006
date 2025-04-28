@@ -17,6 +17,7 @@ public class Username {
 
     private String username;
     private boolean isChannelMade;
+    private String choosePlaylistPlace;
 
     public String getUsername() {
         return username;
@@ -32,5 +33,13 @@ public class Username {
 
     public void setChannelMade(boolean channelMade) {
         isChannelMade = channelMade;
+    }
+
+    public String getChoosePlaylistPlace() {
+        return choosePlaylistPlace;
+    }
+
+    public void setChoosePlaylistPlace(String choosePlaylistPlace) {
+        this.choosePlaylistPlace = choosePlaylistPlace;
     }
 }
