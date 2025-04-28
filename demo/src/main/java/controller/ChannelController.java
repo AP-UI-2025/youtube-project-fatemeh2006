@@ -3,6 +3,7 @@ package controller;
 import model.*;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Date;
 
 public class ChannelController {
@@ -76,6 +77,21 @@ public class ChannelController {
             }
         }
     }
+
+    public ArrayList<Playlist> showChannelPlaylist(String username){
+        ArrayList<Playlist> channelPlaylists=new ArrayList<>();
+        for (User user: Database.getInstance().getAllUsers()){
+            if(user.getUserChannel()!=null && user.getUserName().equals(username)){
+                for (Playlist playlist:user.getUserChannel().getChannelPlaylists()) {
+                    channelPlaylists.add(playlist);
+                }
+            }
+        }
+        return channelPlaylists;
+    }
+
+
+
     public StringBuilder viewChannel(String userName){
         StringBuilder channel=new StringBuilder(" ");
         for (User user:Database.getInstance().getAllUsers()){
