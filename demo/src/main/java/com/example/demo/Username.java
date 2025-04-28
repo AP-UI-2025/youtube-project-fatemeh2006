@@ -16,6 +16,7 @@ public class Username {
 
 
     private String username;
+    private boolean isChannelMade;
 
     public String getUsername() {
         return username;
@@ -23,5 +24,13 @@ public class Username {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public boolean getIsChannelMade() {
+        return isChannelMade;
+    }
+
+    public void setChannelMade(boolean channelMade) {
+        isChannelMade = channelMade;
     }
 }
