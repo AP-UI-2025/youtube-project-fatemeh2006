@@ -137,7 +137,7 @@ public class Library implements Initializable {
                    logoutButton.setOnMouseClicked(mouseEvent -> {
 
                        Parent root;
-                       FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("BeginningPanel.fxml"));
+                       FXMLLoader fxmlLoader=new FXMLLoader(BeginningPanel.class.getResource("BeginningPanel.fxml"));
 
                        try {
                            root=fxmlLoader.load();
@@ -146,6 +146,7 @@ public class Library implements Initializable {
                        }
 
                        Username.getInstance().setUsername(null);
+                       Username.getInstance().setChannelMade(false);
                        Scene beginningScene=new Scene(root,700,700);
                        HelloApplication.getMainStage().setScene(beginningScene);
 
@@ -166,7 +167,43 @@ public class Library implements Initializable {
                        HelloApplication.getMainStage().setScene(homeScene);
                    });
 
+        channelImageView.setOnMouseClicked(mouseEvent -> {
 
+            if (!Username.getInstance().getIsChannelMade()) {
+
+                Username.getInstance().setChannelMade(true);
+
+                Parent root;
+                FXMLLoader fxmlLoader = new FXMLLoader(CreateUserChannel.class.getResource("CreateUserChannel.fxml"));
+
+                try {
+                    root = fxmlLoader.load();
+                } catch (IOException e1) {
+                    throw new RuntimeException(e1);
+                }
+
+
+                Scene CreateUserChannelScene = new Scene(root, 700, 700);
+                HelloApplication.getMainStage().setScene(CreateUserChannelScene);
+            }
+
+            else{
+                Parent root;
+                FXMLLoader fxmlLoader=new FXMLLoader(UserChannel.class.getResource("UserChannel.fxml"));
+
+                try {
+                    root=fxmlLoader.load();
+                } catch (IOException e1) {
+                    throw new RuntimeException(e1);
+                }
+
+
+                Scene UserChannelScene=new Scene(root,700,700);
+                HelloApplication.getMainStage().setScene(UserChannelScene);
+            }
+
+
+        });
 
 
     }

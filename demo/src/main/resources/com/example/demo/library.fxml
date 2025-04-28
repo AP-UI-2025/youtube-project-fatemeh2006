@@ -24,7 +24,7 @@
                <children>
                   <ImageView fx:id="profileImageView" fitHeight="63.0" fitWidth="92.0" pickOnBounds="true" preserveRatio="true">
                      <HBox.margin>
-                        <Insets bottom="20.0" left="20.0" top="20.0" />
+                        <Insets bottom="20.0" left="10.0" top="10.0" />
                      </HBox.margin></ImageView>
                   <Label fx:id="userInformation" contentDisplay="CENTER" opacity="0.3" prefHeight="101.0" prefWidth="270.0">
                      <font>

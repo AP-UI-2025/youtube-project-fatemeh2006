@@ -33,7 +33,7 @@
                               <Font name="Ink Free" size="14.0" />
                            </font>
                         </Label>
-                        <Button fx:id="buyGoldButton" mnemonicParsing="false" style="-fx-background-color: gray;" text="Buy">
+                        <Button fx:id="buyGoldButton" mnemonicParsing="false" style="-fx-background-color: black;" text="Buy" textFill="WHITE">
                            <font>
                               <Font name="Ink Free" size="14.0" />
                            </font>
@@ -57,14 +57,14 @@
                               <Font name="Ink Free" size="14.0" />
                            </font>
                         </Label>
-                        <Button fx:id="buySilverButton" mnemonicParsing="false" style="-fx-background-color: gray;" text="Buy">
+                        <Button fx:id="buySilverButton" mnemonicParsing="false" style="-fx-background-color: black;" text="Buy" textFill="WHITE">
                            <font>
                               <Font name="Ink Free" size="14.0" />
                            </font>
                         </Button>
                      </children>
                   </VBox>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="150.0" spacing="30.0" style="-fx-background-color: brown;">
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="150.0" spacing="30.0" style="-fx-background-color: #B76E3D;">
                      <children>
                         <Label text="Bronze">
                            <font>
@@ -81,7 +81,7 @@
                               <Font name="Ink Free" size="14.0" />
                            </font>
                         </Label>
-                        <Button fx:id="buyBronzeButton" mnemonicParsing="false" style="-fx-background-color: gray;" text="Buy">
+                        <Button fx:id="buyBronzeButton" mnemonicParsing="false" style="-fx-background-color: black;" text="Buy" textFill="#fffbfb">
                            <font>
                               <Font name="Ink Free" size="14.0" />
                            </font>
@@ -93,15 +93,18 @@
                   <Insets top="20.0" />
                </VBox.margin>
             </HBox>
-            <Label fx:id="situationLabel" prefHeight="26.0" prefWidth="390.0" style="-fx-background-color: white;">
+            <Label fx:id="situationLabel" prefHeight="26.0" prefWidth="390.0" style="-fx-background-color: white;" textFill="#180808">
                <font>
                   <Font name="Ink Free" size="14.0" />
                </font>
             </Label>
-            <Button fx:id="increaceCreditButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="390.0" style="-fx-background-color: gray;" text="Increase credit!">
+            <Button fx:id="increaceCreditButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="390.0" style="-fx-background-color: black;" text="Increase credit!" textFill="WHITE">
                <font>
                   <Font name="Ink Free" size="14.0" />
                </font>
+               <VBox.margin>
+                  <Insets left="250.0" right="250.0" />
+               </VBox.margin>
             </Button>
             <HBox alignment="CENTER" prefHeight="75.0" prefWidth="659.0" spacing="25.0" style="-fx-background-color: white;">
                <children>

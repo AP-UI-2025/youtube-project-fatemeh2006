@@ -103,6 +103,7 @@ public class SignupPanel {
 
 
         Username.getInstance().setUsername(username.getText());
+        Username.getInstance().setChannelMade(false);
 
         Scene categoryScene=new Scene(root,700,700);
         HelloApplication.getMainStage().setScene(categoryScene);

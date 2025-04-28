@@ -115,8 +115,45 @@ public class Home implements Initializable {
             HelloApplication.getMainStage().setScene(libraryScene);
 
         });
+        
+        channelImageView.setOnMouseClicked(mouseEvent -> {
+
+            if(!Username.getInstance().getIsChannelMade())
+            {
+                Username.getInstance().setChannelMade(true);
+                Parent root;
+                FXMLLoader fxmlLoader=new FXMLLoader(CreateUserChannel.class.getResource("CreateUserChannel.fxml"));
+
+                try {
+                    root=fxmlLoader.load();
+                } catch (IOException e1) {
+                    throw new RuntimeException(e1);
+                }
+
+
+                Scene CreateUserChannelScene=new Scene(root,700,700);
+                HelloApplication.getMainStage().setScene(CreateUserChannelScene);
+            }
+            else{
+                Parent root;
+                FXMLLoader fxmlLoader=new FXMLLoader(UserChannel.class.getResource("UserChannel.fxml"));
+
+                try {
+                    root=fxmlLoader.load();
+                } catch (IOException e1) {
+                    throw new RuntimeException(e1);
+                }
+
+
+                Scene UserChannelScene=new Scene(root,700,700);
+                HelloApplication.getMainStage().setScene(UserChannelScene);
+            }
+
+            
+        });
 
     }
+    
 
 
 
