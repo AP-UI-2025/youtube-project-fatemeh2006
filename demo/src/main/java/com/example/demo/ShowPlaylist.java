@@ -73,6 +73,19 @@ public class ShowPlaylist implements Initializable {
 
         addContentImageView.setOnMouseClicked(mouseEvent -> {
 
+            Parent root;
+            FXMLLoader fxmlLoader=new FXMLLoader(AddContentToPlaylist.class.getResource("AddContentToPlaylist.fxml"));
+
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e1) {
+                throw new RuntimeException(e1);
+            }
+
+
+            Scene addContentToPlaylistScene=new Scene(root,700,700);
+            HelloApplication.getMainStage().setScene(addContentToPlaylistScene);
+
 
 
         });
