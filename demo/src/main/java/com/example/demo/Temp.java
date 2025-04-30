@@ -1,23 +1,27 @@
 package com.example.demo;
 
-public class Username {
+public class Temp {
 
-    private static Username instance;
+    private static Temp instance;
 
-    private Username(){
+    private Temp(){
 
     }
 
-    public static Username getInstance(){
+    public static Temp getInstance(){
         if(instance==null)
-            instance=new Username();
+            instance=new Temp();
         return instance;
     }
 
 
     private String username;
     private boolean isChannelMade;
+    //ساخت پلی لیست
     private String choosePlaylistPlace;
+    //پلی لیست باز بشه
+    private Long playlistID;
+    private String chooseSpecialPlaylistPlace;
 
     public String getUsername() {
         return username;
@@ -36,10 +40,28 @@ public class Username {
     }
 
     public String getChoosePlaylistPlace() {
+
         return choosePlaylistPlace;
     }
 
     public void setChoosePlaylistPlace(String choosePlaylistPlace) {
+
         this.choosePlaylistPlace = choosePlaylistPlace;
+    }
+
+    public Long getPlaylistID() {
+        return playlistID;
+    }
+
+    public void setPlaylistID(Long playlistID) {
+        this.playlistID = playlistID;
+    }
+
+    public String getChooseSpecialPlaylistPlace() {
+        return chooseSpecialPlaylistPlace;
+    }
+
+    public void setChooseSpecialPlaylistPlace(String chooseSpecialPlaylistPlace) {
+        this.chooseSpecialPlaylistPlace = chooseSpecialPlaylistPlace;
     }
 }

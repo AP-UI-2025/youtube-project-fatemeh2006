@@ -12,7 +12,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -81,7 +80,7 @@ public class UserChannel implements Initializable {
         channelImageView.setImage(channelImage);
 
 
-        User enteredUser= UserController.showAccountInfo(Username.getInstance().getUsername());
+        User enteredUser= UserController.showAccountInfo(Temp.getInstance().getUsername());
 
         Image channelCover;
         if (enteredUser != null) {
@@ -105,7 +104,7 @@ public class UserChannel implements Initializable {
             followerCount.setText("You have "+enteredUser.getUserChannel().getFollowers().size()+" followers!");
         }
 
-        ArrayList<Playlist> channelPlaylist= ChannelController.getInstance().showChannelPlaylist(Username.getInstance().getUsername());
+        ArrayList<Playlist> channelPlaylist= ChannelController.getInstance().showChannelPlaylist(Temp.getInstance().getUsername());
 
         int col=0;
 
@@ -122,6 +121,22 @@ public class UserChannel implements Initializable {
 
 
             label.setOnMouseClicked(mouseEvent -> {
+
+                Temp.getInstance().setPlaylistID(playlist.getPlaylistId());
+                Temp.getInstance().setChooseSpecialPlaylistPlace("C");
+
+                Parent root;
+                FXMLLoader fxmlLoader=new FXMLLoader(ShowPlaylist.class.getResource("ShowPlaylist.fxml"));
+
+                try {
+                    root=fxmlLoader.load();
+                } catch (IOException e1) {
+                    throw new RuntimeException(e1);
+                }
+
+
+                Scene showPlaylistScene=new Scene(root,700,700);
+                HelloApplication.getMainStage().setScene(showPlaylistScene);
 
             });
 
@@ -145,7 +160,7 @@ public class UserChannel implements Initializable {
 
             Parent root;
 
-            Username.getInstance().setChoosePlaylistPlace("C");
+            Temp.getInstance().setChoosePlaylistPlace("C");
 
             FXMLLoader fxmlLoader=new FXMLLoader(CreatePlaylist.class.getResource("CreatePlaylist.fxml"));
 
@@ -167,7 +182,20 @@ public class UserChannel implements Initializable {
 
         publishButton.setOnMouseClicked(mouseEvent -> {
 
-        });
+            Parent root;
+            FXMLLoader fxmlLoader=new FXMLLoader(PublishContent.class.getResource("PublishContent.fxml"));
+
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e1) {
+                throw new RuntimeException(e1);
+            }
+
+            Scene publishContentScene=new Scene(root,700,700);
+            HelloApplication.getMainStage().setScene(publishContentScene);
+
+
+    });
 
         homeImageView.setOnMouseClicked(mouseEvent -> {
             Parent root;

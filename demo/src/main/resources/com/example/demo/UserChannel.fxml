@@ -47,7 +47,7 @@
                   <Insets left="10.0" right="10.0" />
                </VBox.margin>
             </Label>
-            <Label prefHeight="0.0" prefWidth="82.0" text="playlists">
+            <Label prefHeight="21.0" prefWidth="52.0" text="playlists">
                <font>
                   <Font name="Ink Free" size="14.0" />
                </font>
@@ -84,12 +84,12 @@
                   <Insets left="10.0" right="10.0" />
                </VBox.margin>
             </ScrollPane>
-            <Label prefHeight="0.0" prefWidth="82.0" text="follwers">
+            <Label prefHeight="22.0" prefWidth="52.0" text="follwers">
                <font>
                   <Font name="Ink Free" size="14.0" />
                </font>
             </Label>
-            <Label fx:id="followerCount" prefHeight="20.0" prefWidth="190.0">
+            <Label fx:id="followerCount" prefHeight="24.0" prefWidth="132.0">
                <font>
                   <Font name="Ink Free" size="14.0" />
                </font>

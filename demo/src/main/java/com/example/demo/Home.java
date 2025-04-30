@@ -6,15 +6,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.control.TreeItem;
-import javafx.scene.control.TreeView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Pane;
 import model.Channel;
 import model.Content;
 
@@ -71,7 +67,7 @@ public class Home implements Initializable {
         channelImageView.setImage(channelImage);
 
 
-        ArrayList<Content> suggestedContents = UserController.showSuggestedContents(Username.getInstance().getUsername());
+        ArrayList<Content> suggestedContents = UserController.showSuggestedContents(Temp.getInstance().getUsername());
 
         int i = 0;
         for (int row = 0; row < 2; row++) {
@@ -118,9 +114,9 @@ public class Home implements Initializable {
         
         channelImageView.setOnMouseClicked(mouseEvent -> {
 
-            if(!Username.getInstance().getIsChannelMade())
+            if(!Temp.getInstance().getIsChannelMade())
             {
-                Username.getInstance().setChannelMade(true);
+                Temp.getInstance().setChannelMade(true);
                 Parent root;
                 FXMLLoader fxmlLoader=new FXMLLoader(CreateUserChannel.class.getResource("CreateUserChannel.fxml"));
 
@@ -159,9 +155,9 @@ public class Home implements Initializable {
 
     @FXML
     void searchContentsOrChannels(MouseEvent event) {
-        ArrayList<Content> searchedContents = UserController.searchContents(Username.getInstance().getUsername(), SearchBar.getText());
+        ArrayList<Content> searchedContents = UserController.searchContents(Temp.getInstance().getUsername(), SearchBar.getText());
 
-        ArrayList<Channel> searchedChannels = UserController.searchChannels(Username.getInstance().getUsername(), SearchBar.getText());
+        ArrayList<Channel> searchedChannels = UserController.searchChannels(Temp.getInstance().getUsername(), SearchBar.getText());
 
         int i = 0;
         for (int row = 0; row < 2; row++) {

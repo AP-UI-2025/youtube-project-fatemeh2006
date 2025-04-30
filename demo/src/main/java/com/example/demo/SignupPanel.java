@@ -8,7 +8,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Pane;
 import model.Database;
 import model.NormalUser;
 import model.Playlist;
@@ -102,8 +101,8 @@ public class SignupPanel {
         }
 
 
-        Username.getInstance().setUsername(username.getText());
-        Username.getInstance().setChannelMade(false);
+        Temp.getInstance().setUsername(username.getText());
+        Temp.getInstance().setChannelMade(false);
 
         Scene categoryScene=new Scene(root,700,700);
         HelloApplication.getMainStage().setScene(categoryScene);

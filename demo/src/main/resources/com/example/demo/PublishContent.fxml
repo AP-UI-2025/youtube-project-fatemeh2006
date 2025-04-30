@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.TextField?>
@@ -14,11 +15,11 @@
 
 <AnchorPane prefHeight="700.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.PublishContent">
    <children>
-      <HBox alignment="CENTER" layoutX="274.0" layoutY="286.0" prefHeight="100.0" prefWidth="200.0" spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+      <HBox alignment="CENTER" layoutX="274.0" layoutY="286.0" prefHeight="100.0" prefWidth="200.0" spacing="10.0" AnchorPane.bottomAnchor="100.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
          <children>
-            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="200.0" spacing="10.0">
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="200.0" spacing="10.0" style="-fx-background-color: gray;">
                <HBox.margin>
-                  <Insets bottom="100.0" left="10.0" top="100.0" />
+                  <Insets bottom="10.0" top="100.0" />
                </HBox.margin>
                <children>
                   <Label prefHeight="28.0" prefWidth="64.0" style="-fx-background-color: yellow;" text="Podcast">
@@ -31,36 +32,146 @@
                         <Font name="Ink Free" size="16.0" />
                      </font>
                   </RadioButton>
-                  <ChoiceBox prefWidth="150.0" />
+                  <RadioButton fx:id="notExclusive" mnemonicParsing="false" text="is not Excluseive">
+                     <font>
+                        <Font name="Ink Free" size="16.0" />
+                     </font>
+                  </RadioButton>
+                  <ChoiceBox fx:id="categoryBox" prefWidth="150.0" />
                   <TextField fx:id="contentName" promptText="please enter the name" />
                   <TextField fx:id="contentCaption" promptText="please enter caption" />
-                  <TextField fx:id="contentDuration" promptText="please enter duration" />
+                  <TextField fx:id="contentDuration" promptText="please enter seconds?" />
                   <TextField fx:id="contentLink" promptText="please enter the link" />
                   <TextField fx:id="contentCover" promptText="please enter the cover" />
                   <TextField fx:id="owner" promptText="please enter the owner" />
-                  <Button fx:id="podcastButton" mnemonicParsing="false" style="-fx-background-color: black;" text="submit">
+                  <Button fx:id="podcastButton" mnemonicParsing="false" style="-fx-background-color: yellow;" text="submit">
                      <font>
                         <Font name="Ink Free" size="14.0" />
                      </font>
                   </Button>
                </children>
             </VBox>
-            <VBox prefHeight="200.0" prefWidth="200.0">
+            <VBox alignment="CENTER" prefHeight="469.0" prefWidth="204.0" spacing="10.0" style="-fx-background-color: gray;">
                <HBox.margin>
-                  <Insets bottom="100.0" top="100.0" />
+                  <Insets bottom="10.0" top="100.0" />
                </HBox.margin>
+               <children>
+                  <Label style="-fx-background-color: yellow;" text="Normal Video">
+                     <font>
+                        <Font name="Ink Free" size="18.0" />
+                     </font>
+                  </Label>
+                  <RadioButton fx:id="normalVideoIsExclusive" mnemonicParsing="false" text="Exclusive">
+                     <font>
+                        <Font name="Ink Free" size="16.0" />
+                     </font>
+                  </RadioButton>
+                  <RadioButton fx:id="normalVideoNotExclusive" mnemonicParsing="false" text="is not Excluseive">
+                     <font>
+                        <Font name="Ink Free" size="16.0" />
+                     </font>
+                  </RadioButton>
+                  <ChoiceBox fx:id="normalVideoCategoryBox" prefWidth="150.0" />
+                  <ChoiceBox fx:id="formatBox" prefWidth="150.0" />
+                  <ChoiceBox fx:id="qualityBox" prefWidth="150.0" />
+                  <TextField fx:id="normalVideoName" promptText="please enter the name" />
+                  <TextField fx:id="normalVideoCaption" promptText="please enter caption" />
+                  <TextField fx:id="normalVideoDuration" promptText="please enter seconds?" />
+                  <TextField fx:id="normalVideoLink" promptText="please enter the link">
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </TextField>
+                  <TextField fx:id="normalVideoCover" promptText="please enter the cover" />
+                  <TextField fx:id="normalVideoSubtitle" promptText="please enter subtitle" />
+                  <Button fx:id="normalVideoButton" mnemonicParsing="false" style="-fx-background-color: yellow;" text="submit">
+                     <font>
+                        <Font name="Ink Free" size="14.0" />
+                     </font>
+                  </Button>
+               </children>
             </VBox>
-            <VBox prefHeight="200.0" prefWidth="200.0">
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="200.0" spacing="10.0" style="-fx-background-color: gray;">
                <HBox.margin>
-                  <Insets bottom="100.0" top="100.0" />
+                  <Insets bottom="10.0" top="100.0" />
                </HBox.margin>
+               <children>
+                  <Label style="-fx-background-color: yellow;" text="Short Video">
+                     <font>
+                        <Font name="Ink Free" size="18.0" />
+                     </font>
+                  </Label>
+                  <RadioButton fx:id="shortVideoIsExclusive" mnemonicParsing="false" text="Exclusive">
+                     <font>
+                        <Font name="Ink Free" size="16.0" />
+                     </font>
+                  </RadioButton>
+                  <RadioButton fx:id="shortVideoNotExclusive" mnemonicParsing="false" text="is not Excluseive">
+                     <font>
+                        <Font name="Ink Free" size="16.0" />
+                     </font>
+                  </RadioButton>
+                  <ChoiceBox fx:id="shortVideoCategoryBox" prefWidth="150.0" />
+                  <TextField fx:id="shortVideoName" promptText="please enter the name" />
+                  <TextField fx:id="shortVideoCaption" promptText="please enter caption" />
+                  <TextField fx:id="shortVideoDuration" promptText="please enter seconds?" />
+                  <TextField fx:id="shortVideoLink" promptText="please enter the link" />
+                  <TextField fx:id="shortVideoCover" promptText="please enter the cover" />
+                  <TextField fx:id="shortVideoSubtitle" promptText="please enter subtitle" />
+                  <TextField fx:id="shortVideoAudioTitle" promptText="please enter audiotitle" />
+                  <Button fx:id="shortVideoButton" mnemonicParsing="false" style="-fx-background-color: yellow;" text="submit">
+                     <font>
+                        <Font name="Ink Free" size="14.0" />
+                     </font>
+                  </Button>
+               </children>
             </VBox>
-            <VBox prefHeight="200.0" prefWidth="200.0">
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="200.0" spacing="10.0" style="-fx-background-color: gray;">
                <HBox.margin>
-                  <Insets bottom="100.0" top="100.0" />
+                  <Insets bottom="10.0" top="100.0" />
                </HBox.margin>
+               <children>
+                  <Label style="-fx-background-color: yellow;" text="LIve Stream">
+                     <font>
+                        <Font name="Ink Free" size="18.0" />
+                     </font>
+                  </Label>
+                  <RadioButton fx:id="liveStreamIsExclusive" mnemonicParsing="false" text="Exclusive">
+                     <font>
+                        <Font name="Ink Free" size="16.0" />
+                     </font>
+                  </RadioButton>
+                  <RadioButton fx:id="liveStreamNotExclusive" mnemonicParsing="false" text="is not Excluseive">
+                     <font>
+                        <Font name="Ink Free" size="16.0" />
+                     </font>
+                  </RadioButton>
+                  <ChoiceBox fx:id="liveStreamCategoryBox" prefWidth="150.0" />
+                  <TextField fx:id="liveStreamName" promptText="please enter the name" />
+                  <TextField fx:id="liveStreamCaption" promptText="please enter caption" />
+                  <TextField fx:id="liveStreamDuration" promptText="please enter seconds?" />
+                  <TextField fx:id="liveStreamLink" promptText="please enter the link" />
+                  <TextField fx:id="liveStreamCover" promptText="please enter the cover" />
+                  <TextField fx:id="liveStreamSubtitle" promptText="please enter subtitle" />
+                  <DatePicker fx:id="scheduledDate" promptText=" scheduled Date" />
+                  <Button fx:id="liveStreamButton" mnemonicParsing="false" style="-fx-background-color: yellow;" text="submit">
+                     <font>
+                        <Font name="Ink Free" size="14.0" />
+                     </font>
+                  </Button>
+               </children>
             </VBox>
          </children>
       </HBox>
+      <Button fx:id="exitButton" layoutX="324.0" layoutY="638.0" mnemonicParsing="false" style="-fx-background-color: gray;" text="Exit">
+         <font>
+            <Font name="Ink Free" size="14.0" />
+         </font>
+      </Button>
+      <Label fx:id="situationLabel" layoutX="285.0" layoutY="610.0" prefHeight="18.0" prefWidth="130.0">
+         <font>
+            <Font name="Ink Free" size="14.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>

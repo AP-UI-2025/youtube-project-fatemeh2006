@@ -12,11 +12,9 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Text;
 import model.Playlist;
 import model.User;
 
@@ -70,7 +68,7 @@ public class Library implements Initializable {
         subscriptionImageView.setImage(subscriptionImage);
         channelImageView.setImage(channelImage);
 
-    User enteredUser=UserController.showAccountInfo(Username.getInstance().getUsername());
+    User enteredUser=UserController.showAccountInfo(Temp.getInstance().getUsername());
 
         Image profileImage = null;
         if (enteredUser != null) {
@@ -80,7 +78,7 @@ public class Library implements Initializable {
         userInformation.setText((enteredUser != null ? enteredUser.getFirstName() : null) +" "+ (enteredUser != null ? enteredUser.getLastName() : null));
         //وارد صفحه اطلاعات کامل شود تاببند که چند تومان دارد و اینا؟
 
-        ArrayList<Playlist> allUserPlaylist=UserController.showPlaylists(Username.getInstance().getUsername());
+        ArrayList<Playlist> allUserPlaylist=UserController.showPlaylists(Temp.getInstance().getUsername());
 
         int col=0;
 
@@ -96,6 +94,22 @@ public class Library implements Initializable {
 
 
                 label.setOnMouseClicked(mouseEvent -> {
+
+                    Temp.getInstance().setPlaylistID(playlist.getPlaylistId());
+                    Temp.getInstance().setChooseSpecialPlaylistPlace("U");
+
+                    Parent root;
+                    FXMLLoader fxmlLoader=new FXMLLoader(ShowPlaylist.class.getResource("ShowPlaylist.fxml"));
+
+                    try {
+                        root=fxmlLoader.load();
+                    } catch (IOException e1) {
+                        throw new RuntimeException(e1);
+                    }
+
+
+                    Scene showPlaylistScene=new Scene(root,700,700);
+                    HelloApplication.getMainStage().setScene(showPlaylistScene);
 
                 });
             }
@@ -117,7 +131,7 @@ public class Library implements Initializable {
 
                        Parent root;
 
-                       Username.getInstance().setChoosePlaylistPlace("U");
+                       Temp.getInstance().setChoosePlaylistPlace("U");
 
                        FXMLLoader fxmlLoader=new FXMLLoader(CreatePlaylist.class.getResource("CreatePlaylist.fxml"));
 
@@ -164,8 +178,8 @@ public class Library implements Initializable {
                            throw new RuntimeException(e1);
                        }
 
-                       Username.getInstance().setUsername(null);
-                       Username.getInstance().setChannelMade(false);
+                       Temp.getInstance().setUsername(null);
+                       Temp.getInstance().setChannelMade(false);
                        Scene beginningScene=new Scene(root,700,700);
                        HelloApplication.getMainStage().setScene(beginningScene);
 
@@ -188,9 +202,9 @@ public class Library implements Initializable {
 
         channelImageView.setOnMouseClicked(mouseEvent -> {
 
-            if (!Username.getInstance().getIsChannelMade()) {
+            if (!Temp.getInstance().getIsChannelMade()) {
 
-                Username.getInstance().setChannelMade(true);
+                Temp.getInstance().setChannelMade(true);
 
                 Parent root;
                 FXMLLoader fxmlLoader = new FXMLLoader(CreateUserChannel.class.getResource("CreateUserChannel.fxml"));

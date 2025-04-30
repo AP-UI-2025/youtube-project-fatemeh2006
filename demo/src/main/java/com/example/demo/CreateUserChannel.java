@@ -32,7 +32,7 @@ public class CreateUserChannel implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
         submitButton.setOnMouseClicked(mouseEvent -> {
-            ChannelController.getInstance().createChannel(Username.getInstance().getUsername(),channelName.getText(),channelCaption.getText(),channelCover.getText());
+            ChannelController.getInstance().createChannel(Temp.getInstance().getUsername(),channelName.getText(),channelCaption.getText(),channelCover.getText());
 
 
                 Parent root;

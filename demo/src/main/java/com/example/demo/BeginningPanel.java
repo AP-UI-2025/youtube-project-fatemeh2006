@@ -8,7 +8,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Pane;
 import model.Database;
 import model.User;
 
@@ -37,8 +36,8 @@ public class BeginningPanel {
             {
                 errorMessage.setText("YOU CAN LOGIN!");
 
-                Username.getInstance().setUsername(username.getText());
-                Username.getInstance().setChannelMade(true);
+                Temp.getInstance().setUsername(username.getText());
+                Temp.getInstance().setChannelMade(true);
                 //این استراتژی غلطه ولی خب
 
                 Parent root;

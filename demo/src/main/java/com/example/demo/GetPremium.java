@@ -13,7 +13,6 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
-import model.User;
 
 import java.io.IOException;
 import java.net.URL;
@@ -63,13 +62,13 @@ public class GetPremium implements Initializable {
         subscriptionImageView.setImage(subscriptionImage);
         channelImageView.setImage(channelImage);
 
-        String userType=UserController.normalOrPremium(Username.getInstance().getUsername());
+        String userType=UserController.normalOrPremium(Temp.getInstance().getUsername());
 
         buyGoldButton.setOnMouseClicked(mouseEvent -> {
             boolean canBuy;
 
             if(userType.equals("normal")){
-                 canBuy=NormalUserController.getInstance().getPremium(Username.getInstance().getUsername(),"GOLD");
+                 canBuy=NormalUserController.getInstance().getPremium(Temp.getInstance().getUsername(),"GOLD");
                 if(canBuy) {
                     situationLabel.setText("Operation was successful!");
                     situationLabel.setTextFill(Color.GREEN);
@@ -81,7 +80,7 @@ public class GetPremium implements Initializable {
             }
 
             else if(userType.equals("premium")){
-                canBuy= PremiumUserController.getInstance().getPremium(Username.getInstance().getUsername(),"GOLD");
+                canBuy= PremiumUserController.getInstance().getPremium(Temp.getInstance().getUsername(),"GOLD");
                 if(canBuy) {
                     situationLabel.setText("Operation was successful!");
                     situationLabel.setTextFill(Color.GREEN);
@@ -97,7 +96,7 @@ public class GetPremium implements Initializable {
             boolean canBuy;
 
             if(userType.equals("normal")){
-                canBuy=NormalUserController.getInstance().getPremium(Username.getInstance().getUsername(),"SILVER");
+                canBuy=NormalUserController.getInstance().getPremium(Temp.getInstance().getUsername(),"SILVER");
                 if(canBuy) {
                     situationLabel.setText("Operation was successful!");
                     situationLabel.setTextFill(Color.GREEN);
@@ -109,7 +108,7 @@ public class GetPremium implements Initializable {
             }
 
             else if(userType.equals("premium")){
-                canBuy=PremiumUserController.getInstance().getPremium(Username.getInstance().getUsername(),"SILVER");
+                canBuy=PremiumUserController.getInstance().getPremium(Temp.getInstance().getUsername(),"SILVER");
                 if(canBuy) {
                     situationLabel.setText("Operation was successful!");
                     situationLabel.setTextFill(Color.GREEN);
@@ -125,7 +124,7 @@ public class GetPremium implements Initializable {
             boolean canBuy;
 
             if(userType.equals("normal")){
-                canBuy=NormalUserController.getInstance().getPremium(Username.getInstance().getUsername(),"BRONZE");
+                canBuy=NormalUserController.getInstance().getPremium(Temp.getInstance().getUsername(),"BRONZE");
                 if(canBuy) {
                     situationLabel.setText("Operation was successful!");
                     situationLabel.setTextFill(Color.GREEN);
@@ -136,7 +135,7 @@ public class GetPremium implements Initializable {
                 }
             }
             else if(userType.equals("premium")){
-                canBuy=PremiumUserController.getInstance().getPremium(Username.getInstance().getUsername(), "BRONZE");
+                canBuy=PremiumUserController.getInstance().getPremium(Temp.getInstance().getUsername(), "BRONZE");
                 if(canBuy) {
                     situationLabel.setText("Operation was successful!");
                     situationLabel.setTextFill(Color.GREEN);
@@ -182,9 +181,9 @@ public class GetPremium implements Initializable {
 
         channelImageView.setOnMouseClicked(mouseEvent -> {
 
-            if(!Username.getInstance().getIsChannelMade())
+            if(!Temp.getInstance().getIsChannelMade())
             {
-                Username.getInstance().setChannelMade(true);
+                Temp.getInstance().setChannelMade(true);
 
                 Parent root;
                 FXMLLoader fxmlLoader=new FXMLLoader(CreateUserChannel.class.getResource("CreateUserChannel.fxml"));

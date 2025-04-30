@@ -9,7 +9,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -90,13 +89,13 @@ public class CategoryPanel implements Initializable {
 
         submit.setOnMouseClicked(e->{
             if(allCategories.size()==1)
-                UserController.chooseCategory(Username.getInstance().getUsername(), allCategories.get(0));
+                UserController.chooseCategory(Temp.getInstance().getUsername(), allCategories.get(0));
             else if(allCategories.size()==2)
-                UserController.chooseCategory(Username.getInstance().getUsername(),allCategories.get(0),allCategories.get(1));
+                UserController.chooseCategory(Temp.getInstance().getUsername(),allCategories.get(0),allCategories.get(1));
             else if(allCategories.size()==3)
-                UserController.chooseCategory(Username.getInstance().getUsername(),allCategories.get(0),allCategories.get(1),allCategories.get(2));
+                UserController.chooseCategory(Temp.getInstance().getUsername(),allCategories.get(0),allCategories.get(1),allCategories.get(2));
             else if(allCategories.size()==4)
-                UserController.chooseCategory(Username.getInstance().getUsername(),allCategories.get(0),allCategories.get(1),allCategories.get(2),allCategories.get(3));
+                UserController.chooseCategory(Temp.getInstance().getUsername(),allCategories.get(0),allCategories.get(1),allCategories.get(2),allCategories.get(3));
 
             Parent root;
             FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));

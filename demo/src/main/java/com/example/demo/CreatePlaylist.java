@@ -28,7 +28,7 @@ public class CreatePlaylist implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        String userType= UserController.normalOrPremium(Username.getInstance().getUsername());
+        String userType= UserController.normalOrPremium(Temp.getInstance().getUsername());
 
         submitButton.setOnMouseClicked(mouseEvent -> {
 
@@ -36,14 +36,14 @@ public class CreatePlaylist implements Initializable {
             if(userType.equals("normal")){
                 boolean canMade;
 
-                   canMade=NormalUserController.getInstance().createPlaylist(Username.getInstance().getChoosePlaylistPlace(), Username.getInstance().getUsername(),playlistName.getText());
+                   canMade=NormalUserController.getInstance().createPlaylist(Temp.getInstance().getChoosePlaylistPlace(), Temp.getInstance().getUsername(),playlistName.getText());
 
                    //اگر قادر به ساخت پلی لیست نبود
                    if(!canMade)
                    {
 
                        //بستگی دارد در لایبری پلی لیست بسازیم
-                       if(Username.getInstance().getChoosePlaylistPlace().equals("U")){
+                       if(Temp.getInstance().getChoosePlaylistPlace().equals("U")){
 
                            Parent root;
                            FXMLLoader fxmlLoader=new FXMLLoader(Library.class.getResource("library.fxml"));
@@ -84,7 +84,7 @@ public class CreatePlaylist implements Initializable {
                    else {
 
                        //بستگی داره توی لایبرری باشیم
-                       if(Username.getInstance().getChoosePlaylistPlace().equals("U")) {
+                       if(Temp.getInstance().getChoosePlaylistPlace().equals("U")) {
                            Parent root;
                            FXMLLoader fxmlLoader=new FXMLLoader(Library.class.getResource("library.fxml"));
 
@@ -125,14 +125,14 @@ public class CreatePlaylist implements Initializable {
             else {
                 boolean canMade;
 
-                canMade = PremiumUserController.getInstance().createPlaylist(Username.getInstance().getChoosePlaylistPlace(), Username.getInstance().getUsername(), playlistName.getText());
+                canMade = PremiumUserController.getInstance().createPlaylist(Temp.getInstance().getChoosePlaylistPlace(), Temp.getInstance().getUsername(), playlistName.getText());
 
                 //اگر قادر به ساخت پلی لیست نباشیم
                 if (!canMade) {
 
 
                     //بستگی دارد در لایبری پلی لیست بسازیم
-                    if(Username.getInstance().getChoosePlaylistPlace().equals("U")){
+                    if(Temp.getInstance().getChoosePlaylistPlace().equals("U")){
 
                         Parent root;
                         FXMLLoader fxmlLoader=new FXMLLoader(Library.class.getResource("library.fxml"));
@@ -173,7 +173,7 @@ public class CreatePlaylist implements Initializable {
                 else{
 
                     //بستگی داره توی لایبرری باشیم
-                    if(Username.getInstance().getChoosePlaylistPlace().equals("U")) {
+                    if(Temp.getInstance().getChoosePlaylistPlace().equals("U")) {
                         Parent root;
                         FXMLLoader fxmlLoader=new FXMLLoader(Library.class.getResource("library.fxml"));
 

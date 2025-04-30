@@ -3,6 +3,7 @@ package controller;
 import model.*;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -137,7 +138,7 @@ public class ChannelController {
         return false;
     }
 
-    public void addLiveStream(String userName, boolean isExclusive, String contentName, String contentCaption, Duration duration, Category category, String contentLink, String contentCover, String subtitle, Date scheduledDate){
+    public void addLiveStream(String userName, boolean isExclusive, String contentName, String contentCaption, Duration duration, Category category, String contentLink, String contentCover, String subtitle, LocalDate scheduledDate){
         for(User user:Database.getInstance().getAllUsers()){
             if(user.getUserChannel()!=null &&user.getUserName().equals(userName)){
                 Content newContent= new LiveStream(contentName, isExclusive, contentCaption,duration, new Date(),category,contentLink,contentCover,subtitle,scheduledDate);

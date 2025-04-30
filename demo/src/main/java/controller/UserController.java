@@ -354,20 +354,26 @@ import model.*;
         }
         return allPlaylist;
     }
-    public static StringBuilder showChosenPlaylist(String userName,Long playlistId){
-        StringBuilder chosenPlaylist=new StringBuilder("Playlist contents: ");
+    public static ArrayList<Content> showChosenPlaylist(String userName,Long playlistId){
+        //StringBuilder chosenPlaylist=new StringBuilder("Playlist contents: ");
+
+        ArrayList<Content> playlistContent=new ArrayList<>();
+
         for (User user:Database.getInstance().getAllUsers()){
             if(user.getUserName().equals(userName)){
                 for (Playlist playlist:user.getUserPlaylists()){
                     if(playlist.getPlaylistId().equals(playlistId)){
                         for (Content content:playlist.getPlaylistContents()){
-                              chosenPlaylist.append("\nContent name: ").append(content.getContentName()).append(" - Content id: ").append(content.getContentId());
+                             // chosenPlaylist.append("\nContent name: ").append(content.getContentName()).append(" - Content id: ").append(content.getContentId());
+
+                            playlistContent.add(content);
+
                         }
                     }
                 }
             }
         }
-        return chosenPlaylist;
+        return playlistContent;
     }
     public static ArrayList<Content> showSuggestedContents(String userName){
         //StringBuilder suggestedContent=new StringBuilder("Suggested Contents:");
