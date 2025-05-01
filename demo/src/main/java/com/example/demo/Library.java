@@ -54,6 +54,10 @@ public class Library implements Initializable {
     @FXML
     private Button logoutButton;
 
+
+    @FXML
+    private Button edit;
+
     Image addPlaylistImage =new Image(Paths.get("src/main/resources/Images/images (3).png").toAbsolutePath().toString());
     Image homeImage=new Image(Paths.get("src/main/resources/Images/home-flat-icon-isolated-on-white-background-free-vector.jpg").toAbsolutePath().toString());
     Image libraryImage=new Image(Paths.get("src/main/resources/Images/images (1).png").toAbsolutePath().toString());
@@ -77,7 +81,22 @@ public class Library implements Initializable {
         }
         profileImageView.setImage(profileImage);
         userInformation.setText((enteredUser != null ? enteredUser.getFirstName() : null) +" "+ (enteredUser != null ? enteredUser.getLastName() : null));
-        //وارد صفحه اطلاعات کامل شود تاببند که چند تومان دارد و اینا؟
+
+        edit.setOnMouseClicked(mouseEvent -> {
+
+            Parent root;
+            FXMLLoader fxmlLoader=new FXMLLoader(AccountInfo.class.getResource("AccountInfo.fxml"));
+
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e1) {
+                throw new RuntimeException(e1);
+            }
+
+            Scene accountInfoScene=new Scene(root,700,700);
+            HelloApplication.getMainStage().setScene(accountInfoScene);
+
+        });
 
         ArrayList<Playlist> allUserPlaylist=UserController.showPlaylists(Temp.getInstance().getUsername());
 

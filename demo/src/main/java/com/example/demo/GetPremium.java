@@ -148,6 +148,22 @@ public class GetPremium implements Initializable {
 
         });
 
+        increaceCreditButton.setOnMouseClicked(mouseEvent -> {
+
+            Parent root;
+            FXMLLoader fxmlLoader=new FXMLLoader(AccountInfo.class.getResource("AccountInfo.fxml"));
+
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e1) {
+                throw new RuntimeException(e1);
+            }
+
+            Scene accountInfoScene=new Scene(root,700,700);
+            HelloApplication.getMainStage().setScene(accountInfoScene);
+
+        });
+
 
 
         homeImageView.setOnMouseClicked(mouseEvent -> {

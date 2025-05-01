@@ -192,13 +192,6 @@ import model.*;
 //    abstract public  StringBuilder playContent(String userName,Long contentId);
 //    abstract boolean getPremium(String userName,String premiumSubscription);
 
-     public static User showUserInfo(String username){
-        for (User user:Database.getInstance().getAllUsers()){
-            if(user.getUserName().equals(username))
-                return user;
-        }
-        return null;
-     }
 
     public static void likeContent(String userName,Long contentId){
         for (Content content:Database.getInstance().getAllContents() ){
