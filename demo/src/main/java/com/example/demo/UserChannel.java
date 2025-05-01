@@ -156,6 +156,7 @@ public class UserChannel implements Initializable {
         vBox.setAlignment(Pos.CENTER);
         playlistGridPane.add(vBox,col,0);
 
+
         addPlaylistImageView.setOnMouseClicked(mouseEvent -> {
 
             Parent root;
@@ -179,6 +180,28 @@ public class UserChannel implements Initializable {
 
 
         });
+
+
+        ArrayList<User> followers;
+        followers=ChannelController.getInstance().showChannelSubscribers(Temp.getInstance().getUsername());
+
+        int follwerRow=0;
+        for (User user:followers){
+
+            StackPane stackPane=new StackPane();
+
+            Image image=new Image(Paths.get(user.getProfileCover()).toAbsolutePath().toString());
+            ImageView profile=new ImageView();
+            addPlaylistImageView.setImage(image);
+            addPlaylistImageView.setFitHeight(50.0);
+            addPlaylistImageView.setFitWidth(50.0);
+
+            stackPane.getChildren().add(profile);
+
+            follwerssGridPane.add(stackPane,0,follwerRow);
+
+
+        }
 
         publishButton.setOnMouseClicked(mouseEvent -> {
 
