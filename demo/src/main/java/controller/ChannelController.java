@@ -76,12 +76,20 @@ public class ChannelController {
 
     }
 
-    public StringBuilder showSubscription(String userName){
-        StringBuilder subscription=new StringBuilder();
+    public ArrayList<Channel> showSubscription(String userName){
+
+        //StringBuilder subscription=new StringBuilder();
+
+        ArrayList<Channel> subscription = new ArrayList<>();
+
         for (User user:Database.getInstance().getAllUsers()){
-            if(user.getUserChannel()!=null && user.getUserName().equals(userName))
-            {
-                subscription.append("\nChannel id: ").append(user.getUserChannel().getChannelId()).append(" - Channel name: ").append(user.getUserChannel().getChannelName());
+
+            if( user.getUserName().equals(userName)) {
+
+                for (Channel channel: user.getSubscription()){
+                    subscription.add(channel);
+                }
+
             }
         }
         return subscription;

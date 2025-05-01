@@ -179,6 +179,22 @@ public class GetPremium implements Initializable {
 
         });
 
+        subscriptionImageView.setOnMouseClicked(mouseEvent -> {
+
+            Parent root;
+            FXMLLoader fxmlLoader=new FXMLLoader(SubscribedChannels.class.getResource("SubscribedChannels.fxml"));
+
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e1) {
+                throw new RuntimeException(e1);
+            }
+
+            Scene subscribedChannelsScene=new Scene(root,700,700);
+            HelloApplication.getMainStage().setScene(subscribedChannelsScene);
+
+        });
+
         channelImageView.setOnMouseClicked(mouseEvent -> {
 
             if(!Temp.getInstance().getIsChannelMade())

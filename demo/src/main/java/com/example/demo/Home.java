@@ -138,7 +138,7 @@ public class Home implements Initializable {
 
                 vBox.getChildren().addAll(coverImageView,label);
 
-                channelGridPane.add(vBox, col,0 );
+                channelGridPane.add(vBox, 0,col );
                 col++;
 
                 vBox.setOnMouseClicked(mouseEvent -> {
@@ -178,6 +178,22 @@ public class Home implements Initializable {
             HelloApplication.getMainStage().setScene(libraryScene);
 
         });
+
+            subscriptionImageView.setOnMouseClicked(mouseEvent -> {
+
+                Parent root;
+                FXMLLoader fxmlLoader=new FXMLLoader(SubscribedChannels.class.getResource("SubscribedChannels.fxml"));
+
+                try {
+                    root=fxmlLoader.load();
+                } catch (IOException e1) {
+                    throw new RuntimeException(e1);
+                }
+
+                Scene subscribedChannelsScene=new Scene(root,700,700);
+                HelloApplication.getMainStage().setScene(subscribedChannelsScene);
+
+            });
         
         channelImageView.setOnMouseClicked(mouseEvent -> {
 
