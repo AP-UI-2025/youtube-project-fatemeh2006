@@ -45,6 +45,9 @@ public class AddContentToPlaylist implements Initializable {
                     situationLabel.setText("Sorry!");
                 }
                 else{
+
+                    Temp.getInstance().setPlaylistID(Long.parseLong(playlistID.getText()));
+
                     Parent root;
                     FXMLLoader fxmlLoader=new FXMLLoader(ShowPlaylist.class.getResource("ShowPlaylist.fxml"));
 
@@ -68,6 +71,9 @@ public class AddContentToPlaylist implements Initializable {
                     situationLabel.setText("Sorry!");
                 }
                 else{
+
+                    Temp.getInstance().setPlaylistID(Long.parseLong(playlistID.getText()));
+
                     Parent root;
                     FXMLLoader fxmlLoader=new FXMLLoader(ShowPlaylist.class.getResource("ShowPlaylist.fxml"));
 

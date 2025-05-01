@@ -174,11 +174,28 @@ import model.*;
 //    abstract boolean getPremium(String userName,String premiumSubscription);
     public static void likeContent(String userName,Long contentId){
         for (Content content:Database.getInstance().getAllContents() ){
+
             if(content.getContentId()==contentId) {
+
                 content.setLikeCount(content.getLikeCount()+1);
+
                 for (User user:Database.getInstance().getAllUsers()){
-                    if(user.getUserName().equals(userName))
-                        user.getFavoriteCategory().add(content.getContentCategory());
+
+                    if(user.getUserName().equals(userName)) {
+                        boolean isTheSame=true;
+
+                        for (Category category:user.getFavoriteCategory()) {
+
+                            if (category.equals(content.getContentCategory())) {
+                                isTheSame = false;
+                                break;
+                            }
+
+                        }
+
+                        if(isTheSame)
+                            user.getFavoriteCategory().add(content.getContentCategory());
+                    }
                 }
             }
         }

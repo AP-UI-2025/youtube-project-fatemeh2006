@@ -4,17 +4,7 @@ import model.Content;
 
 public class Temp {
 
-    private static Temp instance;
 
-    private Temp(){
-
-    }
-
-    public static Temp getInstance(){
-        if(instance==null)
-            instance=new Temp();
-        return instance;
-    }
 
 
     private String username;
@@ -26,6 +16,19 @@ public class Temp {
     private String chooseSpecialPlaylistPlace;
 
     private Long dearContentId;
+
+
+    private static Temp instance;
+
+    private Temp(){
+        this.setChooseSpecialPlaylistPlace("U");
+    }
+
+    public static Temp getInstance(){
+        if(instance==null)
+            instance=new Temp();
+        return instance;
+    }
 
     public String getUsername() {
         return username;

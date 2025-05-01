@@ -33,7 +33,7 @@ public class ShowVideoContent implements Initializable {
 
 
     @FXML
-    private Label situationLabel;
+    private Button Exit;
 
     @FXML
     private ImageView addContentToPlaylistImageView;
@@ -42,10 +42,28 @@ public class ShowVideoContent implements Initializable {
     private ImageView commentImageView;
 
     @FXML
-    private ImageView likeImageView;
+    private Label contentCaption;
+
+    @FXML
+    private Label contentCategory;
+
+    @FXML
+    private Label contentID;
+
+    @FXML
+    private Label contentName;
+
+    @FXML
+    private Label contentPublishDate;
+
+    @FXML
+    private Label contentView;
 
     @FXML
     private Label likeCount;
+
+    @FXML
+    private ImageView likeImageView;
 
     @FXML
     private MediaView mediaView;
@@ -55,6 +73,9 @@ public class ShowVideoContent implements Initializable {
 
     @FXML
     private ImageView reportImageView;
+
+    @FXML
+    private Label situationLabel;
 
     @FXML
     private Slider slider;
@@ -95,6 +116,15 @@ public class ShowVideoContent implements Initializable {
             content= PremiumUserController.getInstance().playContent(Temp.getInstance().getUsername(),Temp.getInstance().getDearContentId());
 
         if(content!=null) {
+
+            contentName.setText("Name: "+content.getContentName());
+            contentID.setText("ID: "+content.getContentId());
+            contentCategory.setText("Category: "+content.getContentCategory());
+            contentPublishDate.setText("Publish Date: "+content.getPublishDate());
+            contentView.setText("View: "+content.getViewCount());
+            contentCaption.setText("Caption: "+content.getContentCaption());
+
+
             path=new File(content.getContentLink()).toURI().toString();
             Media media=new Media(path);
             mediaPlayer=new MediaPlayer(media);
@@ -188,7 +218,25 @@ public class ShowVideoContent implements Initializable {
         }
 
         else
-            situationLabel.setText("Sorry you are not allowed to see this video!");
+            situationLabel.setText("Sorry you are not allowed to see this video! It is exclusive");
+
+
+        Exit.setOnMouseClicked(mouseEvent -> {
+
+            Parent root;
+            FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));
+
+            try {
+                root=fxmlLoader.load();
+            } catch (IOException e1) {
+                throw new RuntimeException(e1);
+            }
+
+
+            Scene homeScene=new Scene(root,700,700);
+            HelloApplication.getMainStage().setScene(homeScene);
+
+        });
 
 
 
