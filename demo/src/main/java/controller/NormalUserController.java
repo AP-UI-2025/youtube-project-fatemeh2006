@@ -80,6 +80,7 @@ public class NormalUserController extends UserController{
         }
         return false;
     }
+
     public Content playContent(String userName,Long contentId){
 
         for (Content content:Database.getInstance().getAllContents()){

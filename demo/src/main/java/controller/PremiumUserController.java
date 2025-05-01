@@ -31,6 +31,7 @@ public class PremiumUserController extends UserController{
         }
         return true;
     }
+
     public boolean addContentToPlaylist(String userName, Long playlistId, Long contentId) {
         for(User user: Database.getInstance().getAllUsers()){
             if(user.getUserName().equals(userName)){
@@ -60,6 +61,7 @@ public class PremiumUserController extends UserController{
         }
         return false;
     }
+
     public Content playContent(String userName,Long contentId) {
 
         for(Content content:Database.getInstance().getAllContents()){
@@ -119,6 +121,7 @@ public class PremiumUserController extends UserController{
 
         return null;
     }
+
     public boolean getPremium(String userName,String premiumSubscription) {
         for (User user:Database.getInstance().getAllUsers()){
             if(user.getUserName().equals(userName) && user instanceof PermiumUser){

@@ -63,12 +63,13 @@ public class Library implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
+        User enteredUser=UserController.showAccountInfo(Temp.getInstance().getUsername());
+
         homeImageView.setImage(homeImage);
         libraryImageView.setImage(libraryImage);
         subscriptionImageView.setImage(subscriptionImage);
         channelImageView.setImage(channelImage);
 
-    User enteredUser=UserController.showAccountInfo(Temp.getInstance().getUsername());
 
         Image profileImage = null;
         if (enteredUser != null) {

@@ -15,11 +15,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import model.Channel;
 import model.Content;
-import model.Database;
-import model.User;
+
 
 import java.io.File;
 import java.io.IOException;
@@ -65,83 +63,71 @@ public class Home implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-
-
         searchImageView.setImage(searchImage);
         homeImageView.setImage(homeImage);
         libraryImageView.setImage(libraryImage);
         subscriptionImageView.setImage(subscriptionImage);
         channelImageView.setImage(channelImage);
 
-
         ArrayList<Content> suggestedContents = UserController.showSuggestedContents(Temp.getInstance().getUsername());
 
-        int i = 0;
-        for (int row = 0; row < 2; row++) {
+        int row=0,col=0;
+        for (Content content:suggestedContents){
 
-            if (i == suggestedContents.size())
-                break;
-            else {
-                for (int col = 0; col < 6; col++) {
-                    if (i < suggestedContents.size()) {
-                        Image coverImage = new Image(new File(suggestedContents.get(i).getContentCover()).toURI().toString());
-                        ImageView coverImageView = new ImageView(coverImage);
-                        coverImageView.setPreserveRatio(true);
-                        coverImageView.setFitWidth(200);
-                        coverImageView.setFitHeight(80);
-                        contentGridPane.add(coverImageView, col, row);
-                        int finalI = i;
-                       i++;
+            StackPane stackPane=new StackPane();
 
-                        coverImageView.setOnMouseClicked(mouseEvent -> {
+            Image coverImage = new Image(new File(content.getContentCover()).toURI().toString());
+            ImageView coverImageView = new ImageView(coverImage);
+            coverImageView.setPreserveRatio(false);
+            coverImageView.setFitWidth(200);
+            coverImageView.setFitHeight(80);
 
-                            Temp.getInstance().setDearContentId(suggestedContents.get(finalI).getContentId());
+            stackPane.getChildren().add(coverImageView);
+
+              contentGridPane.add(stackPane, col, row);
+              row++;
+
+            stackPane.setOnMouseClicked(mouseEvent -> {
+
+                Temp.getInstance().setDearContentId(content.getContentId());
 
 
-                            Parent root;
-                            FXMLLoader fxmlLoader=new FXMLLoader(ShowVideoContent.class.getResource("ShowVideoContent.fxml"));
+                Parent root;
+                FXMLLoader fxmlLoader=new FXMLLoader(ShowVideoContent.class.getResource("ShowVideoContent.fxml"));
 
-                            try {
-                                root=fxmlLoader.load();
-                            } catch (IOException e) {
-                                throw new RuntimeException(e);
-                            }
-
-                            Scene showVideoContentScene=new Scene(root,700,700);
-                            HelloApplication.getMainStage().setScene(showVideoContentScene);
-
-                        });
-
-                    } else
-                        break;
+                try {
+                    root=fxmlLoader.load();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
                 }
-            }
 
+                Scene showVideoContentScene=new Scene(root,700,700);
+                HelloApplication.getMainStage().setScene(showVideoContentScene);
+
+            });
         }
 
         ArrayList<Channel> channels= ChannelController.getInstance().showChannels();
 
-            int col=0;
-            for (Channel channel:channels){
+        int colChannel = 0;
+        int rowChannel = 0;
 
-                VBox vBox=new VBox();
+        for (Channel channel : channels) {
+            StackPane stackPane = new StackPane();
 
-                Image coverImage = new Image(new File(channels.get(col).getChannelCover()).toURI().toString());
-                ImageView coverImageView = new ImageView(coverImage);
-                coverImageView.setPreserveRatio(true);
-                coverImageView.setFitWidth(200);
-                coverImageView.setFitHeight(80);
+            Image coverImage = new Image(new File(channel.getChannelCover()).toURI().toString());
+            ImageView coverImageView = new ImageView(coverImage);
+            coverImageView.setPreserveRatio(false);
+            coverImageView.setFitWidth(200);
+            coverImageView.setFitHeight(80);
 
-                Label label=new Label();
-                label.setAlignment(Pos.CENTER);
-                label.setText(channel.getChannelName());
+            stackPane.getChildren().add(coverImageView);
 
-                vBox.getChildren().addAll(coverImageView,label);
+            channelGridPane.add(stackPane,colChannel, rowChannel);
 
-                channelGridPane.add(vBox, 0,col );
-                col++;
+            rowChannel++;
 
-                vBox.setOnMouseClicked(mouseEvent -> {
+                stackPane.setOnMouseClicked(mouseEvent -> {
 
                     Temp.getInstance().setChannelId(channel.getChannelId());
 
@@ -159,6 +145,8 @@ public class Home implements Initializable {
 
                 });
             }
+
+
 
 
 
@@ -232,50 +220,58 @@ public class Home implements Initializable {
         });
 
     }
-    
-
 
 
     @FXML
     void searchContentsOrChannels(MouseEvent event) {
-        ArrayList<Content> searchedContents = UserController.searchContents(Temp.getInstance().getUsername(), SearchBar.getText());
 
+        ArrayList<Content> searchedContents = UserController.searchContents(Temp.getInstance().getUsername(), SearchBar.getText());
         ArrayList<Channel> searchedChannels = UserController.searchChannels(Temp.getInstance().getUsername(), SearchBar.getText());
 
-        int i = 0;
-        for (int row = 0; row < 2; row++) {
-            if (i == searchedContents.size()) break;
-            else {
-                for (int col = 0; col < 5; col++) {
+        int row=0,col=0;
+        for (Content content:searchedContents){
 
-                    if (i < searchedContents.size()) {
-                        Image coverImage = new Image(new File(searchedContents.get(i).getContentCover()).toURI().toString());
-                        ImageView coverImageView = new ImageView(coverImage);
-                        coverImageView.setPreserveRatio(true);
-                        coverImageView.setFitWidth(200);
-                        coverImageView.setFitHeight(80);
-                        contentGridPane.add(coverImageView, col, row);
-                        i++;
+            StackPane stackPane=new StackPane();
 
-                        coverImageView.setOnMouseClicked(mouseEvent -> {
-                            //نوشتن این اتفاقات بماند برای بعد
-                        });
-                    } else break;
+            Image coverImage = new Image(new File(content.getContentCover()).toURI().toString());
+            ImageView coverImageView = new ImageView(coverImage);
+            coverImageView.setPreserveRatio(false);
+            coverImageView.setFitWidth(200);
+            coverImageView.setFitHeight(80);
+
+            stackPane.getChildren().add(coverImageView);
+
+            contentGridPane.add(stackPane, col, row);
+            row++;
+
+            stackPane.setOnMouseClicked(mouseEvent -> {
+
+                Temp.getInstance().setDearContentId(content.getContentId());
+
+
+                Parent root;
+                FXMLLoader fxmlLoader=new FXMLLoader(ShowVideoContent.class.getResource("ShowVideoContent.fxml"));
+
+                try {
+                    root=fxmlLoader.load();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
                 }
 
-            }
+                Scene showVideoContentScene=new Scene(root,700,700);
+                HelloApplication.getMainStage().setScene(showVideoContentScene);
 
-
+            });
         }
 
-        int col=0;
+        int rowChannel=0;
         for (Channel channel:searchedChannels){
 
-            VBox vBox=new VBox();
+            StackPane stackPane=new StackPane();
 
-            Image coverImage = new Image(new File(searchedChannels.get(i).getChannelCover()).toURI().toString());
+            Image coverImage = new Image(new File(channel.getChannelCover()).toURI().toString());
             ImageView coverImageView = new ImageView(coverImage);
-            coverImageView.setPreserveRatio(true);
+            coverImageView.setPreserveRatio(false);
             coverImageView.setFitWidth(200);
             coverImageView.setFitHeight(80);
 
@@ -283,12 +279,12 @@ public class Home implements Initializable {
             label.setAlignment(Pos.CENTER);
             label.setText(channel.getChannelName());
 
-            vBox.getChildren().addAll(coverImageView,label);
+            stackPane.getChildren().addAll(coverImageView,label);
 
-            channelGridPane.add(vBox, col,0 );
-            col++;
+            channelGridPane.add(stackPane, 0,rowChannel );
+            rowChannel++;
 
-            vBox.setOnMouseClicked(mouseEvent -> {
+            stackPane.setOnMouseClicked(mouseEvent -> {
 
                 Temp.getInstance().setChannelId(channel.getChannelId());
 
@@ -306,10 +302,6 @@ public class Home implements Initializable {
 
             });
         }
-
-
         }
-
-
     }
 

@@ -218,18 +218,21 @@ public class ChannelController {
         }
         return contents;
     }
-    public StringBuilder showChannelSubscribers(String userName) {
-        StringBuilder followers=new StringBuilder("Followers: ");
+
+    public ArrayList<User> showChannelSubscribers(String userName) {
+
+        ArrayList<User> followers=new ArrayList<>();
         for (User user : Database.getInstance().getAllUsers()) {
             if (user.getUserChannel()!=null &&user.getUserName().equals(userName)) {
                 for (User follower : user.getUserChannel().getFollowers()){
-                    followers.append("\n follower name: ").append(follower.getUserName());
+                    followers.add(follower);
                 }
 
             }
         }
         return followers;
     }
+
     public void editChannelInfo(String userName,String NorD,String newNorD){
         for (User user:Database.getInstance().getAllUsers()){
             if(user.getUserChannel()!=null &&user.getUserName().equals(userName)){
