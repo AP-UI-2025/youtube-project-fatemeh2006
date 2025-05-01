@@ -183,6 +183,20 @@ import model.*;
             }
         }
     }
+
+    public static void unLikeContent(String userName,Long contentId){
+
+        for (Content content:Database.getInstance().getAllContents() ){
+            if(content.getContentId()==contentId) {
+                content.setLikeCount(content.getLikeCount()-1);
+                for (User user:Database.getInstance().getAllUsers()){
+                    if(user.getUserName().equals(userName))
+                        user.getFavoriteCategory().remove(content.getContentCategory());
+                }
+            }
+        }
+
+    }
     public static ArrayList<Content> searchContents(String userName,String contentNameOrChannelName){
         int j=1;
         //StringBuilder search=new StringBuilder(" : ");

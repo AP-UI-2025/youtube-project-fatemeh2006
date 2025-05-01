@@ -82,10 +82,26 @@ public class Home implements Initializable {
                         coverImageView.setFitWidth(200);
                         coverImageView.setFitHeight(80);
                         contentGridPane.add(coverImageView, col, row);
-                        i++;
+                        int finalI = i;
+                       i++;
 
                         coverImageView.setOnMouseClicked(mouseEvent -> {
-                            //نوشتن این اتفاقات بماند برای بعد
+
+                            Temp.getInstance().setDearContentId(suggestedContents.get(finalI).getContentId());
+
+
+                            Parent root;
+                            FXMLLoader fxmlLoader=new FXMLLoader(ShowVideoContent.class.getResource("ShowVideoContent.fxml"));
+
+                            try {
+                                root=fxmlLoader.load();
+                            } catch (IOException e) {
+                                throw new RuntimeException(e);
+                            }
+
+                            Scene showVideoContentScene=new Scene(root,700,700);
+                            HelloApplication.getMainStage().setScene(showVideoContentScene);
+
                         });
 
                     } else

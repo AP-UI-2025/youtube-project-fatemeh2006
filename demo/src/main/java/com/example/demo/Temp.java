@@ -1,5 +1,7 @@
 package com.example.demo;
 
+import model.Content;
+
 public class Temp {
 
     private static Temp instance;
@@ -22,6 +24,8 @@ public class Temp {
     //پلی لیست باز بشه
     private Long playlistID;
     private String chooseSpecialPlaylistPlace;
+
+    private Long dearContentId;
 
     public String getUsername() {
         return username;
@@ -63,5 +67,13 @@ public class Temp {
 
     public void setChooseSpecialPlaylistPlace(String chooseSpecialPlaylistPlace) {
         this.chooseSpecialPlaylistPlace = chooseSpecialPlaylistPlace;
+    }
+
+    public Long getDearContentId() {
+        return dearContentId;
+    }
+
+    public void setDearContentId(Long dearContentId) {
+        this.dearContentId = dearContentId;
     }
 }
