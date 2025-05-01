@@ -19,6 +19,17 @@ public class Temp {
 
     private Long channelId;
 
+    private String whereAChannel;
+
+    private String whereAContent;
+
+    public String getWhereAContent() {
+        return whereAContent;
+    }
+
+    public void setWhereAContent(String whereAContent) {
+        this.whereAContent = whereAContent;
+    }
 
     private static Temp instance;
 
@@ -26,7 +37,13 @@ public class Temp {
         this.setChooseSpecialPlaylistPlace("U");
     }
 
+    public String getWhereAChannel() {
+        return whereAChannel;
+    }
 
+    public void setWhereAChannel(String whereAChannel) {
+        this.whereAChannel = whereAChannel;
+    }
 
     public static Temp getInstance(){
         if(instance==null)

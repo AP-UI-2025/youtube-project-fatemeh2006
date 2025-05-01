@@ -89,6 +89,8 @@ public class Home implements Initializable {
 
             stackPane.setOnMouseClicked(mouseEvent -> {
 
+                Temp.getInstance().setWhereAContent("User");
+
                 Temp.getInstance().setDearContentId(content.getContentId());
 
 
@@ -128,6 +130,8 @@ public class Home implements Initializable {
             rowChannel++;
 
                 stackPane.setOnMouseClicked(mouseEvent -> {
+
+                    Temp.getInstance().setWhereAChannel("User");
 
                     Temp.getInstance().setChannelId(channel.getChannelId());
 
@@ -246,6 +250,8 @@ public class Home implements Initializable {
 
             stackPane.setOnMouseClicked(mouseEvent -> {
 
+                Temp.getInstance().setWhereAContent("User");
+
                 Temp.getInstance().setDearContentId(content.getContentId());
 
 
@@ -285,6 +291,8 @@ public class Home implements Initializable {
             rowChannel++;
 
             stackPane.setOnMouseClicked(mouseEvent -> {
+
+                Temp.getInstance().setWhereAChannel("User");
 
                 Temp.getInstance().setChannelId(channel.getChannelId());
 

@@ -16,15 +16,21 @@ public class AdminController {
             instance = new AdminController();
         return instance;
     }
+
+
     public boolean login(String userName,String password){
         return userName.equals("Admin56") && password.equals("saieH1356");
     }
+
+
     public StringBuilder accountInfo(){
         StringBuilder accountInfo=new StringBuilder();
         accountInfo.append("Phone number: ").append(Admin.getInstance().getPhoneNumber()).append("\nEmail: ").append(Admin.getInstance().getEmail())
                 .append("\nFull name: ").append(Admin.getInstance().getFirstName()).append(Admin.getInstance().getLastName());
         return accountInfo;
     }
+
+
     public StringBuilder viewPopularChannels(){
         int i=1;
         StringBuilder popularChannels=new StringBuilder("Most popular channel: ");
@@ -41,6 +47,8 @@ public class AdminController {
 
         return popularChannels;
     }
+
+
     public StringBuilder ViewPopularContents(){
         int i=1;
         StringBuilder popularContents=new StringBuilder("Most popular contents: ");
@@ -56,63 +64,84 @@ public class AdminController {
             popularContents.append("\nContent Id: ").append(Content.getContentId()).append(" - Content name: ").append(Content.getContentName());
         return popularContents;
     }
-    public StringBuilder showAllUsers(){
-        StringBuilder allUsers=new StringBuilder();
+
+
+    public ArrayList<User> showAllUsers(){
+
+        ArrayList<User> allUsers = new ArrayList<>();
+
         for (User user:Database.getInstance().getAllUsers()){
-            allUsers.append(UserController.showAccountInfo(user.getUserName()));
+            allUsers.add(user);
         }
         return allUsers;
     }
-    public StringBuilder showAllContents(){
-        StringBuilder allContents=new StringBuilder();
+
+    public ArrayList<Content> showAllContents(){
+
+        ArrayList<Content> allContents=new ArrayList<>();
+
         for(Content content:Database.getInstance().getAllContents()){
-                int i=1;
-                SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-                StringBuilder contentInfo = new StringBuilder();
-                contentInfo.append("\nID: ").append(content.getContentId()).append("\nName: ").append(content.getContentName()).append("Caption:\n").append(content.getContentCaption()).append("\nDuration: ")
-                        .append( String.format("%02d:%02d:%02d", content.getDuration().toHours(), content.getDuration().toMinutes()%60, content.getDuration().toSeconds()%60))
-                        .append("\nView count: ").append(content.getViewCount()).append("-Like count: ").append(content.getLikeCount())
-                        .append("\nCategory: ").append(content.getContentCategory().name())
-                        .append("\nlink: ").append(content.getContentLink()).append("\nCover: ").append(content.getContentCover())
-                        .append("\nPublish date: ").append(formatter.format(content.getPublishDate()));
-                if(content.getComments()!=null){
-                    for(Comment y:content.getComments()){
-                        contentInfo.append("\n").append(i).append("_").append("commenter: ").append(y.getCommenterUserName()).append("\ncomment text: ").append(y.getText()).append("\nComment Date: ").append(formatter.format(y.getCommentDate()));
-                        i++;
-                    }
-                }
-                if(content instanceof Video){
-                    contentInfo.append("\nVideo subtitle: ").append(((Video) content).getVideoSubtitle());
-                    if(content instanceof ShortVideo)
-                        contentInfo.append("\nSource name: ").append(((ShortVideo) content).getSourceName());
-                    else if(content instanceof NormalVideo)
-                        contentInfo.append("\nFormat: ").append(((NormalVideo) content).getBroadcastFormat().name()).append(" -Quality: ").append(((NormalVideo) content).getBroadcastQuality());
-                    else if(content instanceof LiveStream)
-                        contentInfo.append("\nOnline Viewers: ").append(((LiveStream) content).getOnlineViewer()).append("\nRelease Date : ").append(formatter.format(((LiveStream) content).getReleaseDate()));
-                }
-                else if(content instanceof Podcast){
-                    contentInfo.append("\nPodcast owner username: ").append(((Podcast) content).getPodcastOwnerUserName());
-                }
-                allContents.append(contentInfo);
+
+            allContents.add(content);
+//                int i=1;
+//                SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+//                StringBuilder contentInfo = new StringBuilder();
+//                contentInfo.append("\nID: ").append(content.getContentId()).append("\nName: ").append(content.getContentName()).append("Caption:\n").append(content.getContentCaption()).append("\nDuration: ")
+//                        .append( String.format("%02d:%02d:%02d", content.getDuration().toHours(), content.getDuration().toMinutes()%60, content.getDuration().toSeconds()%60))
+//                        .append("\nView count: ").append(content.getViewCount()).append("-Like count: ").append(content.getLikeCount())
+//                        .append("\nCategory: ").append(content.getContentCategory().name())
+//                        .append("\nlink: ").append(content.getContentLink()).append("\nCover: ").append(content.getContentCover())
+//                        .append("\nPublish date: ").append(formatter.format(content.getPublishDate()));
+//                if(content.getComments()!=null){
+//                    for(Comment y:content.getComments()){
+//                        contentInfo.append("\n").append(i).append("_").append("commenter: ").append(y.getCommenterUserName()).append("\ncomment text: ").append(y.getText()).append("\nComment Date: ").append(formatter.format(y.getCommentDate()));
+//                        i++;
+//                    }
+//                }
+//                if(content instanceof Video){
+//                    contentInfo.append("\nVideo subtitle: ").append(((Video) content).getVideoSubtitle());
+//                    if(content instanceof ShortVideo)
+//                        contentInfo.append("\nSource name: ").append(((ShortVideo) content).getSourceName());
+//                    else if(content instanceof NormalVideo)
+//                        contentInfo.append("\nFormat: ").append(((NormalVideo) content).getBroadcastFormat().name()).append(" -Quality: ").append(((NormalVideo) content).getBroadcastQuality());
+//                    else if(content instanceof LiveStream)
+//                        contentInfo.append("\nOnline Viewers: ").append(((LiveStream) content).getOnlineViewer()).append("\nRelease Date : ").append(formatter.format(((LiveStream) content).getReleaseDate()));
+//                }
+//                else if(content instanceof Podcast){
+//                    contentInfo.append("\nPodcast owner username: ").append(((Podcast) content).getPodcastOwnerUserName());
+//                }
+//                allContents.append(contentInfo);
             }
         return allContents;
     }
-    public StringBuilder showAllChannels(){
-        StringBuilder allChannel=new StringBuilder();
+
+
+    public ArrayList<Channel> showAllChannels(){
+
+        ArrayList<Channel> allChannel=new ArrayList<>();
+
         for (User user:Database.getInstance().getAllUsers()) {
-            allChannel.append(ChannelController.getInstance().showChosenChannel(user.getUserChannel().getChannelId()));
+            allChannel.add(user.getUserChannel());
         }
         return allChannel;
     }
-    public StringBuilder showAllReports(){
-        StringBuilder allReports=new StringBuilder();
+
+
+    public ArrayList<Report> showAllReports(){
+
+        ArrayList<Report> allReports=new ArrayList<>();
+
         for(Report report:Database.getInstance().getAllReports()){
-            allReports.append("\nReport id: ").append(report.getReportId()).append("\nReporter: ").append(report.getReporter().getUserName())
-                    .append("\nReport text: ").append(report.getReportCaption())
-                    .append("\nReported content id: ").append(report.getReportedContentId());
+
+            allReports.add(report);
+//            allReports.append("\nReport id: ").append(report.getReportId()).append("\nReporter: ").append(report.getReporter().getUserName())
+//                    .append("\nReport text: ").append(report.getReportCaption())
+//                    .append("\nReported content id: ").append(report.getReportedContentId());
         }
         return allReports;
     }
+
+
     public void blockUser(Long reportId){
         Report deletedReport = null;
         Content deletedContent=null;
@@ -133,6 +162,8 @@ public class AdminController {
         Database.getInstance().getAllReports().remove(deletedReport);
         Database.getInstance().getAllContents().remove(deletedContent);
     }
+
+
     public void unblockUser(Long UserId){
         for (User user:Database.getInstance().getAllUsers()){
             if(user.getUserId().equals(UserId))

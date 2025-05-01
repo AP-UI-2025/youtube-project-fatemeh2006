@@ -219,6 +219,22 @@ public class ChannelController {
         return contents;
     }
 
+    public String contentType(Long contentId){
+
+        for (Content content:Database.getInstance().getAllContents()){
+
+            if(content.getContentId()==contentId){
+                if(content instanceof Podcast)
+                    return "Podcast";
+                else
+                    return "Video";
+            }
+
+        }
+
+        return "";
+    }
+
     public ArrayList<User> showChannelSubscribers(String userName) {
 
         ArrayList<User> followers=new ArrayList<>();

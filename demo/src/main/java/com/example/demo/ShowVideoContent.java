@@ -223,18 +223,36 @@ public class ShowVideoContent implements Initializable {
 
         Exit.setOnMouseClicked(mouseEvent -> {
 
-            Parent root;
-            FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));
+            if (Temp.getInstance().getWhereAContent().equals("User")) {
+                Parent root;
+                FXMLLoader fxmlLoader = new FXMLLoader(Home.class.getResource("Home.fxml"));
 
-            try {
-                root=fxmlLoader.load();
-            } catch (IOException e1) {
-                throw new RuntimeException(e1);
+                try {
+                    root = fxmlLoader.load();
+                } catch (IOException e1) {
+                    throw new RuntimeException(e1);
+                }
+
+
+                Scene homeScene = new Scene(root, 700, 700);
+                HelloApplication.getMainStage().setScene(homeScene);
+            } else {
+
+                Parent root;
+                FXMLLoader fxmlLoader = new FXMLLoader(AdminPanel.class.getResource("AdminPanel.fxml"));
+
+                try {
+                    root = fxmlLoader.load();
+                } catch (IOException e1) {
+                    throw new RuntimeException(e1);
+                }
+
+
+                Scene adminPanelhomeScene = new Scene(root, 700, 700);
+                HelloApplication.getMainStage().setScene(adminPanelhomeScene);
             }
 
 
-            Scene homeScene=new Scene(root,700,700);
-            HelloApplication.getMainStage().setScene(homeScene);
 
         });
 

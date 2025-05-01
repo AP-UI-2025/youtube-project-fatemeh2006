@@ -64,6 +64,8 @@ public class ShowPlaylist implements Initializable {
                         i++;
                         coverImageView.setOnMouseClicked(mouseEvent -> {
 
+                            Temp.getInstance().setWhereAContent("User");
+
                             Temp.getInstance().setDearContentId(playlistContent.get(finalI).getContentId());
 
 

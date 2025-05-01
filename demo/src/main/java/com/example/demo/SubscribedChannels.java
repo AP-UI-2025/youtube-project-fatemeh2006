@@ -72,6 +72,8 @@ public class SubscribedChannels implements Initializable {
 
             vBox.setOnMouseClicked(mouseEvent -> {
 
+                Temp.getInstance().setWhereAChannel("User");
+
                 Temp.getInstance().setChannelId(channel.getChannelId());
 
                 Parent root;

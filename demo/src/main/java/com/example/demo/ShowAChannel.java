@@ -129,17 +129,38 @@ public class ShowAChannel implements Initializable {
 
         exitButton.setOnMouseClicked(mouseEvent -> {
 
-            Parent root;
-            FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));
+            if(Temp.getInstance().getWhereAChannel().equals("User"))
+            {
+                Parent root;
 
-            try {
-                root=fxmlLoader.load();
-            } catch (IOException e1) {
-                throw new RuntimeException(e1);
+                FXMLLoader fxmlLoader=new FXMLLoader(Home.class.getResource("Home.fxml"));
+
+                try {
+                    root=fxmlLoader.load();
+                } catch (IOException e1) {
+                    throw new RuntimeException(e1);
+                }
+
+                Scene homeScene=new Scene(root,700,700);
+                HelloApplication.getMainStage().setScene(homeScene);
             }
 
-            Scene homeScene=new Scene(root,700,700);
-            HelloApplication.getMainStage().setScene(homeScene);
+            else{
+
+                Parent root;
+                FXMLLoader fxmlLoader=new FXMLLoader(AdminPanel.class.getResource("AdminPanel.fxml"));
+
+                try {
+                    root=fxmlLoader.load();
+                } catch (IOException e1) {
+                    throw new RuntimeException(e1);
+                }
+
+                Scene adminPanelScene=new Scene(root,700,700);
+                HelloApplication.getMainStage().setScene(adminPanelScene);
+
+            }
+
 
         });
 

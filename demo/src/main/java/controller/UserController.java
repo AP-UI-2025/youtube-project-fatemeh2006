@@ -272,7 +272,7 @@ import model.*;
      }
 
 
-    public  static StringBuilder sortContents(String sortBy) {
+    public  static ArrayList<Content> sortContents(String sortBy) {
         ArrayList<Content> contents = Database.getInstance().getAllContents();
         int size = contents.size();
 
@@ -300,6 +300,7 @@ import model.*;
             Database.getInstance().setAllContents(contents);
             return AdminController.getInstance().showAllContents();
     }
+
     public static StringBuilder filterContent(String filterBy){
         ArrayList<Content>filteredContents=new ArrayList<>();
         if(filterBy.equals("V")){
