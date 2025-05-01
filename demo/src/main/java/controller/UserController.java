@@ -18,16 +18,19 @@ import model.*;
         }
         return true;
     }
+
     public static boolean acceptableEmail(String email){
         Pattern emailPattern=Pattern.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,6}$");
         return emailPattern.matcher(email).matches();
 
     }
+
     public static boolean acceptablePhoneNumber(String phoneNumber){
         Pattern phoneNumberPattern=Pattern.compile("^(\\+98|0)9\\d{9}$");
         Matcher matcher=phoneNumberPattern.matcher(phoneNumber);
         return matcher.matches();
     }
+
     public static Long registration(String userName,String password,String firstName,String lastName,String email,String phoneNumber,String profileCover){
         Database.getInstance().getAllUsers().add(new NormalUser(userName,password,firstName,lastName,email,phoneNumber,profileCover));
         registeredUsers++;
@@ -35,8 +38,11 @@ import model.*;
         Database.getInstance().getAllUsers().get(registeredUsers-1).getUserPlaylists().add(new Playlist("Watch Later"));
         return Database.getInstance().getAllUsers().get(registeredUsers-1).getUserId();
     }
+
     public static void chooseCategory(String username,Category firstCategory){
+
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
+
             if(Database.getInstance().getAllUsers().get(i).getUserName().equals(username)){
                     Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(firstCategory);
                 break;
@@ -44,18 +50,24 @@ import model.*;
 
         }
     }
+
     public static void chooseCategory(String username,Category firstCategory,Category secondCategory){
+
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
+
             if(Database.getInstance().getAllUsers().get(i).getUserName().equals(username)){
+
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(firstCategory);
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(secondCategory);
                 break;
             }
-
         }
     }
+
     public static void chooseCategory(String username,Category firstCategory,Category secondCategory,Category thirdCategory){
+
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
+
             if(Database.getInstance().getAllUsers().get(i).getUserName().equals(username)){
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(firstCategory);
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(secondCategory);
@@ -66,8 +78,11 @@ import model.*;
         }
     }
     public static void chooseCategory(String username,Category firstCategory,Category secondCategory,Category thirdCategory,Category forthCategory){
+
         for (int i = 0; i < Database.getInstance().getAllUsers().size(); i++) {
+
             if(Database.getInstance().getAllUsers().get(i).getUserName().equals(username)){
+
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(firstCategory);
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(secondCategory);
                 Database.getInstance().getAllUsers().get(i).getFavoriteCategory().add(thirdCategory);
@@ -77,6 +92,7 @@ import model.*;
             
         }
     }
+
     public static String normalOrPremium(String userName){
         for (User user:Database.getInstance().getAllUsers()){
             if(user.getUserName().equals(userName)){
@@ -88,6 +104,7 @@ import model.*;
         }
         return "not found";
     }
+
     public static boolean login(String userName,String password){
         for(User user:Database.getInstance().getAllUsers()){
             if(user.getUserName().equals(userName) && user.getPassword().equals(password) && !user.getIsBaned())
@@ -95,6 +112,7 @@ import model.*;
         }
         return false;
     }
+
     public static User showAccountInfo(String userName){
        //StringBuilder accountInfo = new StringBuilder();
 
@@ -152,6 +170,7 @@ import model.*;
         }
         return null;
     }
+
     public static void editAccountInfo(String userName, String NorP, String newNorP){
         if(NorP.equals("N")){
             for(User user:Database.getInstance().getAllUsers()){
@@ -161,9 +180,9 @@ import model.*;
             }
         }
         else{
-            for(User x:Database.getInstance().getAllUsers()){
-                if(x.getUserName().equals(userName)){
-                    x.setPassword(newNorP);
+            for(User user:Database.getInstance().getAllUsers()){
+                if(user.getUserName().equals(userName)){
+                    user.setPassword(newNorP);
                 }
             }
             }
@@ -172,6 +191,7 @@ import model.*;
 //    abstract public boolean addContentToPlaylist(String userName,Long playlistId,Long contentId);
 //    abstract public  StringBuilder playContent(String userName,Long contentId);
 //    abstract boolean getPremium(String userName,String premiumSubscription);
+
     public static void likeContent(String userName,Long contentId){
         for (Content content:Database.getInstance().getAllContents() ){
 
@@ -369,6 +389,7 @@ import model.*;
         }
         return allContents;
     }
+
     public static ArrayList<Playlist> showPlaylists(String UserName){
         //StringBuilder playlists=new StringBuilder();
 
@@ -385,6 +406,7 @@ import model.*;
         }
         return allPlaylist;
     }
+
     public static ArrayList<Content> showChosenPlaylist(String userName,Long playlistId){
         //StringBuilder chosenPlaylist=new StringBuilder("Playlist contents: ");
 
@@ -406,6 +428,7 @@ import model.*;
         }
         return playlistContent;
     }
+
     public static ArrayList<Content> showSuggestedContents(String userName){
         //StringBuilder suggestedContent=new StringBuilder("Suggested Contents:");
          ArrayList<Content>suggestedContents=new ArrayList<>();
@@ -425,6 +448,7 @@ import model.*;
         }
         return suggestedContents;
     }
+
     public static void commentContent(String userName,Long contentId,String commentText,Date commentDate){
         for (User x: Database.getInstance().getAllUsers()){
             if(x.getUserName().equals(userName)){

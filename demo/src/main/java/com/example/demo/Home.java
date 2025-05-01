@@ -4,15 +4,21 @@ import controller.UserController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import model.Channel;
 import model.Content;
+import model.Database;
+import model.User;
 
 import java.io.File;
 import java.io.IOException;
@@ -71,6 +77,7 @@ public class Home implements Initializable {
 
         int i = 0;
         for (int row = 0; row < 2; row++) {
+
             if (i == suggestedContents.size())
                 break;
             else {
@@ -110,6 +117,41 @@ public class Home implements Initializable {
             }
 
         }
+
+        ArrayList<Channel> channels=new ArrayList<>();
+
+        for (User user: Database.getInstance().getAllUsers()) {
+            if (user.getUserChannel() != null) {
+                channels.add(user.getUserChannel());
+            }
+        }
+
+            int col=0;
+            for (Channel channel:channels){
+
+                VBox vBox=new VBox();
+
+                Image coverImage = new Image(new File(channels.get(col).getChannelCover()).toURI().toString());
+                ImageView coverImageView = new ImageView(coverImage);
+                coverImageView.setPreserveRatio(true);
+                coverImageView.setFitWidth(200);
+                coverImageView.setFitHeight(80);
+
+                Label label=new Label();
+                label.setAlignment(Pos.CENTER);
+                label.setText(channel.getChannelName());
+
+                vBox.getChildren().addAll(coverImageView,label);
+
+                channelGridPane.add(vBox, col,0 );
+                col++;
+
+                vBox.setOnMouseClicked(mouseEvent -> {
+
+                });
+            }
+
+
 
         libraryImageView.setOnMouseClicked(mouseEvent -> {
 
@@ -201,32 +243,34 @@ public class Home implements Initializable {
 
         }
 
-        int j = 0;
-        for (int row = 0; row < 2; row++) {
-            if (i == searchedChannels.size()) break;
-            else {
-                for (int col = 0; col < 5; col++) {
+        int col=0;
+        for (Channel channel:searchedChannels){
 
-                    if (i < searchedChannels.size()) {
-                        Image coverImage = new Image(new File(searchedChannels.get(j).getChannelCover()).toURI().toString());
-                        ImageView coverImageView = new ImageView(coverImage);
-                        coverImageView.setPreserveRatio(true);
-                        coverImageView.setFitWidth(200);
-                        coverImageView.setFitHeight(80);
-                        channelGridPane.add(coverImageView, col, row);
-                        j++;
+            VBox vBox=new VBox();
 
-                        coverImageView.setOnMouseClicked(mouseEvent -> {
-                            //نوشتن این اتفاقات بماند برای بعد
-                        });
-                    } else break;
-                }
+            Image coverImage = new Image(new File(searchedChannels.get(i).getChannelCover()).toURI().toString());
+            ImageView coverImageView = new ImageView(coverImage);
+            coverImageView.setPreserveRatio(true);
+            coverImageView.setFitWidth(200);
+            coverImageView.setFitHeight(80);
 
-            }
+            Label label=new Label();
+            label.setAlignment(Pos.CENTER);
+            label.setText(channel.getChannelName());
+
+            vBox.getChildren().addAll(coverImageView,label);
+
+            channelGridPane.add(vBox, col,0 );
+            col++;
+
+            vBox.setOnMouseClicked(mouseEvent -> {
+
+            });
+        }
 
 
         }
 
 
     }
-}
+
