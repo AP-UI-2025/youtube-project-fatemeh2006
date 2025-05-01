@@ -17,12 +17,16 @@ public class Temp {
 
     private Long dearContentId;
 
+    private Long channelId;
+
 
     private static Temp instance;
 
     private Temp(){
         this.setChooseSpecialPlaylistPlace("U");
     }
+
+
 
     public static Temp getInstance(){
         if(instance==null)
@@ -78,5 +82,13 @@ public class Temp {
 
     public void setDearContentId(Long dearContentId) {
         this.dearContentId = dearContentId;
+    }
+
+    public Long getChannelId() {
+        return channelId;
+    }
+
+    public void setChannelId(Long channelId) {
+        this.channelId = channelId;
     }
 }

@@ -12,7 +12,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane prefHeight="700.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.PublishContent">
    <children>
       <HBox alignment="CENTER" layoutX="274.0" layoutY="286.0" prefHeight="100.0" prefWidth="200.0" spacing="10.0" AnchorPane.bottomAnchor="100.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
@@ -32,7 +31,7 @@
                         <Font name="Ink Free" size="16.0" />
                      </font>
                   </RadioButton>
-                  <RadioButton fx:id="notExclusive" mnemonicParsing="false" text="is not Excluseive">
+                  <RadioButton fx:id="notExclusive" mnemonicParsing="false" selected="true" text="is not Excluseive">
                      <font>
                         <Font name="Ink Free" size="16.0" />
                      </font>
@@ -66,7 +65,7 @@
                         <Font name="Ink Free" size="16.0" />
                      </font>
                   </RadioButton>
-                  <RadioButton fx:id="normalVideoNotExclusive" mnemonicParsing="false" text="is not Excluseive">
+                  <RadioButton fx:id="normalVideoNotExclusive" mnemonicParsing="false" selected="true" text="is not Excluseive">
                      <font>
                         <Font name="Ink Free" size="16.0" />
                      </font>
@@ -106,7 +105,7 @@
                         <Font name="Ink Free" size="16.0" />
                      </font>
                   </RadioButton>
-                  <RadioButton fx:id="shortVideoNotExclusive" mnemonicParsing="false" text="is not Excluseive">
+                  <RadioButton fx:id="shortVideoNotExclusive" mnemonicParsing="false" selected="true" text="is not Excluseive">
                      <font>
                         <Font name="Ink Free" size="16.0" />
                      </font>
@@ -141,7 +140,7 @@
                         <Font name="Ink Free" size="16.0" />
                      </font>
                   </RadioButton>
-                  <RadioButton fx:id="liveStreamNotExclusive" mnemonicParsing="false" text="is not Excluseive">
+                  <RadioButton fx:id="liveStreamNotExclusive" mnemonicParsing="false" selected="true" text="is not Excluseive">
                      <font>
                         <Font name="Ink Free" size="16.0" />
                      </font>
@@ -168,7 +167,7 @@
             <Font name="Ink Free" size="14.0" />
          </font>
       </Button>
-      <Label fx:id="situationLabel" layoutX="285.0" layoutY="610.0" prefHeight="18.0" prefWidth="130.0">
+      <Label fx:id="situationLabel" alignment="CENTER" layoutX="178.0" layoutY="604.0" prefHeight="30.0" prefWidth="341.0">
          <font>
             <Font name="Ink Free" size="14.0" />
          </font>

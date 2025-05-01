@@ -1,5 +1,6 @@
 package com.example.demo;
 
+import controller.ChannelController;
 import controller.UserController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -118,13 +119,7 @@ public class Home implements Initializable {
 
         }
 
-        ArrayList<Channel> channels=new ArrayList<>();
-
-        for (User user: Database.getInstance().getAllUsers()) {
-            if (user.getUserChannel() != null) {
-                channels.add(user.getUserChannel());
-            }
-        }
+        ArrayList<Channel> channels= ChannelController.getInstance().showChannels();
 
             int col=0;
             for (Channel channel:channels){
@@ -147,6 +142,20 @@ public class Home implements Initializable {
                 col++;
 
                 vBox.setOnMouseClicked(mouseEvent -> {
+
+                    Temp.getInstance().setChannelId(channel.getChannelId());
+
+                    Parent root;
+                    FXMLLoader fxmlLoader=new FXMLLoader(ShowAChannel.class.getResource("ShowAChannel.fxml"));
+
+                    try {
+                        root=fxmlLoader.load();
+                    } catch (IOException e1) {
+                        throw new RuntimeException(e1);
+                    }
+
+                    Scene showAChannelScene=new Scene(root,700,700);
+                    HelloApplication.getMainStage().setScene(showAChannelScene);
 
                 });
             }
@@ -264,6 +273,20 @@ public class Home implements Initializable {
             col++;
 
             vBox.setOnMouseClicked(mouseEvent -> {
+
+                Temp.getInstance().setChannelId(channel.getChannelId());
+
+                Parent root;
+                FXMLLoader fxmlLoader=new FXMLLoader(ShowAChannel.class.getResource("ShowAChannel.fxml"));
+
+                try {
+                    root=fxmlLoader.load();
+                } catch (IOException e1) {
+                    throw new RuntimeException(e1);
+                }
+
+                Scene showAChannelScene=new Scene(root,700,700);
+                HelloApplication.getMainStage().setScene(showAChannelScene);
 
             });
         }

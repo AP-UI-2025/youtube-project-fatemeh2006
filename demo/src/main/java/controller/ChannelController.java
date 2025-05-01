@@ -18,17 +18,38 @@ public class ChannelController {
             instance = new ChannelController();
         return instance;
     }
+
     public void subscribeChannel(String userName,Long channelId){
         for(User user: Database.getInstance().getAllUsers()){
             if(user.getUserName().equals(userName)){
+
                 for(User channelOwner:Database.getInstance().getAllUsers()){
+
                     if(channelOwner.getUserChannel()!=null && channelOwner.getUserChannel().getChannelId().equals(channelId)){
+
                         user.getSubscription().add(channelOwner.getUserChannel());
                         channelOwner.getUserChannel().getFollowers().add(user);
+
                         for (Playlist playlist:channelOwner.getUserChannel().getChannelPlaylists()){
+
                             for(Content content:playlist.getPlaylistContents()){
-                                user.getFavoriteCategory().add(content.getContentCategory());
-                            }
+                                    boolean isTheSame=true;
+
+                                    for (Category category:user.getFavoriteCategory()) {
+
+                                        if (category.equals(content.getContentCategory())) {
+                                            isTheSame = false;
+                                            break;
+                                        }
+
+                                    }
+
+                                    if(isTheSame)
+                                        user.getFavoriteCategory().add(content.getContentCategory());
+                                }
+
+
+
                         }
                     }
                 }
@@ -36,6 +57,25 @@ public class ChannelController {
             }
         }
     }
+
+    public void unSubscribeChannel(String username,Long channelId) {
+
+        for (User user : Database.getInstance().getAllUsers()) {
+            if (user.getUserName().equals(username)) {
+
+                for (User channelOwner : Database.getInstance().getAllUsers()) {
+
+                    if (channelOwner.getUserChannel() != null && channelOwner.getUserChannel().getChannelId().equals(channelId)) {
+
+                        user.getSubscription().remove(channelOwner.getUserChannel());
+                        channelOwner.getUserChannel().getFollowers().remove(user);
+                    }
+                }
+            }
+        }
+
+    }
+
     public StringBuilder showSubscription(String userName){
         StringBuilder subscription=new StringBuilder();
         for (User user:Database.getInstance().getAllUsers()){
@@ -46,31 +86,42 @@ public class ChannelController {
         }
         return subscription;
     }
-    public StringBuilder showChannels(){
-        StringBuilder channels=new StringBuilder();
+
+    public ArrayList<Channel> showChannels(){
+        ArrayList<Channel>channels=new ArrayList<>();
+
         for (User user:Database.getInstance().getAllUsers()){
             if(user.getUserChannel()!=null)
-               channels.append("\nChannel id: ").append(user.getUserChannel().getChannelId()).append(" - Channel name: ").append(user.getUserChannel().getChannelName());
+                channels.add(user.getUserChannel());
         }
         return channels;
     }
-    public StringBuilder showChosenChannel(Long channelId){
-        int i=1;
-        StringBuilder channelInfo=new StringBuilder("channel info:");
+
+    public Channel showChosenChannel(Long channelId){
+//        int i=1;
+//        StringBuilder channelInfo=new StringBuilder("channel info:");
+
+        Channel channel;
+
         for (User user: Database.getInstance().getAllUsers()){
+
             if(user.getUserChannel()!=null && user.getUserChannel().getChannelId().equals(channelId)){
-                channelInfo.append("\nChannel name: ").append(user.getUserChannel().getChannelName())
-                        .append("\n Channel caption: ").append(user.getUserChannel().getChannelCaption())
-                        .append("\n Channel cover: ").append(user.getUserChannel().getChannelCover())
-                        .append("\nChannel owner: ").append(user.getUserChannel().getOwner().getUserName());
-                for (Playlist playlist:user.getUserChannel().getChannelPlaylists()){
-                    channelInfo.append("\n").append(i).append("_").append("Playlist Name: ").append(playlist.getPlaylistName()).append("Playlist id: ").append(playlist.getPlaylistId());
-                    i++;
-                }
+
+//                channelInfo.append("\nChannel name: ").append(user.getUserChannel().getChannelName())
+//                        .append("\n Channel caption: ").append(user.getUserChannel().getChannelCaption())
+//                        .append("\n Channel cover: ").append(user.getUserChannel().getChannelCover())
+//                        .append("\nChannel owner: ").append(user.getUserChannel().getOwner().getUserName());
+//                for (Playlist playlist:user.getUserChannel().getChannelPlaylists()){
+//                    channelInfo.append("\n").append(i).append("_").append("Playlist Name: ").append(playlist.getPlaylistName()).append("Playlist id: ").append(playlist.getPlaylistId());
+//                    i++;
+//                }
+
+                return user.getUserChannel();
             }
         }
-        return channelInfo;
+        return null;
     }
+
     public void createChannel(String userName,String channelName,String channelCaption,String channelCover){
         for (User user:Database.getInstance().getAllUsers()){
             if(user.getUserName().equals(userName)){
@@ -90,8 +141,6 @@ public class ChannelController {
         }
         return channelPlaylists;
     }
-
-
 
     public StringBuilder viewChannel(String userName){
         StringBuilder channel=new StringBuilder(" ");

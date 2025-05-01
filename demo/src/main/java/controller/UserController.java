@@ -226,10 +226,6 @@ import model.*;
         for (Content content:Database.getInstance().getAllContents() ){
             if(content.getContentId()==contentId) {
                 content.setLikeCount(content.getLikeCount()-1);
-                for (User user:Database.getInstance().getAllUsers()){
-                    if(user.getUserName().equals(userName))
-                        user.getFavoriteCategory().remove(content.getContentCategory());
-                }
             }
         }
 
